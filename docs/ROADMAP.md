@@ -37,14 +37,24 @@ Durum işaretleri: ✅ bitti · 🟡 kısmi · ⬜ yapılmadı
 - ✅ İnsan vs insan maç: gizli eşzamanlı hamle, rakip durumu, tur zamanlayıcısı sunucuda (sayfa kapalı olsa bile), yeniden bağlanma, terk = hükmen
 - ✅ Profil fotoğrafı yükleme, derece kartları, PvP maç geçmişi; oyuncu başına tek aktif maç DB seviyesinde
 - ✅ Kötüye kullanım önlemleri: dostluk maçları coin vermez, erken teslimde kazanana coin yok, hamle uçlarında kullanıcı başına hız sınırı
-- ⬜ Başka oyuncunun herkese açık profil sayfası (Aşama 4, sıralama tablosuyla birlikte)
+- ✅ Başka oyuncunun herkese açık profil sayfası (Aşama 4'te eklendi)
 - ⬜ Maç içi sohbet / emote (moderasyon gerektirdiği için bilinçli olarak eklenmedi)
 - ⬜ Engelleme / şikâyet sistemi (Aşama 6 güvenlik paketi)
 
-## AŞAMA 4 — Rekabet
-- Kullanıcı ligleri (isim, logo, kapasite, davet, yönetici, fikstür, puan tablosu, playoff, sezon, ödül)
-- Turnuvalar (tek eleme / çift eleme / İsviçre)
-- Global ve spor bazlı sıralamalar, sezon sıfırlama
+## AŞAMA 4 — Rekabet ✅
+- ✅ Kullanıcı ligleri: isim, hazır parçalardan logo (şekil + simge + 2 renk; yükleme yok → lisanssız logo riski yok), kapasite 4–16, herkese açık / davetli, katılım kodu
+- ✅ Davet sistemi (herhangi bir oyuncuya, arkadaş listesinden tek tıkla), kurucu / yönetici / üye rolleri, üye çıkarma, yönetici atama
+- ✅ Fikstür (tek / çift devre, round robin), tur son tarihleri, puan tablosu (3-1-0, averaj, ikili maç), form
+- ✅ Playoff (ilk 2 → final, ilk 4 → yarı final + final), sezon sistemi (yeni sezon, geçmiş şampiyonlar)
+- ✅ Kupa (tek eleme): reytinge göre seribaşı, üst seribaşlarına bay, beraberlikte pozisyon üstünlüğü → seribaşı
+- ✅ Fikstür maçı = gerçek PvP maç: "Maçı Başlat" → rakibe davet → sonuç fikstüre otomatik işlenir
+- ✅ Oynanmayan maçlar: son tarihten sonra yönetici kararı; +24 saat sonra otomatik (ligde iki tarafa mağlubiyet, elemede üst seribaşı)
+- ✅ Şampiyonluk ödülleri: trofe + coin (≥4 oyuncu, maçların ≥%50'si gerçekten oynanmış, oyuncu başına haftada en fazla 2)
+- ✅ Dereceli sezonlar (28 gün): sezon sonu kademe ödülü + ilk 3 bonusu + trofe, yumuşak sıfırlama, geçmiş sezon podyumları
+- ✅ Sıralama tablosu (spor bazlı, genel / arkadaşlar), herkese açık oyuncu profili (trofeler, sezonlar, son çevrimiçi maçlar)
+- ⬜ Büyük herkese açık turnuvalar (otomatik kayıt, çok turlu takvim, giriş ücreti/ödül havuzu) — altyapı hazır; ekonomi Aşama 5 ile birlikte
+- ⬜ Çift eleme / İsviçre sistemi turnuva formatları
+- ⬜ Lig içi duyuru / sohbet (moderasyon gerektirir)
 
 ## AŞAMA 5 — Ekonomi
 - Paket tanımları + yayımlanan olasılık tabloları + sunucu tarafı (kriptografik RNG) paket açma, pity sayacı

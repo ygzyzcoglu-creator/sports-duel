@@ -47,7 +47,7 @@ Saf, yan etkisiz TypeScript:
 - `deckRules.ts` — deste doğrulama (sunucu ve istemci aynı kuralı çalıştırır)
 - (Aşama 2) `engine/` — deterministik, tohumlu RNG kullanan maç motoru
 
-## 3. Veritabanı şeması (Aşama 3 itibarıyla)
+## 3. Veritabanı şeması (Aşama 4 itibarıyla)
 
 ```
 users            (id uuid PK, username UQ, email UQ, password_hash, avatar, level, xp, created_at)
@@ -59,7 +59,7 @@ user_cards       (id uuid PK, user_id, card_id→card_definitions, source, acqui
                  -- her kart bir "örnek" (instance): ileride pazar/takas için tekil kimlik
 decks            (id uuid PK, user_id, sport, name, formation, lineup JSONB, tactics JSONB,
                   is_active, updated_at)                                       -- spor başına 1 aktif deste
-matches          (id uuid PK, sport, mode bot|quick|ranked|friendly|private, player1_id, player2_id NULL=bot,
+matches          (id uuid PK, sport, mode bot|quick|ranked|friendly|private|league|cup, player1_id, player2_id NULL=bot,
                   bot_level, status, state JSONB -- tam motor durumu (RNG dahil; istemciye asla gönderilmez)
                   turn_deadline, timeouts1, timeouts2, result 'p1'|'p2'|'draw', forfeit,
                   score1, score2, rating_change JSONB, created_at, finished_at)
@@ -70,12 +70,24 @@ user_avatars     (user_id PK, mime, data bytea ≤256KB)
 friendships      (user_lo, user_hi PK, requester, status pending|accepted)    -- çift başına tek satır
 ratings          (user_id, sport PK, rating, rd, volatility, games, wins, losses, draws)  -- Glicko-2
 mm_queue         (user_id PK, sport, mode quick|ranked, rating, enqueued_at)
-match_invites    (id, from_user, to_user, sport, status, match_id, expires_at)
+match_invites    (id, from_user, to_user, sport, status, match_id, expires_at, fixture_id NULL)
 private_rooms    (code PK [A-Z2-9]{6}, host_id, sport, status, match_id, expires_at)
+competitions     (id, kind league|cup, name, sport, emblem JSONB, owner_id, capacity, is_public, join_code UQ,
+                  double_round, playoff_size 0|2|4, round_days, archived)
+competition_members (competition_id, user_id PK, role owner|admin|member)
+competition_invites (id, competition_id, user_id, invited_by, status)          -- tek bekleyen davet
+competition_seasons (id, competition_id, number, status registration|regular|playoffs|finished,
+                  participants uuid[] -- başlangıçta dondurulur, seribaşı sırası; champion_id, runner_up_id)
+                  -- yarışma başına en fazla 1 açık sezon (kısmi UNIQUE index)
+fixtures         (id, season_id, stage regular|semi|final|cup, round, slot, home_id, away_id NULL=bay,
+                  status scheduled|playing|done|walkover|void, match_id, scores, winner_id, decided_by, deadline)
+user_trophies    (id, user_id, kind, title, detail, competition_id, coins)
+ranked_seasons   (id serial, name, starts_at, ends_at, status active|closed)  -- tek aktif sezon
+ranked_season_results (season_id, user_id, sport PK, rank, display, tier, games, wins, coins)
 schema_migrations(version, applied_at)
 ```
 
-Planlanan tablolar: `leagues`, `league_members`, `fixtures`, `seasons`, `tournaments` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5). · `friendships`, `match_invites` (3) · `leagues`, `league_members`, `fixtures`, `seasons` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5).
+Planlanan tablolar (Aşama 5): `pack_definitions`, `pack_openings`, `purchases`, `market_listings`.
 
 **Kritik kurallar (DB seviyesinde):**
 - `wallets.coins/gems` için `CHECK (>= 0)` — eksi bakiye imkânsız.
@@ -195,3 +207,19 @@ Hedef: güçlü kadro belirgin avantaj sağlasın, ama 15 OVR farkında bile zay
 - Arkadaşlar arası maçlar coin vermez.
 
 **Çok örnekli çalışma:** `REDIS_URL` ayarlanınca Socket.IO Redis adapter'ı devreye girer; bir örnekte tetiklenen bildirim diğer örneğe bağlı oyuncuya ulaşır ve çevrimiçi durumu (`fetchSockets`) tüm örnekleri görür. Bu, iki örnek + Redis ile elle doğrulandı. Kuyruk, maç durumu ve zamanlayıcılar zaten PostgreSQL'de olduğundan ek bir paylaşılan durum yoktur.
+
+## 10. Ligler, kupalar ve sezonlar (Aşama 4)
+
+**Kurallar `shared/competition.ts` içinde saf fonksiyonlar** (round robin, puan tablosu ve eşitlik bozma, playoff eşleşmeleri, eleme ağacı, ödül hesabı) ve birim testli. Sunucu (`competitionService.ts`) yalnızca kalıcı hale getirir.
+
+**Durum makinesi:** `registration → regular → (playoffs) → finished`. Her sonuç (maç, yönetici kararı, otomatik karar, ligden ayrılma) aynı transaction'da sezon satırı kilitlenerek işlenir ve `advance()` çağrılır: normal sezon bitince playoff/final ya da şampiyonluk; kupada tur bitince sonraki tur. Aynı anda biten iki maç sonraki turu iki kez oluşturamaz.
+
+**Fikstür maçı:** Oyuncu "Maçı Başlat" der → rakibe `fixture_id` taşıyan 60 sn'lik maç daveti gider (arkadaş olmak gerekmez). Kabul edilince fikstür kilitlenir, hâlâ `scheduled` ise `league`/`cup` modunda PvP maç açılır; ev sahibi her zaman 1. oyuncudur. Maç bitince `MatchService` kancası sonucu fikstüre yazar; iki taraf da kaybolduysa (sonuçsuz) fikstür yeniden oynanabilir hale gelir. Teslim → hükmen (4. turdan önce teslim "oynanmış maç" sayılmaz).
+
+**Oynanmayan maçlar:** Son tarih geçince yönetici hükmen galibiyet ya da (yalnızca ligde) iptal verebilir. Son tarih + 24 saatte dakikada bir çalışan iş otomatik karar verir: lig maçı iptal (iki tarafa 0-0 mağlubiyet), eleme maçında üst seribaşı tur atlar. Böylece hiçbir sezon takılı kalmaz. Ligden ayrılan / çıkarılan oyuncunun kalan maçları hükmen kaybedilir ve tabloda "(ayrıldı)" görünür.
+
+**Ödül ekonomisi (çiftçiliğe karşı):** Lig/kupa maçları tek tek coin vermez ve dereceyi etkilemez (XP yarım). Sezon sonunda trofe her zaman verilir; coin yalnızca: ≥4 oyuncu, karar maçlarının en az yarısı gerçekten oynanmış, oyuncu son 7 günde en fazla 2 kez lig/kupa coin'i almış. Şampiyon `min(400, 50 + 25·n)`, ikinci yarısı. Oyuncu başına en fazla 5 aktif yönetilen lig.
+
+**Dereceli sezonlar:** 28 gün; ilk istek veya sunucu açılışında otomatik açılır. Bitince (dakikalık iş ya da `npm run season:rollover -w server [-- --force]`): yerleştirmeyi tamamlamış herkes için final tablo `ranked_season_results`'a yazılır; kademe ödülü (Bronz 50 … Şampiyon 500) + ilk 3 bonusu (300/200/100) coin olarak ödenir ve deftere yazılır; ilk 3 ve Şampiyon kademesi trofe alır; dereceler 1500'e doğru yarı yarıya yaklaşır, RD ≥ 200, maç sayaçları sıfırlanır (yeniden yerleştirme). İşlem tek transaction'dır ve aktif sezon satırı kilitlenir; iki örnek aynı anda çalıştırsa bile ikinci kez ödeme yapılmaz.
+
+**Gizlilik:** Herkese açık profilde yalnızca çevrimiçi (insan vs insan) maçlar, dereceler, trofeler ve sezon sonuçları görünür. Bot maçları, cüzdan ve ödüller görünmez; çevrimiçi durumu yalnızca arkadaşlara gösterilir. Özel ligler dışarıdan 404 döner, katılım kodu yalnızca üyelere gösterilir.

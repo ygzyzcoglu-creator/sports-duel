@@ -1,0 +1,92 @@
+/* ---------- Leagues, rankings, public profiles (Aşama 4) ---------- */
+.leagues-page, .league-page, .rankings-page, .player-page { display: grid; gap: 16px; }
+.leagues-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.emblem { flex: 0 0 auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
+
+.league-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+.league-card { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.03); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.league-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.league-card h3 { margin: 0; font-size: 18px; }
+.league-card p { margin: 2px 0 6px; }
+.status-pill, .role-pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); margin-right: 6px; }
+.status-pill.s-registration { color: var(--accent); border-color: rgba(34,211,238,0.4); }
+.status-pill.s-regular { color: var(--ok); border-color: rgba(52,211,153,0.4); }
+.status-pill.s-playoffs { color: var(--gold); border-color: rgba(245,196,81,0.5); }
+.role-pill { color: var(--gold); border-color: rgba(245,196,81,0.4); }
+
+.create-form { display: grid; gap: 12px; padding: 14px; margin: 10px 0; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(0,0,0,0.25); }
+.create-form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.create-form label.check, label.check { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; }
+.create-preview { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-size: 22px; }
+.emblem-editor { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
+.emblem-editor legend { color: var(--muted); font-size: 13px; padding: 0 6px; }
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatches button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.15); cursor: pointer; }
+.swatches button.on { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+
+.league-head { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: linear-gradient(120deg, rgba(34,211,238,0.07), var(--panel) 55%); }
+.league-title { flex: 1; min-width: 220px; }
+.league-title h1 { margin: 0; }
+.league-title p { margin: 4px 0 8px; }
+.champion-line { margin: 8px 0 0; color: var(--gold); }
+.league-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.join-code-panel { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.join-code-panel h2 { margin: 0; }
+.room-code.small-code { font-size: 34px; }
+.tabs-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.table-scroll { overflow-x: auto; }
+.standings td, .standings th { text-align: center; }
+.standings td:nth-child(2), .standings th:nth-child(2) { text-align: left; white-space: nowrap; }
+.standings tr.qualify td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+.history tr.me td { background: rgba(34,211,238,0.08); }
+.standings .form { white-space: nowrap; }
+.standings .form .res { margin-right: 2px; }
+
+.round h3, .bracket-col h3 { margin: 14px 0 6px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.fixture-list { display: grid; gap: 6px; }
+.fixture { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 4px 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.03); }
+.fixture.mine { border-color: rgba(34,211,238,0.4); }
+.fixture .fx-side { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fixture .fx-side.away { text-align: right; }
+.fixture .fx-side a { color: var(--text); text-decoration: none; }
+.fixture .fx-side a.winner { color: var(--gold); font-weight: 700; }
+.fixture .fx-score { display: grid; justify-items: center; font-family: var(--display); font-size: 18px; min-width: 64px; }
+.fixture .fx-score small { font-family: var(--body, inherit); font-size: 11px; color: var(--muted); }
+.fixture .live { color: var(--danger); font-size: 13px; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .4; } }
+.fixture .fx-meta { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.fixture .fx-meta:empty { display: none; }
+.bracket { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+.bracket-col { display: grid; align-content: space-around; gap: 10px; }
+
+.rank-controls { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.rank-table td.rank { font-family: var(--display); font-size: 18px; }
+.rank-table td.rank.r1 { color: var(--gold); } .rank-table td.rank.r2 { color: #cbd5e1; } .rank-table td.rank.r3 { color: #c08457; }
+.rank-table tr.gap td { text-align: center; color: var(--muted); }
+.player-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+.reward-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.reward-list li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 8px; background: rgba(255,255,255,0.03); font-size: 14px; }
+.podium { margin-bottom: 10px; }
+.podium ol { margin: 4px 0 0 18px; padding: 0; font-size: 14px; }
+.trophy-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.trophy { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); }
+.trophy svg { color: #cbd5e1; flex: 0 0 auto; }
+.trophy.t-league_champion svg, .trophy.t-cup_winner svg, .trophy.t-ranked_season svg { color: var(--gold); filter: drop-shadow(0 0 8px rgba(245,196,81,0.5)); }
+.trophy small { display: block; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 820px) {
+  .leagues-grid { grid-template-columns: 1fr; }
+  .league-head { justify-content: center; text-align: center; }
+  .league-actions { justify-content: center; width: 100%; }
+}
+.create-form .form-field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+/* The generic history table hides columns 5–6 on phones; league tables need every column (they scroll instead). */
+@media (max-width: 820px) {
+  .history.standings th, .history.standings td, .history.rank-table th, .history.rank-table td { display: table-cell; }
+  .history.standings th, .history.standings td { padding: 6px 5px; }
+  .history.standings .form .res { display: none; }
+  .history.standings .form .res:nth-last-child(-n+3) { display: inline-flex; }
+}
+/* Usernames are shown as typed (no locale uppercasing turning "lia" into "LİA"). */
+.username-title { text-transform: none; }

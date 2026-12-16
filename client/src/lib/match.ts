@@ -1,7 +1,7 @@
 import type { BotLevel, MatchSummary, MatchView, Sport, TurnAction } from '@sports-duel/shared';
 import { api } from './api';
 
-export type MatchMode = 'bot' | 'quick' | 'ranked' | 'friendly' | 'private';
+export type MatchMode = 'bot' | 'quick' | 'ranked' | 'friendly' | 'private' | 'league' | 'cup';
 export interface Rewards { coins: number; xp: number; capped: boolean; levelUp: number | null }
 
 export interface MatchDto {
@@ -16,6 +16,8 @@ export interface MatchDto {
   summary: MatchSummary | null;
   rewards: Rewards | null;
   ratingChange: { before: number; after: number } | null;
+  /** Set for league/cup fixture matches. */
+  competition: { id: string; name: string; kind: 'league' | 'cup'; stage: string } | null;
   /** null for bot matches. */
   opponent: { id: string; online: boolean } | null;
 }
@@ -62,4 +64,4 @@ export const friendsApi = {
 };
 
 export const LEVEL_LABELS: Record<BotLevel, string> = { easy: 'Kolay', normal: 'Normal', hard: 'Zor' };
-export const MODE_LABELS: Record<MatchMode, string> = { bot: 'Bot', quick: 'Quick Match', ranked: 'Ranked', friendly: 'Dostluk', private: 'Özel Oda' };
+export const MODE_LABELS: Record<MatchMode, string> = { bot: 'Bot', quick: 'Quick Match', ranked: 'Ranked', friendly: 'Dostluk', private: 'Özel Oda', league: 'Lig Maçı', cup: 'Kupa Maçı' };

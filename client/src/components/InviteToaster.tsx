@@ -47,7 +47,9 @@ export function InviteToaster() {
         <div key={i.id} className="invite-card" role="alertdialog" aria-label={`${i.from.username} seni maça davet ediyor`}>
           <Icon name={i.sport} size={28} />
           <div className="invite-text">
-            <b>{i.from.username}</b> seni <span lang="en">{SPORT_LABELS[i.sport]}</span> dostluk maçına davet ediyor
+            {i.fixture
+              ? <><b>{i.from.username}</b> seni <b>{i.fixture.competitionName}</b> {i.fixture.kind === 'cup' ? 'kupa' : 'lig'} maçına çağırıyor</>
+              : <><b>{i.from.username}</b> seni <span lang="en">{SPORT_LABELS[i.sport]}</span> dostluk maçına davet ediyor</>}
             <small>{Math.max(0, Math.ceil((new Date(i.expiresAt).getTime() - now) / 1000))} sn</small>
           </div>
           <div className="invite-actions">

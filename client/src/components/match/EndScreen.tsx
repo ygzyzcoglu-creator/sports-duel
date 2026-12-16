@@ -61,6 +61,9 @@ export function EndScreen({ match, onRematch, busy, rematchLabel = 'Tekrar Oyna'
         {match.mode !== 'bot' && match.rewards && match.rewards.coins === 0 && !match.rewards.capped && (match.mode === 'friendly' || match.mode === 'private') && (
           <p className="muted small center">Dostluk ve özel oda maçları coin vermez.</p>
         )}
+        {match.competition && (
+          <p className="muted small center">Sonuç <b>{match.competition.name}</b> fikstürüne işlendi. Lig ve kupa maçları coin vermez; ödül sezon sonunda ilk iki sıraya verilir.</p>
+        )}
         {match.rewards?.capped && <p className="muted small center">Günlük ödüllü bot maçı sınırına ulaştın; bugün coin verilmiyor.</p>}
         <div className="actions center">
           <button className="btn primary" onClick={onRematch} disabled={busy}>{rematchLabel}</button>

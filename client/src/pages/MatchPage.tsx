@@ -196,6 +196,7 @@ export function MatchPage() {
 
   const rematch = async () => {
     if (match.mode === 'friendly') return nav('/friends');
+    if (match.competition) return nav(`/leagues/${match.competition.id}`);
     if (match.mode !== 'bot') return nav(`/online?sport=${match.sport}`);
     setBusy(true);
     try {
@@ -237,7 +238,7 @@ export function MatchPage() {
           <div className="sb-score"><b>{mySide.score}</b><span>–</span><b>{oppSide.score}</b></div>
           <div className="sb-meta">
             Tur {Math.min(v.turn, v.maxTurns)}/{v.maxTurns}
-            {' · '}{match.level ? <>Bot: {LEVEL_LABELS[match.level]}</> : MODE_LABELS[match.mode]}
+            {' · '}{match.level ? <>Bot: {LEVEL_LABELS[match.level]}</> : match.competition ? `${match.competition.name} · ${MODE_LABELS[match.mode]}` : MODE_LABELS[match.mode]}
           </div>
           {match.status === 'active' && remaining !== null && (
             <div className={`sb-timer ${remaining <= 10 ? 'low' : ''}`}><Icon name="star" size={12} /> {remaining} sn</div>
@@ -329,7 +330,7 @@ export function MatchPage() {
           onDone={() => replayDone(replay.next)} />
       )}
       {!replay && match.status === 'finished' && <EndScreen match={match} onRematch={rematch} busy={busy}
-        rematchLabel={match.mode === 'bot' ? 'Tekrar Oyna' : match.mode === 'friendly' ? 'Arkadaşlar' : 'Yeni Maç'} />}
+        rematchLabel={match.mode === 'bot' ? 'Tekrar Oyna' : match.mode === 'friendly' ? 'Arkadaşlar' : match.competition ? (match.competition.kind === 'cup' ? 'Kupaya Dön' : 'Lige Dön') : 'Yeni Maç'} />}
       {toast && <div className="toast err" role="status">{toast}</div>}
     </div>
   );

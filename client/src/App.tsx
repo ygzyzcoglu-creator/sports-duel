@@ -16,6 +16,10 @@ import { ComingSoonPage } from './pages/ComingSoonPage';
 import { MatchPage } from './pages/MatchPage';
 import { OnlinePage } from './pages/OnlinePage';
 import { FriendsPage } from './pages/FriendsPage';
+import { LeaguesPage } from './pages/LeaguesPage';
+import { LeagueDetailPage } from './pages/LeagueDetailPage';
+import { RankingsPage } from './pages/RankingsPage';
+import { PlayerPage } from './pages/PlayerPage';
 
 // One silent attempt per page load to resume a session from the refresh cookie.
 let resumeAttempt: Promise<string | null> | null = null;
@@ -62,6 +66,10 @@ export function App() {
           <Route path="/match/:id" element={<MatchPage />} />
           <Route path="/online" element={<OnlinePage />} />
           <Route path="/friends" element={<FriendsPage />} />
+          <Route path="/leagues" element={<LeaguesPage />} />
+          <Route path="/leagues/:id" element={<LeagueDetailPage />} />
+          <Route path="/rankings" element={<RankingsPage />} />
+          <Route path="/players/:username" element={<PlayerPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

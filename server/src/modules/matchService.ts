@@ -9,7 +9,7 @@ import { loadOwned } from './collection';
 import { AppError, notFound } from '../lib/errors';
 import { withTransaction, type Client, type Queryable } from '../db/pool';
 
-export type MatchMode = 'bot' | 'quick' | 'ranked' | 'friendly' | 'private';
+export type MatchMode = 'bot' | 'quick' | 'ranked' | 'friendly' | 'private' | 'league' | 'cup';
 
 export interface MatchRow {
   id: string; sport: Sport; mode: MatchMode; player1_id: string; player2_id: string | null; bot_level: BotLevel | null;
@@ -22,9 +22,9 @@ export interface RatingChange { before: number; after: number }
 
 /** Coin rewards are modest; a shared daily cap stops farming. Friendly/private matches pay no coins (no collusion farming). */
 export const REWARDS = {
-  winCoins: { bot: { easy: 20, normal: 35, hard: 50 }, quick: 40, ranked: 50, friendly: 0, private: 0 },
+  winCoins: { bot: { easy: 20, normal: 35, hard: 50 }, quick: 40, ranked: 50, friendly: 0, private: 0, league: 0, cup: 0 },
   drawShare: 0.4,
-  lossCoins: { bot: 10, quick: 10, ranked: 10, friendly: 0, private: 0 } as Record<MatchMode, number>,
+  lossCoins: { bot: 10, quick: 10, ranked: 10, friendly: 0, private: 0, league: 0, cup: 0 } as Record<MatchMode, number>,
   xp: { win: 120, draw: 70, loss: 40 },
   socialXpShare: 0.5,
   dailyRewardedMatches: 12,
@@ -39,7 +39,14 @@ const sideOfRow = (r: MatchRow, uid: string): Side | null => (r.player1_id === u
 const userOfSide = (r: MatchRow, s: Side) => (s === 0 ? r.player1_id : r.player2_id);
 const humanSides = (r: MatchRow): Side[] => (r.player2_id ? [0, 1] : [0]);
 
+/** Called inside the finishing transaction; returns a callback to run after commit (e.g. push notifications). */
+export type FinishHook = (c: Client, r: MatchRow, abandoned: boolean) => Promise<(() => void) | null>;
+
 export class MatchService {
+  private finishHooks: FinishHook[] = [];
+  private afterCommit = new Map<string, (() => void)[]>();
+  onFinish(h: FinishHook) { this.finishHooks.push(h); }
+
   /** Matches finished as abandoned (both sides timed out) in this process; persisted via forfeit+draw. */
   private abandoned = new Set<string>();
   private sweeper: NodeJS.Timeout | null = null;
@@ -184,6 +191,10 @@ export class MatchService {
       r.forfeit = r.state.forfeit !== null || abandoned;
       if (r.mode === 'ranked' && !abandoned) r.rating_change = await this.rate(c, r);
       for (const s of humanSides(r)) await this.grantRewards(c, r, s, abandoned);
+      for (const h of this.finishHooks) {
+        const after = await h(c, r, abandoned);
+        if (after) this.afterCommit.set(r.id, [...(this.afterCommit.get(r.id) ?? []), after]);
+      }
     }
     const res = r.state.result;
     await c.query(
@@ -257,7 +268,15 @@ export class MatchService {
       if (rows[0]) rewards = { coins: rows[0].coins, xp: rows[0].xp, capped: rows[0].capped, levelUp: rows[0].level_up };
     }
     const oppId = userOfSide(r, (1 - side) as Side);
+    let competition: { id: string; name: string; kind: string; stage: string } | null = null;
+    if (r.mode === 'league' || r.mode === 'cup') {
+      const { rows } = await q.query(
+        `SELECT co.id, co.name, co.kind, f.stage FROM fixtures f JOIN competition_seasons s ON s.id = f.season_id
+         JOIN competitions co ON co.id = s.competition_id WHERE f.match_id=$1`, [r.id]);
+      competition = rows[0] ?? null;
+    }
     return {
+      competition,
       id: r.id, sport: r.sport, mode: r.mode, level: r.bot_level, status: r.status,
       deadline: r.status === 'active' ? r.turn_deadline?.toISOString() ?? null : null,
       serverNow: new Date().toISOString(),
@@ -271,6 +290,9 @@ export class MatchService {
 
   /** Pushes each human player their own view. */
   async notify(r: MatchRow, event: 'match:update' | 'match:found' = 'match:update') {
+    const after = this.afterCommit.get(r.id);
+    this.afterCommit.delete(r.id);
+    for (const fn of after ?? []) fn();
     for (const s of humanSides(r)) {
       const uid = userOfSide(r, s)!;
       this.app.realtime.toUser(uid, event, { match: await this.dto(this.app.pool, r, s) });

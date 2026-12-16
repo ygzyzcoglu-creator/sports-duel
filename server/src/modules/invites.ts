@@ -13,16 +13,21 @@ export const INVITE_SECONDS = 60;
 export const ROOM_MINUTES = 15;
 const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
+export const inviteDto = (r: Record<string, any>) => ({
+  id: r.id, sport: r.sport, status: r.status, matchId: r.match_id, expiresAt: r.expires_at.toISOString(),
+  from: { id: r.from_user, username: r.from_name }, to: { id: r.to_user, username: r.to_name },
+  // Set when the invite is a league/cup fixture challenge.
+  fixture: r.fixture_id ? { id: r.fixture_id, competitionId: r.competition_id, competitionName: r.competition_name, kind: r.competition_kind } : null,
+});
+export const inviteSelect = `SELECT i.*, fu.username AS from_name, tu.username AS to_name,
+    co.id AS competition_id, co.name AS competition_name, co.kind AS competition_kind
+  FROM match_invites i JOIN users fu ON fu.id = i.from_user JOIN users tu ON tu.id = i.to_user
+  LEFT JOIN fixtures fx ON fx.id = i.fixture_id LEFT JOIN competition_seasons cs ON cs.id = fx.season_id
+  LEFT JOIN competitions co ON co.id = cs.competition_id`;
+
 /** Friendly-match invites and private rooms. Both create the match only when the second player accepts/joins. */
 export async function socialMatchRoutes(app: FastifyInstance) {
   const svc = app.matches;
-
-  const inviteDto = (r: Record<string, any>) => ({
-    id: r.id, sport: r.sport, status: r.status, matchId: r.match_id, expiresAt: r.expires_at.toISOString(),
-    from: { id: r.from_user, username: r.from_name }, to: { id: r.to_user, username: r.to_name },
-  });
-  const inviteSelect = `SELECT i.*, fu.username AS from_name, tu.username AS to_name FROM match_invites i
-    JOIN users fu ON fu.id = i.from_user JOIN users tu ON tu.id = i.to_user`;
 
   app.post('/api/invites', { preHandler: authenticate, config: { rateLimit: { max: 20, timeWindow: '1 minute' } } }, async (req, reply) => {
     const { userId, sport } = z.object({ userId: z.string().uuid(), sport: sportSchema }).parse(req.body);
@@ -64,8 +69,23 @@ export async function socialMatchRoutes(app: FastifyInstance) {
         await c.query(`UPDATE match_invites SET status='expired' WHERE id=$1`, [id]);
         throw new AppError(409, 'invite_expired', 'Davetin süresi doldu.');
       }
-      // The inviter is player 1 (sees their own side at the bottom like the invitee).
-      const match: MatchRow = await svc.createPvp(c, inv.sport, 'friendly', inv.from_user, uid);
+      let match: MatchRow;
+      if (inv.fixture_id) {
+        // League/cup fixture: the home player is player 1 whoever challenged; the fixture must still be open.
+        const { rows: fr } = await c.query(
+          `SELECT f.*, co.kind FROM fixtures f JOIN competition_seasons s ON s.id = f.season_id JOIN competitions co ON co.id = s.competition_id
+           WHERE f.id=$1 FOR UPDATE OF f`, [inv.fixture_id]);
+        const f = fr[0];
+        if (!f || f.status !== 'scheduled') {
+          await c.query(`UPDATE match_invites SET status='cancelled' WHERE id=$1`, [id]);
+          throw new AppError(409, 'fixture_closed', 'Bu fikstür maçı artık oynanamaz.');
+        }
+        match = await svc.createPvp(c, inv.sport, f.kind, f.home_id, f.away_id);
+        await c.query(`UPDATE fixtures SET status='playing', match_id=$2 WHERE id=$1`, [f.id, match.id]);
+      } else {
+        // The inviter is player 1 (sees their own side at the bottom like the invitee).
+        match = await svc.createPvp(c, inv.sport, 'friendly', inv.from_user, uid);
+      }
       await c.query(`UPDATE match_invites SET status='accepted', match_id=$2 WHERE id=$1`, [id, match.id]);
       await c.query('DELETE FROM mm_queue WHERE user_id = ANY($1)', [[inv.from_user, uid]]);
       return { match, from: inv.from_user as string };

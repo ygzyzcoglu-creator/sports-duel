@@ -26,6 +26,8 @@ npm run dev:client     # Oyun → http://localhost:5173
 
 Ortam değişkenleri (server): `DATABASE_URL`, `JWT_SECRET` (production'da zorunlu, ≥32 karakter), `PORT`, `CORS_ORIGINS`, `STARTER_COINS`, `REDIS_URL` (isteğe bağlı; ayarlanırsa Socket.IO Redis adapter'ı açılır ve bildirimler/çevrimiçi durumu tüm sunucu örneklerinde paylaşılır).
 
+Dereceli sezon 28 gün sürer ve sunucu tarafından otomatik devredilir; elle kapatmak için: `npm run season:rollover -w server -- --force`.
+
 Çevrimiçi modları denemek için iki ayrı tarayıcı (ya da bir gizli pencere) açıp iki hesapla giriş yap.
 
 ## Testler
@@ -35,6 +37,7 @@ npm run typecheck
 node e2e/phase1.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # uçtan uca (Playwright)
 node e2e/phase2.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # bota karşı tam maç (futbol + basketbol)
 node e2e/phase3.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # iki oyuncu: arkadaşlık, davet, PvP, ranked, özel oda
+node e2e/phase4.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # üç oyuncu: lig kur/katıl, sezon, fikstür maçı, kupa, sıralama
 npm run sim -w server -- 10000             # denge simülasyonu (maç/eşleşme sayısı)
 ```
 

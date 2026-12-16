@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { BOT_LEVELS, MATCH_RULES, type BotLevel, type TurnAction } from '@sports-duel/shared';
+import { perUserLimit } from '../lib/rateLimit';
 import { authenticate } from './auth';
 import { buildBotSide } from './botOpponent';
 import { withTransaction } from '../db/pool';
@@ -76,19 +77,7 @@ export async function matchRoutes(app: FastifyInstance) {
     return getOne(id, req.user.sub);
   });
 
-  // Per-user limit (rate limiting runs before auth, so the token is verified here just to get the key).
-  const actionLimit = {
-    rateLimit: {
-      max: 40, timeWindow: '10 seconds',
-      keyGenerator: (req: { headers: Record<string, unknown>; ip: string }) => {
-        const h = req.headers.authorization;
-        if (typeof h === 'string' && h.startsWith('Bearer ')) {
-          try { return `u:${app.jwt.verify<{ sub: string }>(h.slice(7)).sub}`; } catch { /* fall through */ }
-        }
-        return `ip:${req.ip}`;
-      },
-    },
-  };
+  const actionLimit = perUserLimit(app, 40, '10 seconds');
 
   app.post('/api/matches/:id/action', { preHandler: authenticate, config: actionLimit }, async (req) => {
     const { id } = idParam.parse(req.params);

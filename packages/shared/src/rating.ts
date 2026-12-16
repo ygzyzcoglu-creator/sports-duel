@@ -46,7 +46,7 @@ export function glicko2(me: Rating, opp: Rating, score: number): Rating {
 }
 
 /** Conservative display rating: new accounts start low and climb as RD shrinks. */
-export const displayRating = (r: Rating) => Math.max(0, Math.round(r.rating - 2 * r.rd + 350));
+export const displayRating = (r: Pick<Rating, 'rating' | 'rd'>) => Math.max(0, Math.round(r.rating - 2 * r.rd + 350));
 
 export const RANK_TIERS = [
   { id: 'bronze', name: 'Bronz', min: 0, color: '#c08457' },

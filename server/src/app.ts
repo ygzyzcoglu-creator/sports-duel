@@ -18,6 +18,9 @@ import { MatchService } from './modules/matchService';
 import { friendRoutes } from './modules/friends';
 import { socialMatchRoutes } from './modules/invites';
 import { matchmakingRoutes } from './modules/matchmaking';
+import { competitionRoutes } from './modules/competitions';
+import { CompetitionService } from './modules/competitionService';
+import { rankingRoutes, rolloverRankedSeason } from './modules/rankings';
 import { Realtime } from './realtime';
 import { SESSION } from './modules/auth';
 
@@ -37,6 +40,8 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   app.decorate('catalog', catalog);
   app.decorate('realtime', new Realtime());
   app.decorate('matches', new MatchService(app));
+  app.decorate('competitions', new CompetitionService(app));
+  app.matches.onFinish((c, r, abandoned) => app.competitions.onMatchFinished(c, r, abandoned));
 
   await app.register(helmet, { contentSecurityPolicy: false });
   await app.register(cors, { origin: opts.config.corsOrigins, credentials: true });
@@ -64,9 +69,23 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   await app.register(friendRoutes);
   await app.register(socialMatchRoutes);
   await app.register(matchmakingRoutes);
+  await app.register(competitionRoutes);
+  await app.register(rankingRoutes);
 
   await app.realtime.attach(app, opts.config.redisUrl);
-  if (opts.background !== false) app.addHook('onReady', async () => app.matches.startSweeper());
+  if (opts.background !== false) {
+    app.addHook('onReady', async () => app.matches.startSweeper());
+    // Slow jobs, once a minute: ranked season rollover and league/cup auto-settle of overdue fixtures.
+    let slow: NodeJS.Timeout | null = null;
+    app.addHook('onReady', async () => {
+      slow = setInterval(() => {
+        rolloverRankedSeason(app).catch((err) => app.log.error({ err }, 'ranked rollover failed'));
+        app.competitions.autoSettle().catch((err) => app.log.error({ err }, 'auto-settle failed'));
+      }, 60_000);
+      slow.unref();
+    });
+    app.addHook('onClose', async () => { if (slow) clearInterval(slow); });
+  }
   app.addHook('onClose', async () => app.matches.stop());
   return app;
 }

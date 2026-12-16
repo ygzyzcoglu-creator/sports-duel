@@ -65,8 +65,8 @@ export function ProfilePage() {
           {avatarMsg && <small className="err">{avatarMsg}</small>}
         </div>
         <div>
-          <h1>{user.username}</h1>
-          <p className="muted">Üyelik: {new Date(user.createdAt).toLocaleDateString('tr-TR')}</p>
+          <h1 className="username-title">{user.username}</h1>
+          <p className="muted">Üyelik: {new Date(user.createdAt).toLocaleDateString('tr-TR')} · <Link to={`/players/${user.username}`}>Herkese açık profilim ve trofelerim</Link> · <Link to="/rankings">Sıralama</Link></p>
           <div className="level">
             <b>Seviye {user.level}</b>
             <div className="bar"><i style={{ width: `${(user.xp % XP_PER_LEVEL) / 10}%` }} /></div>
@@ -125,7 +125,6 @@ export function ProfilePage() {
       <section className="panel">
         <h2>Henüz aktif olmayan profil alanları</h2>
         <ul className="muted">
-          <li>Global sıralama tablosu ve sezonlar — Aşama 4 (derecen şimdiden hesaplanıyor)</li>
           <li>Başarımlar — Aşama 5</li>
         </ul>
       </section>

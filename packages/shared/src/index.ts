@@ -8,3 +8,4 @@ export * from './deckRules';
 export * from './api';
 export * from './engine';
 export * from './rating';
+export * from './competition';

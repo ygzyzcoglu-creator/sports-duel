@@ -5,6 +5,8 @@ import { refreshSession, useAuth } from './auth';
 export interface InviteDto {
   id: string; sport: 'football' | 'basketball'; status: string; matchId: string | null; expiresAt: string;
   from: { id: string; username: string }; to: { id: string; username: string };
+  /** Set when the invite is a league/cup fixture challenge. */
+  fixture: { id: string; competitionId: string; competitionName: string; kind: 'league' | 'cup' } | null;
 }
 
 type Listener = (data: any) => void;
@@ -17,6 +19,8 @@ interface RealtimeState {
   presence: Record<string, boolean>;
   /** Bumped when the friend list should be reloaded. */
   friendsVersion: number;
+  /** Bumped on any league/cup change or invitation, so open competition screens reload. */
+  competitionVersion: number;
   dismissInvite: (id: string) => void;
 }
 
@@ -25,6 +29,7 @@ export const useRealtime = create<RealtimeState>((set) => ({
   invites: [],
   presence: {},
   friendsVersion: 0,
+  competitionVersion: 0,
   dismissInvite: (id) => set((s) => ({ invites: s.invites.filter((i) => i.id !== id) })),
 }));
 
@@ -68,6 +73,9 @@ export function connectRealtime() {
   socket.on('presence', (d: { userId: string; online: boolean }) =>
     useRealtime.setState((s) => ({ presence: { ...s.presence, [d.userId]: d.online } })));
   socket.on('friends:changed', () => useRealtime.setState((s) => ({ friendsVersion: s.friendsVersion + 1 })));
+  const bumpCompetitions = () => useRealtime.setState((s) => ({ competitionVersion: s.competitionVersion + 1 }));
+  socket.on('competition:update', bumpCompetitions);
+  socket.on('competition:invite', bumpCompetitions);
   socket.onAny((event, data) => emitLocal(event, data));
 }
 
