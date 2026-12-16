@@ -6,6 +6,8 @@ export interface Config {
   corsOrigins: string[];
   starterCoins: number;
   isProduction: boolean;
+  /** Optional: enables the Socket.IO Redis adapter for running several server instances. */
+  redisUrl?: string;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -20,5 +22,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     corsOrigins: (env.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((s) => s.trim()),
     starterCoins: Number(env.STARTER_COINS ?? 500),
     isProduction,
+    redisUrl: env.REDIS_URL || undefined,
   };
 }

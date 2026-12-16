@@ -27,11 +27,19 @@ Durum işaretleri: ✅ bitti · 🟡 kısmi · ⬜ yapılmadı
 - 🟡 Bot zorlukları arasındaki fark küçük (Zor ≈ Normal); daha akıllı "Zor" bot sonraki iterasyon
 - ⬜ Gerçek oyuncuya karşı maç → Aşama 3 (motor buna hazır: iki taraf da insan olabilir)
 
-## AŞAMA 3 — Çevrimiçi
-- Socket.IO + Redis; refresh token rotasyonu
-- Quick / Ranked (MMR, Glicko-2) / Friendly / Private Room (kodla)
-- Arkadaşlık istekleri, presence, maç daveti
-- Yeniden bağlanma, hamle süresi aşımı, terk cezası, sunucu tarafı hile önleme (niyet doğrulama, hız sınırlama)
+## AŞAMA 3 — Çevrimiçi ✅
+- ✅ Socket.IO (yalnızca sunucu→istemci bildirim), isteğe bağlı Redis adapter (iki örnekle doğrulandı)
+- ✅ 15 dk erişim belirteci + httpOnly refresh cookie, rotasyon ve yeniden kullanım tespiti, sunucu tarafı çıkış
+- ✅ Quick Match ve Ranked Match (PostgreSQL kuyruğu, derece aralığı bekledikçe genişler; Glicko-2, 5 maçlık yerleştirme)
+- ✅ Arkadaşlık: arama, istek / kabul / reddet / çıkar, canlı çevrimiçi durumu ve "maçta" durumu
+- ✅ Dostluk maçı daveti (60 sn, yalnızca çevrimiçi arkadaşlara), her ekranda açılan davet bildirimi
+- ✅ Private Room (6 karakterlik kod, 15 dk geçerli)
+- ✅ İnsan vs insan maç: gizli eşzamanlı hamle, rakip durumu, tur zamanlayıcısı sunucuda (sayfa kapalı olsa bile), yeniden bağlanma, terk = hükmen
+- ✅ Profil fotoğrafı yükleme, derece kartları, PvP maç geçmişi; oyuncu başına tek aktif maç DB seviyesinde
+- ✅ Kötüye kullanım önlemleri: dostluk maçları coin vermez, erken teslimde kazanana coin yok, hamle uçlarında kullanıcı başına hız sınırı
+- ⬜ Başka oyuncunun herkese açık profil sayfası (Aşama 4, sıralama tablosuyla birlikte)
+- ⬜ Maç içi sohbet / emote (moderasyon gerektirdiği için bilinçli olarak eklenmedi)
+- ⬜ Engelleme / şikâyet sistemi (Aşama 6 güvenlik paketi)
 
 ## AŞAMA 4 — Rekabet
 - Kullanıcı ligleri (isim, logo, kapasite, davet, yönetici, fikstür, puan tablosu, playoff, sezon, ödül)

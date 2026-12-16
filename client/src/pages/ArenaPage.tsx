@@ -108,18 +108,18 @@ export function ArenaPage() {
           {startError && <p className="err small">{startError}</p>}
         </div>
         {[
-          { t: 'Quick Match', d: 'Hızlı eşleşme' },
-          { t: 'Ranked Match', d: 'Lig derecesi için' },
-          { t: 'Friendly / Private Room', d: 'Arkadaşınla oyna' },
+          { t: 'Quick Match', d: 'Hızlı eşleşme · gerçek rakip', to: `/online?sport=${sport}` },
+          { t: 'Ranked Match', d: 'Glicko-2 derecesi için', to: `/online?sport=${sport}` },
+          { t: 'Friendly / Private Room', d: 'Arkadaşınla ya da oda koduyla', to: `/online?sport=${sport}` },
         ].map((m) => (
-          <div key={m.t} className="mode-tile locked" aria-disabled>
+          <Link key={m.t} className="mode-tile live" to={m.to}>
             <h3 lang="en">{m.t}</h3>
             <p>{m.d}</p>
-            <span className="phase-badge"><Icon name="lock" size={12} /> Aşama 3</span>
-          </div>
+            <span className="btn small">Online Battle →</span>
+          </Link>
         ))}
       </section>
-      <p className="muted small">Bot maçları gerçek maç motoruyla sunucuda oynanır; ödüller günde {12} maçla sınırlıdır. Çevrimiçi eşleştirme (Quick/Ranked/Friendly) Aşama 3'te gelecek ve o zamana kadar bilinçli olarak devre dışı.</p>
+      <p className="muted small">Bot maçları gerçek maç motoruyla sunucuda oynanır; ödüller günde {12} maçla sınırlıdır. Çevrimiçi modlar gerçek oyuncularla oynanır; rakip bulunamazsa bota düşülmez.</p>
     </div>
   );
 }

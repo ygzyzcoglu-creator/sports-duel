@@ -3,6 +3,7 @@ import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import jwt from '@fastify/jwt';
 import rateLimit from '@fastify/rate-limit';
+import cookie from '@fastify/cookie';
 import { ZodError } from 'zod';
 import type { Config } from './config';
 import type { Pool } from './db/pool';
@@ -13,23 +14,35 @@ import { collectionRoutes } from './modules/collection';
 import { deckRoutes } from './modules/decks';
 import { profileRoutes } from './modules/profile';
 import { matchRoutes } from './modules/matches';
+import { MatchService } from './modules/matchService';
+import { friendRoutes } from './modules/friends';
+import { socialMatchRoutes } from './modules/invites';
+import { matchmakingRoutes } from './modules/matchmaking';
+import { Realtime } from './realtime';
+import { SESSION } from './modules/auth';
 
 declare module 'fastify' {
-  interface FastifyInstance { pool: Pool; config: Config; catalog: CardCatalog }
+  interface FastifyInstance {
+    pool: Pool; config: Config; catalog: CardCatalog; realtime: Realtime; matches: MatchService;
+    runMatcher: () => Promise<unknown[]>;
+  }
 }
 
-export async function buildApp(opts: { config: Config; pool: Pool; logger?: boolean }): Promise<FastifyInstance> {
+export async function buildApp(opts: { config: Config; pool: Pool; logger?: boolean; background?: boolean }): Promise<FastifyInstance> {
   const app = Fastify({ logger: opts.logger ?? false, bodyLimit: 64 * 1024, trustProxy: opts.config.isProduction });
   const catalog = new CardCatalog(opts.pool);
   await catalog.reload();
   app.decorate('pool', opts.pool);
   app.decorate('config', opts.config);
   app.decorate('catalog', catalog);
+  app.decorate('realtime', new Realtime());
+  app.decorate('matches', new MatchService(app));
 
   await app.register(helmet, { contentSecurityPolicy: false });
-  await app.register(cors, { origin: opts.config.corsOrigins });
+  await app.register(cors, { origin: opts.config.corsOrigins, credentials: true });
+  await app.register(cookie);
   await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
-  await app.register(jwt, { secret: opts.config.jwtSecret, sign: { expiresIn: '7d' } });
+  await app.register(jwt, { secret: opts.config.jwtSecret, sign: { expiresIn: SESSION.accessTtl } });
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
     if (err instanceof ZodError)
@@ -48,5 +61,12 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   await app.register(deckRoutes);
   await app.register(profileRoutes);
   await app.register(matchRoutes);
+  await app.register(friendRoutes);
+  await app.register(socialMatchRoutes);
+  await app.register(matchmakingRoutes);
+
+  await app.realtime.attach(app, opts.config.redisUrl);
+  if (opts.background !== false) app.addHook('onReady', async () => app.matches.startSweeper());
+  app.addHook('onClose', async () => app.matches.stop());
   return app;
 }

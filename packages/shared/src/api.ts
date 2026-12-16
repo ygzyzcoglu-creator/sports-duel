@@ -59,7 +59,11 @@ export interface ProfileResponse {
     matchesPlayed: number;
     wins: number;
   };
+  /** Ranked ratings per sport (display value, conservative); null = no ranked games yet. */
+  ratings: Record<Sport, RatingInfo | null>;
 }
+
+export interface RatingInfo { display: number; tier: string; tierName: string; placement: boolean; games: number; wins: number; losses: number; draws: number }
 
 export interface ApiError {
   error: string;

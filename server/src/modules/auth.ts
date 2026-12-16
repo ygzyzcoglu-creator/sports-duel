@@ -1,9 +1,10 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { AuthResponse, PublicUser } from '@sports-duel/shared';
 import { hashPassword, verifyPassword } from '../lib/password';
 import { AppError } from '../lib/errors';
-import { withTransaction } from '../db/pool';
+import { withTransaction, type Queryable } from '../db/pool';
 import { grantStarterPack } from './starter';
 
 export const registerSchema = z.object({
@@ -31,11 +32,33 @@ export async function authenticate(req: FastifyRequest, _reply: FastifyReply) {
   }
 }
 
+export const SESSION = { accessTtl: '15m', refreshDays: 30, cookie: 'sd_refresh' };
+const sha256 = (t: string) => createHash('sha256').update(t).digest('hex');
+
+/** Issues a refresh token (random, only its hash is stored). Same family = same login session. */
+async function issueRefresh(q: Queryable, userId: string, family: string = randomUUID()) {
+  const token = randomBytes(32).toString('base64url');
+  await q.query(
+    `INSERT INTO refresh_tokens (user_id, family, token_hash, expires_at) VALUES ($1,$2,$3, now() + make_interval(days => $4))`,
+    [userId, family, sha256(token), SESSION.refreshDays]);
+  return token;
+}
+
 // A real-but-unusable hash so that login for unknown users costs the same time (no user enumeration by timing).
 let dummyHash: Promise<string> | undefined;
 
 export async function authRoutes(app: FastifyInstance) {
   const authRateLimit = { rateLimit: { max: app.config.isProduction ? 10 : 100, timeWindow: '1 minute' } };
+
+  // httpOnly cookie: page scripts cannot read the refresh token; it is only sent to /api/auth.
+  const setRefreshCookie = (reply: FastifyReply, token: string) =>
+    reply.setCookie(SESSION.cookie, token, {
+      httpOnly: true, sameSite: 'strict', secure: app.config.isProduction, path: '/api/auth', maxAge: SESSION.refreshDays * 86400,
+    });
+  const session = async (reply: FastifyReply, user: UserRow) => {
+    setRefreshCookie(reply, await issueRefresh(app.pool, user.id));
+    return { token: app.jwt.sign({ sub: user.id }), user: toPublicUser(user) };
+  };
 
   app.post('/api/auth/register', { config: authRateLimit }, async (req, reply): Promise<AuthResponse> => {
     const body = registerSchema.parse(req.body);
@@ -56,10 +79,10 @@ export async function authRoutes(app: FastifyInstance) {
       throw err;
     });
     reply.status(201);
-    return { token: app.jwt.sign({ sub: user.id }), user: toPublicUser(user) };
+    return session(reply, user);
   });
 
-  app.post('/api/auth/login', { config: authRateLimit }, async (req): Promise<AuthResponse> => {
+  app.post('/api/auth/login', { config: authRateLimit }, async (req, reply): Promise<AuthResponse> => {
     const body = loginSchema.parse(req.body);
     const { rows } = await app.pool.query<UserRow & { password_hash: string }>(
       `SELECT id, username, avatar, level, xp, created_at, password_hash FROM users
@@ -69,7 +92,46 @@ export async function authRoutes(app: FastifyInstance) {
     const ok = await verifyPassword(body.password, row?.password_hash ?? (await dummyHash));
     if (!row || !ok) throw new AppError(401, 'invalid_credentials', 'Kullanıcı adı/e-posta veya parola hatalı.');
     await app.pool.query('UPDATE users SET last_login_at = now() WHERE id = $1', [row.id]);
-    return { token: app.jwt.sign({ sub: row.id }), user: toPublicUser(row) };
+    return session(reply, row);
+  });
+
+  /** Rotates the refresh token. Presenting an already-rotated token revokes the whole session family (theft signal). */
+  app.post('/api/auth/refresh', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply): Promise<AuthResponse | undefined> => {
+    const presented = req.cookies[SESSION.cookie];
+    const fail = () => {
+      reply.clearCookie(SESSION.cookie, { path: '/api/auth' });
+      return new AppError(401, 'session_expired', 'Oturumun sona erdi, lütfen tekrar giriş yap.');
+    };
+    // No session cookie at all is the normal logged-out state, not an error (the app probes once on load).
+    if (!presented) return reply.status(204).send();
+    const result = await withTransaction(app.pool, async (c) => {
+      const { rows } = await c.query('SELECT * FROM refresh_tokens WHERE token_hash=$1 FOR UPDATE', [sha256(presented)]);
+      const t = rows[0];
+      if (!t) return null;
+      if (t.revoked_at) {
+        await c.query('UPDATE refresh_tokens SET revoked_at = coalesce(revoked_at, now()) WHERE family=$1', [t.family]);
+        return null;
+      }
+      if (t.expires_at.getTime() < Date.now()) return null;
+      await c.query('UPDATE refresh_tokens SET revoked_at = now() WHERE id=$1', [t.id]);
+      const u = await c.query<UserRow>('SELECT id, username, avatar, level, xp, created_at FROM users WHERE id=$1', [t.user_id]);
+      if (!u.rows[0]) return null;
+      return { user: u.rows[0], token: await issueRefresh(c, t.user_id, t.family) };
+    });
+    if (!result) throw fail();
+    setRefreshCookie(reply, result.token);
+    return { token: app.jwt.sign({ sub: result.user.id }), user: toPublicUser(result.user) };
+  });
+
+  app.post('/api/auth/logout', async (req, reply) => {
+    const presented = req.cookies[SESSION.cookie];
+    if (presented) {
+      await app.pool.query(
+        `UPDATE refresh_tokens SET revoked_at = coalesce(revoked_at, now())
+         WHERE family = (SELECT family FROM refresh_tokens WHERE token_hash=$1)`, [sha256(presented)]);
+    }
+    reply.clearCookie(SESSION.cookie, { path: '/api/auth' });
+    return { ok: true };
   });
 
   app.get('/api/auth/me', { preHandler: authenticate }, async (req) => {

@@ -1,6 +1,6 @@
 # SPORTS DUEL — Oyun Mimarisi
 
-> Durum: **Aşama 1 tamamlandı.** Bu belge projenin "yaşayan" mimari kaydıdır; her aşamada güncellenir.
+> Durum: **Aşama 1–3 tamamlandı.** Bu belge projenin "yaşayan" mimari kaydıdır; her aşamada güncellenir.
 
 ## 1. Teknoloji yığını ve gerekçeleri
 
@@ -9,10 +9,10 @@
 | Dil | **TypeScript** (her yerde) | Kart kuralları, deste doğrulama ve maç motoru istemci ile sunucu arasında **aynı kodla** paylaşılır. Tip güvenliği, ekonomi/kart sahipliği hatalarını derleme anında yakalar. |
 | Monorepo | **npm workspaces** | `packages/shared`, `server`, `client` tek depo; ek araç gerektirmez. |
 | Sunucu | **Node 22 + Fastify 5** | Yüksek performanslı, şema doğrulamalı, eklenti ekosistemi (JWT, rate-limit, helmet, CORS). |
-| Gerçek zamanlı | **Socket.IO** (Aşama 3) | Oda/namespace yapısı, yeniden bağlanma, Redis adapter ile yatay ölçekleme. |
+| Gerçek zamanlı | **Socket.IO** | Yalnızca sunucu → istemci bildirimleri (bkz. §9); yeniden bağlanma; Redis adapter ile yatay ölçekleme. |
 | Veritabanı | **PostgreSQL 16** | İlişkisel bütünlük (kart sahipliği, cüzdan defteri) + JSONB (esnek kart istatistikleri). Transaction'lar paket açma / satın alma için zorunlu. |
 | Sorgu katmanı | **`pg` + elle yazılmış SQL migration'lar** | Ek binary indirmesi yok, SQL tam kontrol altında, migration'lar sürümlenir. |
-| Önbellek / kuyruk | **Redis** (Aşama 3) | Eşleştirme kuyrukları, çevrimiçi durumu (presence), Socket.IO adapter, rate-limit deposu. |
+| Önbellek / yayın | **Redis** (isteğe bağlı) | Socket.IO adapter: çok örnekli kurulumda bildirim ve çevrimiçi durumu paylaşımı. Eşleştirme kuyruğu Redis'te değil PostgreSQL'de tutulur (bkz. §9). |
 | Doğrulama | **Zod** | Aynı şemalar hem istemci formlarında hem API girişinde kullanılır. |
 | Kimlik | **scrypt** (Node yerleşik) parola hash + **JWT** erişim belirteci | Native derleme gerektirmez; scrypt bellek-zor bir KDF'dir. |
 | İstemci | **React 18 + Vite** | Hızlı geliştirme, mobil + masaüstü web; ileride Capacitor ile mağaza uygulamasına sarılabilir. |
@@ -25,8 +25,8 @@
 ```
 ┌──────────────┐  HTTPS (REST)   ┌──────────────────────────┐     ┌──────────────┐
 │  React SPA   │ ──────────────▶ │  Fastify API (stateless) │ ──▶ │ PostgreSQL   │
-│  (web/mobil) │ ◀── WebSocket ─▶│  + Socket.IO (Aşama 3)   │     │ (kalıcı veri)│
-└──────────────┘                 │  + Maç motoru (shared)   │ ──▶ │ Redis        │
+│  (web/mobil) │ ◀── WebSocket ─▶│  + Socket.IO (bildirim)  │     │ (kalıcı veri)│
+└──────────────┘                 │  + Maç motoru (shared)   │ ──▶ │ Redis (ops.) │
                                  └──────────────────────────┘     │ (kuyruk/oda) │
                                           ▲                       └──────────────┘
                                           │ adapter
@@ -47,7 +47,7 @@ Saf, yan etkisiz TypeScript:
 - `deckRules.ts` — deste doğrulama (sunucu ve istemci aynı kuralı çalıştırır)
 - (Aşama 2) `engine/` — deterministik, tohumlu RNG kullanan maç motoru
 
-## 3. Veritabanı şeması (Aşama 2 itibarıyla)
+## 3. Veritabanı şeması (Aşama 3 itibarıyla)
 
 ```
 users            (id uuid PK, username UQ, email UQ, password_hash, avatar, level, xp, created_at)
@@ -59,15 +59,23 @@ user_cards       (id uuid PK, user_id, card_id→card_definitions, source, acqui
                  -- her kart bir "örnek" (instance): ileride pazar/takas için tekil kimlik
 decks            (id uuid PK, user_id, sport, name, formation, lineup JSONB, tactics JSONB,
                   is_active, updated_at)                                       -- spor başına 1 aktif deste
-matches          (id uuid PK, sport, mode 'bot', player1_id, player2_id NULL, bot_level, status,
-                  state JSONB  -- tam motor durumu (RNG dahil; istemciye asla gönderilmez)
-                  turn_deadline, consecutive_timeouts, result 'p1'|'p2'|'draw', forfeit,
-                  score1, score2, rewards JSONB, created_at, finished_at)
-                 -- oyuncu başına tek aktif maç (kısmi UNIQUE index)
+matches          (id uuid PK, sport, mode bot|quick|ranked|friendly|private, player1_id, player2_id NULL=bot,
+                  bot_level, status, state JSONB -- tam motor durumu (RNG dahil; istemciye asla gönderilmez)
+                  turn_deadline, timeouts1, timeouts2, result 'p1'|'p2'|'draw', forfeit,
+                  score1, score2, rating_change JSONB, created_at, finished_at)
+active_players   (user_id PK, match_id)       -- kullanıcı başına tek çalışan maç (DB seviyesinde zorunlu)
+match_rewards    (match_id, user_id, coins, xp, capped, rewardable, level_up)   -- oyuncu başına ödül
+refresh_tokens   (id, user_id, family, token_hash UQ, expires_at, revoked_at)   -- yalnızca sha256 saklanır
+user_avatars     (user_id PK, mime, data bytea ≤256KB)
+friendships      (user_lo, user_hi PK, requester, status pending|accepted)    -- çift başına tek satır
+ratings          (user_id, sport PK, rating, rd, volatility, games, wins, losses, draws)  -- Glicko-2
+mm_queue         (user_id PK, sport, mode quick|ranked, rating, enqueued_at)
+match_invites    (id, from_user, to_user, sport, status, match_id, expires_at)
+private_rooms    (code PK [A-Z2-9]{6}, host_id, sport, status, match_id, expires_at)
 schema_migrations(version, applied_at)
 ```
 
-Planlanan tablolar: `match_events` (Aşama 3, ayrıntılı tekrar izleme için) · `friendships`, `match_invites` (3) · `leagues`, `league_members`, `fixtures`, `seasons` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5).
+Planlanan tablolar: `leagues`, `league_members`, `fixtures`, `seasons`, `tournaments` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5). · `friendships`, `match_invites` (3) · `leagues`, `league_members`, `fixtures`, `seasons` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5).
 
 **Kritik kurallar (DB seviyesinde):**
 - `wallets.coins/gems` için `CHECK (>= 0)` — eksi bakiye imkânsız.
@@ -127,7 +135,9 @@ Her kartın: `cost` (Momentum enerjisi), `phase` (attack/defense/any), `target`,
 
 ## 7. Güvenlik
 - Parolalar scrypt (N=16384, r=8, p=1, 16 bayt tuz) + `timingSafeEqual`.
-- JWT erişim belirteci (kısa ömürlü); Aşama 3'te httpOnly refresh cookie + rotasyon.
+- JWT erişim belirteci 15 dk; uzun ömürlü oturum **httpOnly + SameSite=Strict** refresh cookie'si (yalnızca `/api/auth` yoluna gönderilir, sayfa JavaScript'i okuyamaz). Her kullanımda döndürülür; daha önce kullanılmış bir refresh token tekrar gelirse (çalınma işareti) o oturum ailesinin tamamı iptal edilir. Çıkış, aileyi sunucuda iptal eder.
+- Maç hamlesi uçlarında kullanıcı başına hız sınırı (40 istek / 10 sn); oda kodu ile katılmada 10 deneme / dk (32⁶ ≈ 1 milyar kod → tahmin edilemez).
+- Profil fotoğrafı: istemci 256×256'ya yeniden kodlar (EXIF temizlenir), sunucu boyutu ve **gerçek dosya türünü sihirli baytlardan** doğrular; `nosniff` ile servis eder (SVG/HTML kabul edilmez).
 - `@fastify/helmet`, CORS beyaz listesi, `@fastify/rate-limit` (auth uçlarında sıkı).
 - Tüm girdiler Zod ile doğrulanır; tüm SQL parametrelidir.
 - Kart sahipliği ve deste doğrulama sunucuda; istemci doğrulaması sadece UX içindir.
@@ -158,3 +168,30 @@ Konum: `packages/shared/src/engine` — saf TypeScript, I/O yok; sunucu, testler
 Hedef: güçlü kadro belirgin avantaj sağlasın, ama 15 OVR farkında bile zayıf taraf maçların ~%20-30'unu alabilsin. Taktik kartlarını kullanmak, kullanmamaya karşı ~%60 pay sağlar. Kolay bot Normal'e karşı futbolda %46, basketbolda %40 pay alıyor. **Bilinen eksik:** Zor bot Normal'den ölçülebilir şekilde güçlü değil (~%49-50); şu an farkı yalnızca rakip kadro gücü (+3 OVR) ve kart kalitesi yaratıyor.
 
 **Tasarım değişiklikleri (Aşama 2):** taktik kart değerleri yeni ölçeğe göre ~×1.6 büyütüldü; Poison tavanı −12 → −15; Stamina Drain / Fatigue anında −15 enerji ekler; basketbolda 3x3 puanlaması (yay dışı 2, diğer 1).
+
+## 9. Çevrimiçi sistem (Aşama 3)
+
+**İlke:** Oyun eylemleri **yalnızca REST** üzerinden yapılır (doğrulanmış, transaction içinde, satır kilitli). Socket.IO **sadece sunucudan istemciye bildirim** taşır: `match:found`, `match:update` (her oyuncuya kendi görünümü), `invite`, `invite:update`, `friends:changed`, `presence`, `queue:update`. İstemci soket üzerinden hiçbir şey göndermez → saldırı yüzeyi küçük, her istek her sunucu örneğine gidebilir.
+
+**Maç akışı (PvP):** İki oyuncu da hamlesini gizlice gönderir; ilk gönderen "Rakip düşünüyor…" görür. İkinci hamleyle tur çözülür, iki oyuncuya da sonuç itilir. Rakibin hamlesi, eli, destesi ve RNG durumu hiçbir zaman gönderilmez.
+
+**Süre ve terk:** Arka plan zamanlayıcısı (her örnekte saniyede bir, `FOR UPDATE SKIP LOCKED`) süresi dolan turları kimse sayfayı açmasa da çözer: hamle yapmayan tarafa otomatik hamle; üst üste 3 kez → hükmen mağlubiyet; iki taraf da yoksa maç sonuçsuz biter (ödül yok). Bağlantı koparsa maç sunucuda sürer; geri dönen oyuncu kaldığı yerden devam eder (yeniden bağlanınca durum çekilir).
+
+**Eşleştirme:** Kuyruk PostgreSQL tablosunda; eşleştirici her 1,5 sn'de ve her katılımda çalışır. `SKIP LOCKED` sayesinde birden fazla sunucu örneği aynı anda güvenle çalışabilir. Quick: ilk uygun rakip. Ranked: Glicko-2 derece farkı ≤ 150, bekledikçe saniyede +20 genişler (en fazla 700); en yakın derece seçilir. Bot yedeği **yoktur**. Tüm sekmeler kapanınca oyuncu kuyruktan çıkar.
+
+**Derecelendirme:** Glicko-2 (spor başına). Gösterilen derece temkinlidir (`rating − 2·RD + 350`); ilk 5 maç "Yerleştirme" olarak gösterilir. Kademeler: Bronz < 1200 ≤ Gümüş < 1400 ≤ Altın < 1600 ≤ Platin < 1800 ≤ Elmas < 2000 ≤ Şampiyon.
+
+**Ödüller ve kötüye kullanım önlemleri:**
+
+| Mod | Galibiyet | Beraberlik | Mağlubiyet | Derece |
+|---|---|---|---|---|
+| Bot | 20 / 35 / 50 | %40 | 10 | — |
+| Quick | 40 | 16 | 10 | — |
+| Ranked | 50 | 20 | 10 | Glicko-2 |
+| Dostluk / Özel oda | 0 | 0 | 0 | — (XP yarım) |
+
+- Günlük 12 ödüllü maç sınırı (bot + quick + ranked ortak).
+- Teslim olan / süre aşımıyla kaybeden: 0. **4. turdan önce** teslim olunan maçta kazanana da coin verilmez (iki hesabın birbirine coin kasması engellenir).
+- Arkadaşlar arası maçlar coin vermez.
+
+**Çok örnekli çalışma:** `REDIS_URL` ayarlanınca Socket.IO Redis adapter'ı devreye girer; bir örnekte tetiklenen bildirim diğer örneğe bağlı oyuncuya ulaşır ve çevrimiçi durumu (`fetchSockets`) tüm örnekleri görür. Bu, iki örnek + Redis ile elle doğrulandı. Kuyruk, maç durumu ve zamanlayıcılar zaten PostgreSQL'de olduğundan ek bir paylaşılan durum yoktur.

@@ -1,11 +1,11 @@
 import type { FastifyInstance } from 'fastify';
 import type { CardDefinition, CollectionResponse } from '@sports-duel/shared';
-import type { Pool } from '../db/pool';
+import type { Queryable } from '../db/pool';
 import type { CardCatalog } from './catalog';
 import { authenticate } from './auth';
 
 /** Loads the user's owned instances, resolved against the catalog. Ownership always comes from the DB. */
-export async function loadOwned(pool: Pool, catalog: CardCatalog, userId: string) {
+export async function loadOwned(pool: Queryable, catalog: CardCatalog, userId: string) {
   const { rows } = await pool.query<{ id: string; card_id: string; source: string; acquired_at: Date }>(
     'SELECT id, card_id, source, acquired_at FROM user_cards WHERE user_id=$1 ORDER BY acquired_at, id', [userId]);
   const map = new Map<string, CardDefinition>();

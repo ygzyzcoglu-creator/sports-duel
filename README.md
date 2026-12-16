@@ -9,6 +9,7 @@ Futbol (5'e 5) ve basketbol (3'e 3) kartlarıyla oynanan, çevrimiçi, koleksiyo
 
 ## Gereksinimler
 - Node.js ≥ 22, PostgreSQL ≥ 14
+- İsteğe bağlı: Redis ≥ 6 (yalnızca birden fazla sunucu örneği çalıştırılacaksa)
 
 ## Kurulum
 ```bash
@@ -23,7 +24,9 @@ npm run dev:server     # API → http://localhost:3001
 npm run dev:client     # Oyun → http://localhost:5173
 ```
 
-Ortam değişkenleri (server): `DATABASE_URL`, `JWT_SECRET` (production'da zorunlu, ≥32 karakter), `PORT`, `CORS_ORIGINS`, `STARTER_COINS`.
+Ortam değişkenleri (server): `DATABASE_URL`, `JWT_SECRET` (production'da zorunlu, ≥32 karakter), `PORT`, `CORS_ORIGINS`, `STARTER_COINS`, `REDIS_URL` (isteğe bağlı; ayarlanırsa Socket.IO Redis adapter'ı açılır ve bildirimler/çevrimiçi durumu tüm sunucu örneklerinde paylaşılır).
+
+Çevrimiçi modları denemek için iki ayrı tarayıcı (ya da bir gizli pencere) açıp iki hesapla giriş yap.
 
 ## Testler
 ```bash
@@ -31,13 +34,14 @@ npm test                                   # shared kural testleri + API entegra
 npm run typecheck
 node e2e/phase1.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # uçtan uca (Playwright)
 node e2e/phase2.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # bota karşı tam maç (futbol + basketbol)
+node e2e/phase3.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # iki oyuncu: arkadaşlık, davet, PvP, ranked, özel oda
 npm run sim -w server -- 10000             # denge simülasyonu (maç/eşleşme sayısı)
 ```
 
 ## Proje yapısı
 ```
 packages/shared   Oyun kuralları (istemci + sunucu ortak): nadirlik, dizilişler, OVR formülleri, deste doğrulama
-server            Fastify API, PostgreSQL migration'ları, kart kataloğu seed'i, kimlik doğrulama
+server            Fastify API + Socket.IO, PostgreSQL migration'ları, kart kataloğu seed'i, kimlik doğrulama, eşleştirme
 client            React + Vite arayüzü
 e2e               Uçtan uca tarayıcı testleri
 docs              Mimari ve yol haritası

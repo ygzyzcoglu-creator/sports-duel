@@ -22,5 +22,6 @@ export async function registerUser(app: Awaited<ReturnType<typeof setupTestApp>>
   const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { username, email: `${username}@example.test`, password: 'correct-horse-9' } });
   if (res.statusCode !== 201) throw new Error(`register failed: ${res.body}`);
   const body = res.json();
-  return { token: body.token as string, user: body.user, auth: { authorization: `Bearer ${body.token}` } };
+  const cookie = res.cookies.find((c) => c.name === 'sd_refresh')?.value;
+  return { token: body.token as string, user: body.user, auth: { authorization: `Bearer ${body.token}` }, refresh: cookie! };
 }

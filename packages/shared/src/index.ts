@@ -7,3 +7,4 @@ export * from './cards';
 export * from './deckRules';
 export * from './api';
 export * from './engine';
+export * from './rating';

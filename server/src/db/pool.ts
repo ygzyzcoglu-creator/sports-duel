@@ -5,6 +5,7 @@ pg.types.setTypeParser(20, (v) => Number(v));
 
 export type Pool = pg.Pool;
 export type Client = pg.PoolClient;
+export type Queryable = Pool | Client;
 
 export function createPool(connectionString: string): Pool {
   return new pg.Pool({ connectionString, max: 10 });

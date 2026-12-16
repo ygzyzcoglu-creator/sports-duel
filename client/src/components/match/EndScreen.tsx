@@ -8,7 +8,7 @@ const ROWS: [keyof SideStats | 'cards', string][] = [
   ['saves', 'Kurtarış'], ['rebounds', 'Ribaund'], ['turnovers', 'Top kaybı'], ['cards', 'Oynanan kart'], ['momentumSpent', 'Harcanan momentum'],
 ];
 
-export function EndScreen({ match, onRematch, busy }: { match: MatchDto; onRematch: () => void; busy: boolean }) {
+export function EndScreen({ match, onRematch, busy, rematchLabel = 'Tekrar Oyna' }: { match: MatchDto; onRematch: () => void; busy: boolean; rematchLabel?: string }) {
   const v = match.view;
   const me = v.me;
   const res = v.result;
@@ -50,9 +50,20 @@ export function EndScreen({ match, onRematch, busy }: { match: MatchDto; onRemat
             {match.rewards.levelUp && <span className="levelup">Seviye {match.rewards.levelUp}!</span>}
           </div>
         )}
+        {match.ratingChange && (
+          <p className="center rating-change">
+            Derece: {match.ratingChange.before} → <b>{match.ratingChange.after}</b>{' '}
+            <span className={match.ratingChange.after >= match.ratingChange.before ? 'up' : 'down'}>
+              ({match.ratingChange.after >= match.ratingChange.before ? '+' : ''}{match.ratingChange.after - match.ratingChange.before})
+            </span>
+          </p>
+        )}
+        {match.mode !== 'bot' && match.rewards && match.rewards.coins === 0 && !match.rewards.capped && (match.mode === 'friendly' || match.mode === 'private') && (
+          <p className="muted small center">Dostluk ve özel oda maçları coin vermez.</p>
+        )}
         {match.rewards?.capped && <p className="muted small center">Günlük ödüllü bot maçı sınırına ulaştın; bugün coin verilmiyor.</p>}
         <div className="actions center">
-          <button className="btn primary" onClick={onRematch} disabled={busy}>Tekrar Oyna</button>
+          <button className="btn primary" onClick={onRematch} disabled={busy}>{rematchLabel}</button>
           <Link className="btn" to={`/arena/${match.sport}`}>Arenaya Dön</Link>
         </div>
       </div>

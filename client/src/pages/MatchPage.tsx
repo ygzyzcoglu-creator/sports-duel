@@ -4,7 +4,8 @@ import {
   attackPlans, defensePlans, getFormation, MATCH_RULES, FOOTBALL_GK_STATS,
   type CardPlay, type MatchPlayer, type TacticCard, type TurnResult,
 } from '@sports-duel/shared';
-import { matchApi, LEVEL_LABELS, type MatchDto } from '../lib/match';
+import { matchApi, LEVEL_LABELS, MODE_LABELS, type MatchDto } from '../lib/match';
+import { onPush, useRealtime } from '../lib/socket';
 import { useGame } from '../lib/game';
 import { ApiError } from '../lib/api';
 import { GameCard } from '../components/GameCard';
@@ -36,19 +37,51 @@ export function MatchPage() {
   const clockOffset = useRef(0);
   const refreshing = useRef(false);
 
-  /** Accepts a fresh server state; animates turns resolved since what is on screen. */
+  // What the server told us last, and how many turns have been (or are being) animated.
+  const latest = useRef<MatchDto | null>(null);
+  const seenLog = useRef<number | null>(null);
+  const replaying = useRef(false);
+  const queued = useRef<MatchDto | null>(null);
+  const submittedCount = (m: MatchDto) => m.view.submitted.filter(Boolean).length;
+
+  /**
+   * Accepts a server state from any source (REST reply or socket push), in any order.
+   * Older states are ignored; newly resolved turns are animated before the new state is shown.
+   */
   const accept = useCallback((next: MatchDto) => {
+    if (next.id !== id) return;
     clockOffset.current = new Date(next.serverNow).getTime() - Date.now();
-    setMatch((prev) => {
-      const seen = prev?.view.log.length ?? next.view.log.length;
-      const fresh = next.view.log.slice(seen);
-      if (prev && fresh.length) {
-        setReplay({ results: fresh, next });
-        return prev;
-      }
-      return next;
-    });
-  }, []);
+    const cur = latest.current;
+    if (cur) {
+      const nl = next.view.log.length, cl = cur.view.log.length;
+      if (nl < cl) return;
+      if (nl === cl && cur.status === 'finished' && next.status !== 'finished') return;
+      if (nl === cl && next.status === cur.status && next.view.turn === cur.view.turn && submittedCount(next) < submittedCount(cur)) return;
+    }
+    latest.current = next;
+    if (replaying.current) { queued.current = next; return; }
+    const seen = seenLog.current;
+    seenLog.current = next.view.log.length;
+    if (seen === null || next.view.log.length === seen) { setMatch(next); return; }
+    replaying.current = true;
+    setReplay({ results: next.view.log.slice(seen), next });
+  }, [id]);
+
+  const replayDone = useCallback((next: MatchDto) => {
+    replaying.current = false;
+    setReplay(null);
+    setMatch(next);
+    const q = queued.current;
+    queued.current = null;
+    if (q) { latest.current = next; accept(q); }
+  }, [accept]);
+
+  useEffect(() => onPush('match:update', (d: { match: MatchDto }) => accept(d.match)), [accept]);
+  useEffect(() => onPush('match:found', (d: { match: MatchDto }) => accept(d.match)), [accept]);
+  // After a reconnect, pull the latest state (pushes sent while offline are lost).
+  const connected = useRealtime((s) => s.connected);
+  useEffect(() => { if (connected && id && latest.current) matchApi.get(id).then((r) => accept(r.match)).catch(() => {}); }, [connected]); // eslint-disable-line react-hooks/exhaustive-deps
+  const presence = useRealtime((s) => s.presence);
 
   const load = useCallback(() => {
     if (!id) return;
@@ -98,6 +131,7 @@ export function MatchPage() {
   const handCards = v.hand.map((h) => ({ h, card: catalog.get(h.cardId) as TacticCard | undefined })).filter((x) => x.card);
   const cost = cards.reduce((s, c) => s + ((catalog.get(v.hand.find((h) => h.hid === c.hid)?.cardId ?? '') as TacticCard | undefined)?.data.cost ?? 0), 0);
   const waiting = v.submitted[me];
+  const oppOnline = match.opponent ? (presence[match.opponent.id] ?? match.opponent.online) : true;
   const active = match.status === 'active' && !waiting;
 
   const flash = (t: string) => { setToast(t); setTimeout(() => setToast(null), 3000); };
@@ -161,6 +195,8 @@ export function MatchPage() {
   };
 
   const rematch = async () => {
+    if (match.mode === 'friendly') return nav('/friends');
+    if (match.mode !== 'bot') return nav(`/online?sport=${match.sport}`);
     setBusy(true);
     try {
       const r = await matchApi.start(match.sport, match.level ?? 'normal');
@@ -201,14 +237,17 @@ export function MatchPage() {
           <div className="sb-score"><b>{mySide.score}</b><span>–</span><b>{oppSide.score}</b></div>
           <div className="sb-meta">
             Tur {Math.min(v.turn, v.maxTurns)}/{v.maxTurns}
-            {match.level && <> · Bot: {LEVEL_LABELS[match.level]}</>}
+            {' · '}{match.level ? <>Bot: {LEVEL_LABELS[match.level]}</> : MODE_LABELS[match.mode]}
           </div>
           {match.status === 'active' && remaining !== null && (
             <div className={`sb-timer ${remaining <= 10 ? 'low' : ''}`}><Icon name="star" size={12} /> {remaining} sn</div>
           )}
         </div>
         <div className={`sb-side opp ${!attacking ? 'has-ball' : ''}`}>
-          <span className="sb-name">{oppSide.name}</span>
+          <span className="sb-name">
+            {match.opponent && <i className={`presence-dot ${oppOnline ? 'on' : ''}`} title={oppOnline ? 'Rakip bağlı' : 'Rakibin bağlantısı yok'} />}
+            {oppSide.name}
+          </span>
           <Momentum value={oppSide.momentum} />
         </div>
       </header>
@@ -246,7 +285,13 @@ export function MatchPage() {
 
         <aside className="panel action-panel">
           {match.status === 'finished' ? <p className="muted">Maç bitti.</p> : waiting ? (
-            <div className="waiting"><div className="spinner" /> Rakip bekleniyor…</div>
+            <div className="waiting">
+              <div className="spinner" />
+              <div>
+                <b>Hamlen gönderildi.</b>
+                <small>{v.submitted[opp] ? 'Tur çözülüyor…' : match.opponent ? (oppOnline ? 'Rakip düşünüyor… Süre dolarsa onun yerine otomatik hamle yapılır.' : 'Rakibin bağlantısı koptu. Süre dolunca otomatik hamle yapılır.') : 'Bot bekleniyor…'}</small>
+              </div>
+            </div>
           ) : (
             <>
               <h2>{attacking ? 'Hücum Planı' : 'Savunma Planı'}</h2>
@@ -281,9 +326,10 @@ export function MatchPage() {
 
       {replay && (
         <Replay results={replay.results} view={replay.next.view} catalog={catalog} onStep={setHighlight}
-          onDone={() => { const next = replay.next; setReplay(null); setMatch(next); }} />
+          onDone={() => replayDone(replay.next)} />
       )}
-      {!replay && match.status === 'finished' && <EndScreen match={match} onRematch={rematch} busy={busy} />}
+      {!replay && match.status === 'finished' && <EndScreen match={match} onRematch={rematch} busy={busy}
+        rematchLabel={match.mode === 'bot' ? 'Tekrar Oyna' : match.mode === 'friendly' ? 'Arkadaşlar' : 'Yeni Maç'} />}
       {toast && <div className="toast err" role="status">{toast}</div>}
     </div>
   );

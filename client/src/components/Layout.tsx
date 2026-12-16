@@ -4,6 +4,9 @@ import { useAuth } from '../lib/auth';
 import { useGame } from '../lib/game';
 import { Icon } from './Icon';
 import { ErrorBoundary } from './ErrorBoundary';
+import { Avatar } from './Avatar';
+import { InviteToaster } from './InviteToaster';
+import { useRealtime } from '../lib/socket';
 
 export function Layout() {
   const user = useAuth((s) => s.user);
@@ -12,6 +15,7 @@ export function Layout() {
   const loc = useLocation();
   const nav = useNavigate();
   const home = loc.pathname === '/';
+  const connected = useRealtime((s) => s.connected);
 
   useEffect(() => { loadProfile().catch(() => {}); }, [loadProfile, loc.pathname]);
 
@@ -26,12 +30,13 @@ export function Layout() {
           <div className="currency coins" title="Coins — oynayarak kazanılır"><Icon name="coin" size={16} />{profile?.wallet.coins ?? '—'}</div>
           <div className="currency gems" title="Gems — premium para birimi (Aşama 5)"><Icon name="gem" size={16} />{profile?.wallet.gems ?? '—'}</div>
           <Link to="/profile" className="avatar-chip">
-            <span className="avatar">{user?.username.slice(0, 2).toUpperCase()}</span>
+            {user && <Avatar id={user.id} name={user.username} avatar={user.avatar} online={connected} />}
             <span className="avatar-meta"><b>{user?.username}</b><small>Lv {user?.level}</small></span>
           </Link>
         </div>
       </header>
       <main className="page" key={loc.pathname}><ErrorBoundary><Outlet /></ErrorBoundary></main>
+      <InviteToaster />
     </div>
   );
 }
