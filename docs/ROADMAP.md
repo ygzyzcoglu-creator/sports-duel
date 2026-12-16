@@ -14,14 +14,18 @@ Durum işaretleri: ✅ bitti · 🟡 kısmi · ⬜ yapılmadı
 - ✅ Profil (seviye, cüzdan, koleksiyon özeti)
 - ⬜ Arkadaşlar, Lig, Sıralama, Pazar, Paketler, Mağaza → menüde **kilitli** ve hangi aşamada geleceği yazılı
 
-## AŞAMA 2 — Maç sistemi
-- Deterministik maç motoru (`shared/engine`), tohumlu RNG, tekrar oynatılabilir olay günlüğü
-- Futbol 5'e 5: top sahipliği → hücum aksiyonu → savunma cevabı → şut/kurtarış çözümü; diziliş + pozisyon uyumu çarpanları
-- Basketbol 3'e 3: possession bazlı; şut tercihi (3P / orta mesafe / pota), savunma eşleşmesi, ribaund
-- Momentum enerjisi, Attack/Defense/Poison kart çözümleme, Poison sınırları
-- Bota karşı oynanabilir maç (sunucu tarafında çözülen), hamle süresi
-- Maç animasyonları + maç sonu istatistik ekranı
-- **Denge simülasyonu testi:** 10.000 maçlık Monte Carlo — OVR farkı ↔ kazanma oranı hedefleri
+## AŞAMA 2 — Maç sistemi ✅ (bota karşı)
+- ✅ Deterministik maç motoru (`shared/engine`): tohumlu RNG (sunucuda saklanır, istemciye gitmez), tur günlüğü, aynı tohum + aynı hamleler = aynı maç
+- ✅ Futbol 5'e 5: 12 tur (devre arası enerji yenileme), hücum planı (Paslaşarak / Kanat / Uzaktan) ↔ savunma planı (Pres / Derin Blok / Adam Markajı) taş-kağıt-makas matrisi; diziliş, pozisyon uyumu, enerji, kaleci istatistikleri
+- ✅ Basketbol 3'e 3: 16 tur (+uzatma), şut tercihi (Dış 2 sayı / Orta / Penetre / Post — 3x3 puanlaması), savunma (Çevre / Boyalı alan / Dengeli), top çalma, ribaund
+- ✅ Momentum enerjisi; Attack / Defense / Poison kart çözümleme; Poison: −15 tavanı, üst üste binmez, en fazla 2 tur; buff tavanı +20; özel kart etkileri (ofsayt tuzağı, faul → serbest vuruş, kontra/ribaund koşulları, son dakika kartları…)
+- ✅ Eşzamanlı gizli hamle: iki taraf da gönderince tur çözülür, sonra iki tarafın planı + kartları açılır
+- ✅ Bota karşı maç (Kolay / Normal / Zor), sunucu tarafında çözülür; 45 sn hamle süresi (süre dolunca otomatik hamle, 3 kez üst üste → hükmen), teslim olma
+- ✅ Maç animasyonları (plan VS ekranı, kart oynama, GOL/SAYI/KURTARIŞ/BLOK banner'ları), maç sonu istatistik ekranı + MVP, profil maç geçmişi
+- ✅ Ödüller (sunucu): galibiyet 20/35/50 coin (zorluğa göre), günlük 12 ödüllü maç sınırı, XP + seviye
+- ✅ **Denge simülasyonu** (`npm run sim -w server -- 10000`), sonuçlar `ARCHITECTURE.md §8`
+- 🟡 Bot zorlukları arasındaki fark küçük (Zor ≈ Normal); daha akıllı "Zor" bot sonraki iterasyon
+- ⬜ Gerçek oyuncuya karşı maç → Aşama 3 (motor buna hazır: iki taraf da insan olabilir)
 
 ## AŞAMA 3 — Çevrimiçi
 - Socket.IO + Redis; refresh token rotasyonu

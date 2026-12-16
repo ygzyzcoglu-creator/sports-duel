@@ -12,6 +12,7 @@ import { authRoutes } from './modules/auth';
 import { collectionRoutes } from './modules/collection';
 import { deckRoutes } from './modules/decks';
 import { profileRoutes } from './modules/profile';
+import { matchRoutes } from './modules/matches';
 
 declare module 'fastify' {
   interface FastifyInstance { pool: Pool; config: Config; catalog: CardCatalog }
@@ -46,5 +47,6 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   await app.register(collectionRoutes);
   await app.register(deckRoutes);
   await app.register(profileRoutes);
+  await app.register(matchRoutes);
   return app;
 }

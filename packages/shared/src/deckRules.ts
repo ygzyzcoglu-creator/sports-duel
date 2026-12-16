@@ -8,7 +8,7 @@ export const DECK_RULES = {
   maxPerKind: { attack: 6, defense: 6, poison: 3 } as Record<TacticKind, number>,
   maxCopies: { attack: 2, defense: 2, poison: 1 } as Record<TacticKind, number>,
   /** Poison safety caps — enforced by data validation and by the match engine. */
-  poison: { maxStatPenalty: 12, maxDurationTurns: 2 },
+  poison: { maxStatPenalty: 15, maxDurationTurns: 2 },
   lineupSize: { football: 5, basketball: 3 } as Record<Sport, number>,
 } as const;
 

@@ -47,7 +47,7 @@ Saf, yan etkisiz TypeScript:
 - `deckRules.ts` — deste doğrulama (sunucu ve istemci aynı kuralı çalıştırır)
 - (Aşama 2) `engine/` — deterministik, tohumlu RNG kullanan maç motoru
 
-## 3. Veritabanı şeması (Aşama 1 itibarıyla)
+## 3. Veritabanı şeması (Aşama 2 itibarıyla)
 
 ```
 users            (id uuid PK, username UQ, email UQ, password_hash, avatar, level, xp, created_at)
@@ -59,10 +59,15 @@ user_cards       (id uuid PK, user_id, card_id→card_definitions, source, acqui
                  -- her kart bir "örnek" (instance): ileride pazar/takas için tekil kimlik
 decks            (id uuid PK, user_id, sport, name, formation, lineup JSONB, tactics JSONB,
                   is_active, updated_at)                                       -- spor başına 1 aktif deste
+matches          (id uuid PK, sport, mode 'bot', player1_id, player2_id NULL, bot_level, status,
+                  state JSONB  -- tam motor durumu (RNG dahil; istemciye asla gönderilmez)
+                  turn_deadline, consecutive_timeouts, result 'p1'|'p2'|'draw', forfeit,
+                  score1, score2, rewards JSONB, created_at, finished_at)
+                 -- oyuncu başına tek aktif maç (kısmi UNIQUE index)
 schema_migrations(version, applied_at)
 ```
 
-Planlanan tablolar: `matches`, `match_events` (Aşama 2-3) · `friendships`, `match_invites` (3) · `leagues`, `league_members`, `fixtures`, `seasons` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5).
+Planlanan tablolar: `match_events` (Aşama 3, ayrıntılı tekrar izleme için) · `friendships`, `match_invites` (3) · `leagues`, `league_members`, `fixtures`, `seasons` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5).
 
 **Kritik kurallar (DB seviyesinde):**
 - `wallets.coins/gems` için `CHECK (>= 0)` — eksi bakiye imkânsız.
@@ -100,7 +105,7 @@ Bantlar **kasıtlı olarak örtüşür**. Aşama 2 motorunda istatistik avantaj�
 ### 4.4 Taktik kartları
 Her kartın: `cost` (Momentum enerjisi), `phase` (attack/defense/any), `target`, `modifiers` (istatistik ± değerleri), `durationTurns`. Poison kartları:
 - Destede en fazla **3** adet; aynı kart en fazla **1** kopya
-- Etki üst sınırı: tek istatistikte **−12**; süre en fazla **2** tur
+- Etki üst sınırı: tek istatistikte **−15**; süre en fazla **2** tur
 - Aynı oyuncuya üst üste binmez (en güçlü olan geçerli)
 
 ### 4.5 Deste kuralları (`shared/deckRules.ts`)
@@ -126,3 +131,30 @@ Her kartın: `cost` (Momentum enerjisi), `phase` (attack/defense/any), `target`,
 - `@fastify/helmet`, CORS beyaz listesi, `@fastify/rate-limit` (auth uçlarında sıkı).
 - Tüm girdiler Zod ile doğrulanır; tüm SQL parametrelidir.
 - Kart sahipliği ve deste doğrulama sunucuda; istemci doğrulaması sadece UX içindir.
+
+## 8. Maç motoru (Aşama 2)
+
+Konum: `packages/shared/src/engine` — saf TypeScript, I/O yok; sunucu, testler ve simülasyon aynı kodu çalıştırır.
+
+**Tur akışı:** Her turda bir taraf hücumda (sırayla). İki oyuncu da gizlice plan + en fazla 2 kart seçer → sunucu iki hamle gelince turu çözer → iki tarafın hamlesi ve olaylar açılır, istemci bunları animasyonla oynatır.
+- Momentum: başlangıç 3, her tur +2, tavan 8; kartlar momentum harcar. El 4 kart, tur başı +1 çekiş, en fazla 6.
+- Hamle süresi 45 sn: süre dolarsa güvenli varsayılan hamle oynanır; 3 kez üst üste → hükmen mağlubiyet.
+- Enerji: topu taşıyan oyuncu yorulur (Stamina azaltır), düşük enerji tüm istatistikleri %12'ye kadar düşürür → rotasyon önemli.
+
+**Olasılık modeli:** hücum ve savunma güçleri ilgili istatistiklerin ağırlıklı karışımıdır; istatistikler önce sıkıştırılır (`70 + (v−70)·0.5`, azalan getiri) → yüksek OVR avantaj sağlar ama tek başına garanti değildir. Plan matrisi (taş-kağıt-makas) ve kartlar bu güçleri değiştirir; sonuç `sigmoid` olasılıklarından tohumlu RNG ile çekilir.
+
+**Hile önleme:** istemci yalnızca niyet gönderir (`{turn, plan, keyPlayer, markTarget, cards}`); sunucu kartın elde olduğunu, momentumu, faz/koşulları, hedefleri doğrular; eski tur numarası 409, geçersiz hamle 422. Rakibin eli, destesi, RNG durumu ve bekleyen hamlesi görünümde yer almaz. Satır kilidi (`FOR UPDATE`) eşzamanlı istekleri sıralar.
+
+**Denge simülasyonu** (10.000 maç/eşleşme, Normal bot vs Normal bot, "pay" = galibiyet + beraberlik/2):
+
+| Ortalama OVR | Futbol | Basketbol |
+|---|---|---|
+| 70 vs 70 | %49.8 | %50.0 |
+| 73 vs 70 | %58.1 | %56.6 |
+| 75 vs 70 | %58.5 | %63.9 |
+| 80 vs 70 | %65.5 | %67.5 |
+| 85 vs 70 | %71.7 | %78.5 |
+
+Hedef: güçlü kadro belirgin avantaj sağlasın, ama 15 OVR farkında bile zayıf taraf maçların ~%20-30'unu alabilsin. Taktik kartlarını kullanmak, kullanmamaya karşı ~%60 pay sağlar. Kolay bot Normal'e karşı futbolda %46, basketbolda %40 pay alıyor. **Bilinen eksik:** Zor bot Normal'den ölçülebilir şekilde güçlü değil (~%49-50); şu an farkı yalnızca rakip kadro gücü (+3 OVR) ve kart kalitesi yaratıyor.
+
+**Tasarım değişiklikleri (Aşama 2):** taktik kart değerleri yeni ölçeğe göre ~×1.6 büyütüldü; Poison tavanı −12 → −15; Stamina Drain / Fatigue anında −15 enerji ekler; basketbolda 3x3 puanlaması (yay dışı 2, diğer 1).

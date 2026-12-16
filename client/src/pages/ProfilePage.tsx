@@ -1,4 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SPORT_LABELS } from '@sports-duel/shared';
+import { matchApi, LEVEL_LABELS, type MatchHistoryItem } from '../lib/match';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { useGame } from '../lib/game';
@@ -11,7 +14,9 @@ export function ProfilePage() {
   const { profile, loadProfile, reset } = useGame();
   const logout = useAuth((s) => s.logout);
   const nav = useNavigate();
+  const [history, setHistory] = useState<MatchHistoryItem[] | null>(null);
   useEffect(() => { loadProfile().catch(() => {}); }, [loadProfile]);
+  useEffect(() => { matchApi.history().then((r) => setHistory(r.matches)).catch(() => setHistory([])); }, []);
   if (!profile) return <Spinner />;
   const { user, wallet, stats } = profile;
 
@@ -43,10 +48,36 @@ export function ProfilePage() {
       </section>
 
       <section className="panel">
+        <h2>Maç Geçmişi</h2>
+        {!history ? <p className="muted">Yükleniyor…</p> : history.length === 0 ? (
+          <p className="muted">Henüz bitmiş maçın yok. <Link to="/arena/football">Arenaya git</Link> ve bota karşı oyna.</p>
+        ) : (
+          <table className="history">
+            <thead><tr><th>Sonuç</th><th>Skor</th><th>Spor</th><th>Rakip</th><th>Ödül</th><th>Tarih</th></tr></thead>
+            <tbody>
+              {history.map((m) => {
+                const res = m.result === 'p1' ? 'G' : m.result === 'p2' ? 'M' : 'B';
+                return (
+                  <tr key={m.id}>
+                    <td><span className={`res res-${res}`}>{res}</span>{m.forfeit && <small className="muted"> hükmen</small>}</td>
+                    <td><b>{m.score1}–{m.score2}</b></td>
+                    <td lang="en">{SPORT_LABELS[m.sport]}</td>
+                    <td>{m.opponent} <small className="muted">({LEVEL_LABELS[m.bot_level]})</small></td>
+                    <td>{m.rewards ? `+${m.rewards.coins} coin · +${m.rewards.xp} XP` : '—'}</td>
+                    <td className="muted">{new Date(m.finished_at).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <section className="panel">
         <h2>Henüz aktif olmayan profil alanları</h2>
         <ul className="muted">
           <li>Profil fotoğrafı yükleme — Aşama 3 (şu an baş harfli avatar)</li>
-          <li>Maç geçmişi — Aşama 2 (maç motoru) / Aşama 3 (çevrimiçi)</li>
+          <li>Çevrimiçi maç geçmişi (gerçek rakipler) — Aşama 3 (şu an yalnızca bot maçları)</li>
           <li>Lig derecesi ve sıralama — Aşama 4</li>
           <li>Başarımlar — Aşama 5</li>
         </ul>

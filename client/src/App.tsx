@@ -12,6 +12,7 @@ import { CollectionPage } from './pages/CollectionPage';
 import { DeckBuilderPage } from './pages/DeckBuilderPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
+import { MatchPage } from './pages/MatchPage';
 
 function Protected() {
   const { token, user, setUser, logout } = useAuth();
@@ -39,6 +40,7 @@ export function App() {
           <Route path="/decks/:sport" element={<DeckBuilderPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/soon/:section" element={<ComingSoonPage />} />
+          <Route path="/match/:id" element={<MatchPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

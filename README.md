@@ -30,6 +30,8 @@ Ortam değişkenleri (server): `DATABASE_URL`, `JWT_SECRET` (production'da zorun
 npm test                                   # shared kural testleri + API entegrasyon testleri (gerçek Postgres)
 npm run typecheck
 node e2e/phase1.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # uçtan uca (Playwright)
+node e2e/phase2.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # bota karşı tam maç (futbol + basketbol)
+npm run sim -w server -- 10000             # denge simülasyonu (maç/eşleşme sayısı)
 ```
 
 ## Proje yapısı

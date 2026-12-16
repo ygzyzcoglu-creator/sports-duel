@@ -11,7 +11,8 @@
     "db:seed": "tsx src/seed/seed.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "catalog:generate": "tsx src/seed/generatePlayers.ts"
+    "catalog:generate": "tsx src/seed/generatePlayers.ts",
+    "sim": "tsx src/sim/balance.ts"
   },
   "dependencies": {
     "@fastify/cors": "^10.0.1",

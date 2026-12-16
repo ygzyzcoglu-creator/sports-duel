@@ -19,7 +19,7 @@ export const SECTIONS: Section[] = [
   { id: 'packs', title: 'Packs', subtitle: 'Paket aç, koleksiyonu büyüt', path: '/soon/packs', icon: 'pack', phase: 5, ready: false,
     plan: ['Starter / Basic / Premium / Elite / Special Player / Limited Edition / Legends', 'Her paketin olasılık tablosu açıkça gösterilecek', 'Paket sonuçları sunucuda kriptografik RNG ile belirlenecek, şans garantisi (pity) sayacı'] },
   { id: 'online', title: 'Online Battle', subtitle: 'Quick · Ranked · Friendly · Private', path: '/soon/online', icon: 'versus', phase: 3, ready: false,
-    plan: ['Gerçek zamanlı eşleştirme (Socket.IO + Redis)', 'Ranked: MMR tabanlı eşleştirme', 'Özel oda kodu ile arkadaş maçı', 'Önce Aşama 2: bota karşı oynanabilir maç motoru'] },
+    plan: ['Gerçek zamanlı eşleştirme (Socket.IO + Redis)', 'Ranked: MMR tabanlı eşleştirme', 'Özel oda kodu ile arkadaş maçı', 'Şimdilik: Arena ekranından bota karşı maç oynanabilir (Aşama 2 ✓)'] },
   { id: 'leagues', title: 'Leagues', subtitle: 'Kendi ligini kur', path: '/soon/leagues', icon: 'trophy', phase: 4, ready: false,
     plan: ['Lig adı, logo, katılımcı sayısı, davet sistemi', 'Fikstür, puan tablosu, playoff, sezonlar', 'Futbol ve basketbol ligleri ayrı'] },
   { id: 'friends', title: 'Friends', subtitle: 'Arkadaşlar ve davetler', path: '/soon/friends', icon: 'friends', phase: 3, ready: false,

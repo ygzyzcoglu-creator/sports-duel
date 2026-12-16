@@ -78,8 +78,8 @@ export function CardDetail({ card, owned, onClose }: { card: CardDefinition; own
                 <div><small>Hedef</small><b>{TARGET[card.data.target]}</b></div>
                 <div><small>Süre</small><b>{card.data.durationTurns} tur</b></div>
               </div>
-              {card.kind === 'poison' && <p className="note">Poison sınırları: destede en fazla 3 Poison ve her birinden 1 kopya; tek istatistikte en fazla −12, en fazla 2 tur.</p>}
-              <p className="note">Kart efektleri maç motoruyla birlikte Aşama 2'de devreye girer.</p>
+              {card.kind === 'poison' && <p className="note">Poison sınırları: destede en fazla 3 Poison ve her birinden 1 kopya; tek istatistikte en fazla −15, en fazla 2 tur.</p>}
+              <p className="note">Maçta oynamak için momentum harcanır; bir turda en fazla 2 kart. Etkiler sunucudaki maç motoru tarafından uygulanır.</p>
             </>
           )}
           {card.series === 'legends' && <p className="note">Efsane Arketip: kurgusal yer tutucu. Gerçek efsane sporcular isim/görüntü hakları lisanslandıktan sonra eklenecek. Bu seri yalnızca ücretli Legends paketlerinden çıkar.</p>}

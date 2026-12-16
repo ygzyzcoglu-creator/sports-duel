@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams, Navigate } from 'react-router-dom';
-import { getFormation, SPORT_LABELS, basketballLineupStyle, BASKETBALL_STYLE_LABELS, type Sport, type BasketballPlayerCard, type CardDefinition } from '@sports-duel/shared';
+import { Link, useParams, Navigate, useNavigate } from 'react-router-dom';
+import { getFormation, SPORT_LABELS, basketballLineupStyle, BASKETBALL_STYLE_LABELS, type Sport, type BasketballPlayerCard, type CardDefinition, type BotLevel } from '@sports-duel/shared';
+import { matchApi, LEVEL_LABELS, type MatchDto } from '../lib/match';
+import { ApiError } from '../lib/api';
 import { useGame, type DeckWithIssues } from '../lib/game';
 import { GameCard } from '../components/GameCard';
 import { Icon } from '../components/Icon';
@@ -11,11 +13,34 @@ export function ArenaPage() {
   const { catalog, collection, loadCollection, loadDecks, loadCatalog } = useGame();
   const [decks, setDecks] = useState<DeckWithIssues[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [ongoing, setOngoing] = useState<MatchDto | null>(null);
+  const [starting, setStarting] = useState<BotLevel | null>(null);
+  const [startError, setStartError] = useState<string | null>(null);
+  const nav = useNavigate();
 
   const load = () => {
     if (!sport) return;
     setError(null);
-    Promise.all([loadCatalog(), loadCollection(), loadDecks(sport)]).then(([, , d]) => setDecks(d)).catch((e) => setError(e.message));
+    Promise.all([loadCatalog(), loadCollection(), loadDecks(sport), matchApi.active()])
+      .then(([, , d, a]) => { setDecks(d); setOngoing(a.match?.status === 'active' ? a.match : null); })
+      .catch((e) => setError(e.message));
+  };
+
+  const startBot = async (level: BotLevel) => {
+    if (!sport) return;
+    setStarting(level);
+    setStartError(null);
+    try {
+      const r = await matchApi.start(sport, level);
+      nav(`/match/${r.match.id}`);
+    } catch (e) {
+      const err = e as ApiError;
+      const existing = err.code === 'active_match' ? err.issues?.find((i) => i.code === 'match_id')?.message : undefined;
+      if (existing) nav(`/match/${existing}`);
+      else setStartError(err.message);
+    } finally {
+      setStarting(null);
+    }
   };
   useEffect(load, [sport]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -58,21 +83,43 @@ export function ArenaPage() {
         </div>
       </section>
 
+      {ongoing && (
+        <section className="panel resume-banner">
+          <div>
+            <b>Devam eden bir maçın var</b>
+            <p className="muted small">{SPORT_LABELS[ongoing.sport]} · {ongoing.view.sides[ongoing.view.me].score}–{ongoing.view.sides[1 - ongoing.view.me]!.score} · Tur {ongoing.view.turn}/{ongoing.view.maxTurns}. Aynı anda tek maç oynanabilir.</p>
+          </div>
+          <Link className="btn primary" to={`/match/${ongoing.id}`}>Maça Dön</Link>
+        </section>
+      )}
+
       <section className="mode-grid">
+        <div className="mode-tile bot-tile">
+          <h3>Bota Karşı</h3>
+          <p>Sunucu tarafında hesaplanan maç. Zorluk seç:</p>
+          <div className="level-buttons">
+            {(['easy', 'normal', 'hard'] as BotLevel[]).map((l) => (
+              <button key={l} className={`btn ${l === 'normal' ? 'primary' : ''}`} disabled={!!starting || !!ongoing || (active?.issues.length ?? 1) > 0} onClick={() => startBot(l)}>
+                {starting === l ? 'Başlıyor…' : LEVEL_LABELS[l]}
+              </button>
+            ))}
+          </div>
+          {active && active.issues.length > 0 && <p className="err small">Aktif deste geçersiz: {active.issues[0]!.message}</p>}
+          {startError && <p className="err small">{startError}</p>}
+        </div>
         {[
-          { t: 'Bota Karşı', d: 'Maç motorunu dene', phase: 2 },
-          { t: 'Quick Match', d: 'Hızlı eşleşme', phase: 3 },
-          { t: 'Ranked Match', d: 'Lig derecesi için', phase: 3 },
-          { t: 'Friendly / Private Room', d: 'Arkadaşınla oyna', phase: 3 },
+          { t: 'Quick Match', d: 'Hızlı eşleşme' },
+          { t: 'Ranked Match', d: 'Lig derecesi için' },
+          { t: 'Friendly / Private Room', d: 'Arkadaşınla oyna' },
         ].map((m) => (
           <div key={m.t} className="mode-tile locked" aria-disabled>
             <h3 lang="en">{m.t}</h3>
             <p>{m.d}</p>
-            <span className="phase-badge"><Icon name="lock" size={12} /> Aşama {m.phase}</span>
+            <span className="phase-badge"><Icon name="lock" size={12} /> Aşama 3</span>
           </div>
         ))}
       </section>
-      <p className="muted small">Maç sistemi Aşama 2'de, çevrimiçi eşleştirme Aşama 3'te devreye girecek. Bu butonlar o zamana kadar bilinçli olarak devre dışı.</p>
+      <p className="muted small">Bot maçları gerçek maç motoruyla sunucuda oynanır; ödüller günde {12} maçla sınırlıdır. Çevrimiçi eşleştirme (Quick/Ranked/Friendly) Aşama 3'te gelecek ve o zamana kadar bilinçli olarak devre dışı.</p>
     </div>
   );
 }
