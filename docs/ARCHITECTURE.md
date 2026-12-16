@@ -1,0 +1,128 @@
+# SPORTS DUEL — Oyun Mimarisi
+
+> Durum: **Aşama 1 tamamlandı.** Bu belge projenin "yaşayan" mimari kaydıdır; her aşamada güncellenir.
+
+## 1. Teknoloji yığını ve gerekçeleri
+
+| Katman | Seçim | Neden |
+|---|---|---|
+| Dil | **TypeScript** (her yerde) | Kart kuralları, deste doğrulama ve maç motoru istemci ile sunucu arasında **aynı kodla** paylaşılır. Tip güvenliği, ekonomi/kart sahipliği hatalarını derleme anında yakalar. |
+| Monorepo | **npm workspaces** | `packages/shared`, `server`, `client` tek depo; ek araç gerektirmez. |
+| Sunucu | **Node 22 + Fastify 5** | Yüksek performanslı, şema doğrulamalı, eklenti ekosistemi (JWT, rate-limit, helmet, CORS). |
+| Gerçek zamanlı | **Socket.IO** (Aşama 3) | Oda/namespace yapısı, yeniden bağlanma, Redis adapter ile yatay ölçekleme. |
+| Veritabanı | **PostgreSQL 16** | İlişkisel bütünlük (kart sahipliği, cüzdan defteri) + JSONB (esnek kart istatistikleri). Transaction'lar paket açma / satın alma için zorunlu. |
+| Sorgu katmanı | **`pg` + elle yazılmış SQL migration'lar** | Ek binary indirmesi yok, SQL tam kontrol altında, migration'lar sürümlenir. |
+| Önbellek / kuyruk | **Redis** (Aşama 3) | Eşleştirme kuyrukları, çevrimiçi durumu (presence), Socket.IO adapter, rate-limit deposu. |
+| Doğrulama | **Zod** | Aynı şemalar hem istemci formlarında hem API girişinde kullanılır. |
+| Kimlik | **scrypt** (Node yerleşik) parola hash + **JWT** erişim belirteci | Native derleme gerektirmez; scrypt bellek-zor bir KDF'dir. |
+| İstemci | **React 18 + Vite** | Hızlı geliştirme, mobil + masaüstü web; ileride Capacitor ile mağaza uygulamasına sarılabilir. |
+| Durum yönetimi | **Zustand** | Küçük, basit, oturum ve kullanıcı durumu için yeterli. |
+| Testler | **Vitest** (birim + gerçek Postgres entegrasyon), **Playwright** (uçtan uca) | |
+| Ödeme | **Stripe** (Aşama 5) — sunucu tarafı webhook doğrulamalı | Kart verisi bizim sunucumuza hiç dokunmaz; mobil mağaza sürümünde Apple/Google IAP makbuz doğrulaması. |
+
+## 2. Üst düzey mimari
+
+```
+┌──────────────┐  HTTPS (REST)   ┌──────────────────────────┐     ┌──────────────┐
+│  React SPA   │ ──────────────▶ │  Fastify API (stateless) │ ──▶ │ PostgreSQL   │
+│  (web/mobil) │ ◀── WebSocket ─▶│  + Socket.IO (Aşama 3)   │     │ (kalıcı veri)│
+└──────────────┘                 │  + Maç motoru (shared)   │ ──▶ │ Redis        │
+                                 └──────────────────────────┘     │ (kuyruk/oda) │
+                                          ▲                       └──────────────┘
+                                          │ adapter
+                                 ┌──────────────────────────┐
+                                 │ PlayerDataProvider       │  ← lisanslı veri sağlayıcı
+                                 │ (Sample / Lisanslı API)  │    bağlandığında değişir
+                                 └──────────────────────────┘
+```
+
+**Sunucu otoritesi ilkesi:** İstemci hiçbir zaman "sonuç" göndermez; yalnızca **niyet** gönderir (ör. "bu kartı oyna", "bu paketi aç"). Kart sahipliği, paket sonuçları, maç sonuçları ve bakiyeler yalnızca sunucuda hesaplanır ve yazılır.
+
+### Paylaşılan paket (`packages/shared`)
+Saf, yan etkisiz TypeScript:
+- `sports.ts` — spor türleri, pozisyonlar
+- `rarity.ts` — nadirlik seviyeleri, OVR bantları, yetenek slotları
+- `football.ts` / `basketball.ts` — istatistik şemaları, **OVR hesaplama formülleri**, dizilişler
+- `tacticCards.ts` — Attack / Defense / Poison kart efekt modeli
+- `deckRules.ts` — deste doğrulama (sunucu ve istemci aynı kuralı çalıştırır)
+- (Aşama 2) `engine/` — deterministik, tohumlu RNG kullanan maç motoru
+
+## 3. Veritabanı şeması (Aşama 1 itibarıyla)
+
+```
+users            (id uuid PK, username UQ, email UQ, password_hash, avatar, level, xp, created_at)
+wallets          (user_id PK→users, coins BIGINT ≥0, gems BIGINT ≥0)          -- iki ayrı ekonomi
+wallet_ledger    (id, user_id, currency 'coins'|'gems', delta, reason, ref, created_at)  -- denetim izi
+card_definitions (id text PK, sport, kind, name, rarity, series, acquisition, data JSONB,
+                  data_source, requires_license, active, version, updated_at)
+user_cards       (id uuid PK, user_id, card_id→card_definitions, source, acquired_at, locked)
+                 -- her kart bir "örnek" (instance): ileride pazar/takas için tekil kimlik
+decks            (id uuid PK, user_id, sport, name, formation, lineup JSONB, tactics JSONB,
+                  is_active, updated_at)                                       -- spor başına 1 aktif deste
+schema_migrations(version, applied_at)
+```
+
+Planlanan tablolar: `matches`, `match_events` (Aşama 2-3) · `friendships`, `match_invites` (3) · `leagues`, `league_members`, `fixtures`, `seasons` (4) · `pack_definitions`, `pack_openings`, `purchases`, `market_listings` (5).
+
+**Kritik kurallar (DB seviyesinde):**
+- `wallets.coins/gems` için `CHECK (>= 0)` — eksi bakiye imkânsız.
+- Her bakiye değişimi `wallet_ledger`'a aynı transaction içinde yazılır.
+- `card_definitions.acquisition = 'paid_only'` olan kartlar (Efsaneler) ücretsiz kaynaklardan **verilemez** — servis katmanı kontrol eder ve test edilir.
+
+## 4. Oyun tasarımı kararları
+
+### 4.1 Futbol 5'e 5 ve dizilişler
+İstenen format **1 kaleci + 4 saha oyuncusu** (5 kişi). Ancak önerilen diziliş adları (1-2-2-1, 1-3-1-1, 1-2-1-2) toplamda **6** oyuncu ediyor. 5'e 5 kuralı iki kez açıkça belirtildiği için korunmuş, dizilişler aynı **taktik niyetle** 4 saha oyuncusuna uyarlanmıştır:
+
+| Kod | Ad | Slotlar | Etki (Aşama 2 motoruna girdi) |
+|---|---|---|---|
+| `1-2-1-1` | Savunma Bloğu | KL, DEF, DEF, OS, FV | Savunma +8%, hücum −5% |
+| `1-1-2-1` | Orta Saha Kontrolü | KL, DEF, OS, OS, FV | Top kontrolü/inisiyatif +10% |
+| `1-1-1-2` | Çift Forvet | KL, DEF, OS, FV, FV | Gol şansı +8%, savunma −6% |
+
+Dizilişler `shared/football.ts` içinde veri olarak tanımlı; 6 kişilik format istenirse tek dosyadan değiştirilebilir.
+
+### 4.2 Pozisyon uyumu
+Her oyuncunun ana pozisyonu + alternatif pozisyonları vardır. Slot uyumu: ana pozisyon %100, alternatif %92, ilgisiz %75, kaleci slotuna kaleci olmayan %40 (ve tersi). Bu çarpan efektif güce uygulanır — "en yüksek OVR'yi diz" yerine doğru yerleşim ödüllendirilir.
+
+### 4.3 Nadirlik ve denge
+| Nadirlik | OVR bandı | Yetenek slotu | Not |
+|---|---|---|---|
+| Common | 55–66 | 0 | |
+| Uncommon | 60–70 | 1 (küçük) | |
+| Rare | 66–75 | 1 | |
+| Epic | 72–81 | 1 | |
+| Legendary | 78–87 | 2 | |
+| Mythic | 84–91 | 2 (+imza) | |
+
+Bantlar **kasıtlı olarak örtüşür**. Aşama 2 motorunda istatistik avantajı **azalan getiri** eğrisiyle (logistic) sonuca yansıyacak; Attack/Defense/Poison kartları, diziliş ve pozisyon uyumu toplam etkinin ~%50'sini oluşturacak. Hedef: 10 OVR fark ≈ %62–65 kazanma şansı, üst düzey nadir kartlar avantaj sağlar ama garanti etmez. Bu hedef simülasyon testleriyle doğrulanacak.
+
+### 4.4 Taktik kartları
+Her kartın: `cost` (Momentum enerjisi), `phase` (attack/defense/any), `target`, `modifiers` (istatistik ± değerleri), `durationTurns`. Poison kartları:
+- Destede en fazla **3** adet; aynı kart en fazla **1** kopya
+- Etki üst sınırı: tek istatistikte **−12**; süre en fazla **2** tur
+- Aynı oyuncuya üst üste binmez (en güçlü olan geçerli)
+
+### 4.5 Deste kuralları (`shared/deckRules.ts`)
+- Futbol: 5 oyuncu (diziliş slotları), Basketbol: 3 oyuncu
+- Taktik destesi: tam **12** kart; Attack ≤ 6, Defense ≤ 6, Poison ≤ 3; aynı kart ≤ 2 kopya (Poison ≤ 1)
+- Kartlar yalnızca kendi sporunda kullanılabilir; sahiplik sunucuda doğrulanır; aynı kart örneği iki slotta kullanılamaz.
+
+## 5. Ekonomi (Aşama 5'te tam uygulanacak, model şimdiden hazır)
+- **Coins** (ücretsiz): maç, görev, sezon, turnuva, başarım. **Gems** (premium): yalnızca gerçek para.
+- İki para birimi ayrı sütun + ayrı defter; birbirine **dönüştürülemez**.
+- **Legends** serisi `acquisition='paid_only'`: yalnızca Legends Pack / özel koleksiyon paketlerinden; coin ile satın alınamaz, normal paketlerden çıkmaz.
+- Anti pay-to-win: maçta kullanılan güç, kart OVR'sinden çok taktik kart + diziliş + karar ağırlıklı; ranked'de eşleştirme MMR ile; Legends kartlarının OVR'si Mythic bandını aşmaz (koleksiyon/görsel değeri yüksek, ham güç sınırlı).
+- Tüm paket olasılıkları API'den (`/api/packs`) yayımlanacak ve arayüzde gösterilecek.
+
+## 6. Oyuncu verisi ve lisans
+- Şu an **tüm sporcular kurgusaldır** (`data_source='sample'`), kulüpler kurgusaldır, görseller prosedürel SVG yer tutuculardır.
+- `PlayerDataProvider` arayüzü (`server/src/providers`) lisanslı bir sağlayıcıya (ör. resmi lig veri ortakları) bağlanmak için hazırdır. Sağlayıcı yokken arayüz "Örnek veri — gerçek değildir" etiketini gösterir; gerçek zamanlı güncelleme yapılıyormuş gibi davranılmaz.
+- **Efsaneler serisi**: İstenen gerçek isimler (Pelé, Jordan vb.) **isim/görüntü hakları (NIL) lisansı** gerektirir. Altyapı hazır (`series='legends'`, `requires_license=true`); şimdilik kurgusal yer tutucu efsaneler kullanılıyor. Lisans alındığında yalnızca veri eklenir, kod değişmez.
+
+## 7. Güvenlik
+- Parolalar scrypt (N=16384, r=8, p=1, 16 bayt tuz) + `timingSafeEqual`.
+- JWT erişim belirteci (kısa ömürlü); Aşama 3'te httpOnly refresh cookie + rotasyon.
+- `@fastify/helmet`, CORS beyaz listesi, `@fastify/rate-limit` (auth uçlarında sıkı).
+- Tüm girdiler Zod ile doğrulanır; tüm SQL parametrelidir.
+- Kart sahipliği ve deste doğrulama sunucuda; istemci doğrulaması sadece UX içindir.

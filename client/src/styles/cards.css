@@ -1,0 +1,149 @@
+/* ============================== GAME CARD ============================== */
+.gcard {
+  --w: 200px;
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+  position: relative; width: var(--w); aspect-ratio: 5 / 7.4; flex: none;
+  perspective: 900px; user-select: none; font-size: calc(var(--w) / 200 * 13px);
+}
+.gcard.size-xs { --w: 92px; }
+.gcard.size-sm { --w: 150px; }
+.gcard.size-md { --w: 186px; }
+.gcard.size-lg { --w: 300px; }
+.gcard.clickable { cursor: pointer; }
+.gcard-inner {
+  position: absolute; inset: 0; border-radius: calc(var(--w) * 0.07); overflow: hidden;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.2s;
+  padding: calc(var(--w) * 0.05) calc(var(--w) * 0.05) calc(var(--w) * 0.075);
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--rarity) 35%, transparent), transparent 70%),
+    linear-gradient(165deg, #1a2336, #0b101b 70%);
+  border: calc(var(--w) * 0.014) solid color-mix(in srgb, var(--rarity) 70%, #000);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.gcard.clickable:hover .gcard-inner { box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--rarity) 60%, #000), inset 0 0 0 1px rgba(255,255,255,0.1); }
+.gcard.selected .gcard-inner { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gcard-shine {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.55), transparent 45%);
+  transition: opacity 0.2s;
+}
+.gcard:hover .gcard-shine { opacity: 1; }
+
+/* Rarity treatments ---------------------------------------------------- */
+.gcard.rarity-rare .gcard-inner { border-color: var(--rarity); }
+.gcard.rarity-epic .gcard-inner,
+.gcard.rarity-legendary .gcard-inner,
+.gcard.rarity-mythic .gcard-inner { border-color: transparent; }
+.gcard.rarity-epic .gcard-inner::before,
+.gcard.rarity-legendary .gcard-inner::before,
+.gcard.rarity-mythic .gcard-inner::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: calc(var(--w) * 0.014); pointer-events: none;
+  background: conic-gradient(from var(--angle, 0deg), var(--rarity), #fff 10%, var(--rarity) 25%, transparent 40%, var(--rarity) 60%, #fff 70%, var(--rarity) 85%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: border-spin 6s linear infinite;
+}
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes border-spin { to { --angle: 360deg; } }
+.gcard.rarity-epic .gcard-inner::before { animation-duration: 10s; opacity: 0.8; }
+
+/* holographic foil for epic+ */
+.gcard.rarity-epic .gcard-inner::after,
+.gcard.rarity-legendary .gcard-inner::after,
+.gcard.rarity-mythic .gcard-inner::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.18;
+  background: repeating-linear-gradient(115deg, #ff0080 0%, #ffd000 6%, #00ffa3 12%, #00c3ff 18%, #b100ff 24%, #ff0080 30%);
+  background-size: 300% 300%; background-position: var(--mx) var(--my);
+  animation: holo 8s ease-in-out infinite alternate;
+}
+.gcard.rarity-legendary .gcard-inner::after { opacity: 0.22; }
+.gcard.rarity-mythic .gcard-inner::after { opacity: 0.3; }
+@keyframes holo { to { background-position: 100% 100%; } }
+.gcard.rarity-mythic .gcard-inner {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 61, 110, 0.45), transparent 70%),
+    radial-gradient(80% 60% at 100% 100%, rgba(120, 60, 255, 0.35), transparent 70%),
+    linear-gradient(165deg, #2a0f1e, #0b0612 70%);
+}
+.gcard.rarity-legendary .gcard-inner {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 176, 32, 0.4), transparent 70%),
+    linear-gradient(165deg, #2a1f0b, #0f0b05 70%);
+}
+/* Legends series: black & gold */
+.gcard.legend .gcard-inner {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(245, 196, 81, 0.5), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(245,196,81,0.05) 0 2px, transparent 2px 10px),
+    linear-gradient(165deg, #1a1508, #050403 75%);
+}
+.gcard.legend .gcard-inner::before { background: conic-gradient(from var(--angle, 0deg), #f5c451, #fff6d5 10%, #a8790f 30%, #f5c451 50%, #fff6d5 60%, #a8790f 80%, #f5c451); }
+.gcard.legend .pc-rarity { background: linear-gradient(90deg, #a8790f, #f5c451); color: #1a1205; }
+
+.gcard.unowned .gcard-inner { filter: grayscale(0.9) brightness(0.45); }
+.gcard-lock { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); color: #cbd5e1; opacity: 0.9; }
+.gcard-count, .gcard-badge {
+  position: absolute; top: -8px; right: -8px; z-index: 2; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 13px;
+  font-family: var(--display); background: var(--accent); color: #031016; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.gcard-badge { left: 50%; right: auto; top: auto; bottom: -8px; transform: translateX(-50%); background: #fbbf24; white-space: nowrap; font-size: 11px; }
+
+/* Player face ---------------------------------------------------------- */
+.pc-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+.pc-ovr { display: flex; flex-direction: column; align-items: center; line-height: 0.9; font-family: var(--display); }
+.pc-ovr-num { font-size: 2.6em; font-weight: 700; color: #fff; text-shadow: 0 2px 10px color-mix(in srgb, var(--rarity) 70%, transparent); }
+.pc-pos { font-size: 1.05em; font-weight: 700; color: var(--rarity); letter-spacing: 0.05em; }
+.pc-rarity {
+  font-family: var(--display); font-weight: 700; font-size: 0.72em; letter-spacing: 0.12em; padding: 0.25em 0.6em; border-radius: 0.4em;
+  background: color-mix(in srgb, var(--rarity) 25%, transparent); color: var(--rarity); border: 1px solid color-mix(in srgb, var(--rarity) 50%, transparent);
+}
+.pc-art { flex: 1; min-height: 0; margin: -1.8em 0 0; display: flex; align-items: flex-end; justify-content: center; position: relative; }
+.pc-art .portrait { width: 82%; height: 100%; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+.size-xs .pc-art { margin-top: -1.2em; }
+.pc-name {
+  text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.22em; text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 0.25em 0.2em; border-top: 1px solid color-mix(in srgb, var(--rarity) 50%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--rarity) 50%, transparent);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(0,0,0,0.25);
+}
+.size-xs .pc-name { font-size: 1.05em; border: none; padding: 0.15em 0; }
+.size-xs .pc-ovr-num { font-size: 2.2em; }
+.pc-meta { display: flex; justify-content: center; gap: 0.35em; font-size: 0.78em; color: var(--muted); margin: 0.35em 0; white-space: nowrap; overflow: hidden; }
+.pc-meta span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.pc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2em 0.4em; font-family: var(--display); }
+.pc-stat { display: flex; align-items: baseline; justify-content: center; gap: 0.3em; }
+.pc-stat b { font-size: 1.15em; }
+.pc-stat span { font-size: 0.8em; color: var(--muted); font-weight: 600; }
+.pc-abilities { display: flex; flex-wrap: wrap; gap: 0.25em; justify-content: center; margin-top: 0.4em; }
+.pc-ability { font-size: 0.7em; padding: 0.15em 0.45em; border-radius: 0.4em; background: rgba(255,255,255,0.08); color: #fde68a; white-space: nowrap; display: inline-flex; gap: 0.2em; align-items: center; }
+.pc-sample { position: absolute; bottom: 0.25em; left: 0; right: 0; text-align: center; font-size: 0.55em; letter-spacing: 0.2em; color: rgba(255,255,255,0.3); }
+
+/* Tactic face ---------------------------------------------------------- */
+.kind-attack { --kind: var(--attack); }
+.kind-defense { --kind: var(--defense); }
+.kind-poison { --kind: var(--poison); }
+.gcard.kind-attack .gcard-inner, .gcard.kind-defense .gcard-inner, .gcard.kind-poison .gcard-inner {
+  background:
+    radial-gradient(90% 55% at 50% 30%, color-mix(in srgb, var(--kind) 35%, transparent), transparent 70%),
+    linear-gradient(165deg, #161d2d, #080b13 75%);
+}
+.tc-top { display: flex; justify-content: space-between; align-items: center; }
+.tc-kind { display: inline-flex; align-items: center; gap: 0.3em; font-family: var(--display); font-weight: 700; color: var(--kind); font-size: 0.9em; letter-spacing: 0.1em; }
+.tc-cost { display: flex; gap: 0.2em; }
+.tc-cost i { width: 0.7em; height: 0.7em; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
+.tc-art { flex: 1; display: grid; place-items: center; color: var(--kind); filter: drop-shadow(0 0 18px var(--kind)); min-height: 0; }
+.tc-name { text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.2em; text-transform: uppercase; line-height: 1.05; margin-bottom: 0.3em; }
+.tc-desc { font-size: 0.78em; color: #cbd5e1; text-align: center; margin-bottom: 0.4em; }
+.tc-mods { display: flex; flex-wrap: wrap; gap: 0.25em; justify-content: center; font-size: 0.72em; font-weight: 700; }
+.tc-mods span { padding: 0.1em 0.4em; border-radius: 0.35em; background: rgba(255,255,255,0.06); }
+.tc-mods .up { color: #4ade80; }
+.tc-mods .down { color: #f87171; }
+.tc-foot { display: flex; justify-content: space-between; font-size: 0.7em; color: var(--muted); margin-top: 0.5em; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(186px, 1fr)); gap: 22px 16px; justify-items: center; }
+.card-grid.small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 12px; }
+@media (max-width: 520px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
+  .card-grid .gcard.size-md { --w: min(44vw, 186px); }
+  .card-grid.small .gcard.size-sm { --w: min(42vw, 150px); }
+}

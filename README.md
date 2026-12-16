@@ -1,0 +1,44 @@
+# SPORTS DUEL
+
+Futbol (5'e 5) ve basketbol (3'e 3) kartlarıyla oynanan, çevrimiçi, koleksiyon ve rekabet odaklı taktik kart oyunu.
+
+- Mimari ve tasarım kararları: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Yol haritası ve durum: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+
+> Tüm sporcular, kulüpler ve ligler **kurgusal örnek veridir**. Gerçek sporcu / marka kullanımı lisans gerektirir.
+
+## Gereksinimler
+- Node.js ≥ 22, PostgreSQL ≥ 14
+
+## Kurulum
+```bash
+npm install
+# PostgreSQL: kullanıcı ve veritabanları
+psql -U postgres -c "CREATE ROLE sportsduel LOGIN PASSWORD 'sportsduel' CREATEDB;"
+createdb -U postgres -O sportsduel sportsduel
+createdb -U postgres -O sportsduel sportsduel_test   # testler için
+
+npm run db:seed        # migration + kart kataloğu (idempotent)
+npm run dev:server     # API → http://localhost:3001
+npm run dev:client     # Oyun → http://localhost:5173
+```
+
+Ortam değişkenleri (server): `DATABASE_URL`, `JWT_SECRET` (production'da zorunlu, ≥32 karakter), `PORT`, `CORS_ORIGINS`, `STARTER_COINS`.
+
+## Testler
+```bash
+npm test                                   # shared kural testleri + API entegrasyon testleri (gerçek Postgres)
+npm run typecheck
+node e2e/phase1.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # uçtan uca (Playwright)
+```
+
+## Proje yapısı
+```
+packages/shared   Oyun kuralları (istemci + sunucu ortak): nadirlik, dizilişler, OVR formülleri, deste doğrulama
+server            Fastify API, PostgreSQL migration'ları, kart kataloğu seed'i, kimlik doğrulama
+client            React + Vite arayüzü
+e2e               Uçtan uca tarayıcı testleri
+docs              Mimari ve yol haritası
+```
+
+Kurgusal oyuncu havuzunu yeniden üretmek için: `npm run catalog:generate -w server` (deterministik; kart kimlikleri sabit kalır).

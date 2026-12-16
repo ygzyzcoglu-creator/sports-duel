@@ -1,0 +1,8072 @@
+[
+ {
+  "id": "fb-st-01",
+  "sport": "football",
+  "kind": "player",
+  "name": "Ozan Okonkwo",
+  "rarity": "uncommon",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Harbor City FC",
+   "league": "Albion League (Örnek)",
+   "nation": "Italy",
+   "overall": 66,
+   "stats": {
+    "attack": 34,
+    "defense": 55,
+    "speed": 46,
+    "technique": 48,
+    "physical": 62,
+    "passing": 58,
+    "shooting": 34,
+    "stamina": 54,
+    "reflex": 70,
+    "positioning": 63,
+    "handling": 67,
+    "diving": 66
+   },
+   "abilities": [
+    "fb-cat"
+   ],
+   "art": {
+    "seed": 10511,
+    "skin": 1,
+    "hair": 3,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-st-02",
+  "sport": "football",
+  "kind": "player",
+  "name": "Anders Dragović",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "Germany",
+   "overall": 61,
+   "stats": {
+    "attack": 29,
+    "defense": 44,
+    "speed": 49,
+    "technique": 45,
+    "physical": 63,
+    "passing": 58,
+    "shooting": 32,
+    "stamina": 49,
+    "reflex": 64,
+    "positioning": 58,
+    "handling": 57,
+    "diving": 64
+   },
+   "abilities": [],
+   "art": {
+    "seed": 334730,
+    "skin": 3,
+    "hair": 0,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-st-03",
+  "sport": "football",
+  "kind": "player",
+  "name": "Rami Diallow",
+  "rarity": "uncommon",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Greece",
+   "overall": 66,
+   "stats": {
+    "attack": 52,
+    "defense": 72,
+    "speed": 63,
+    "technique": 62,
+    "physical": 69,
+    "passing": 59,
+    "shooting": 53,
+    "stamina": 61
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 412724,
+    "skin": 5,
+    "hair": 4,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-st-04",
+  "sport": "football",
+  "kind": "player",
+  "name": "Mateo Aldana",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM",
+    "RB"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "England",
+   "overall": 62,
+   "stats": {
+    "attack": 47,
+    "defense": 69,
+    "speed": 53,
+    "technique": 53,
+    "physical": 69,
+    "passing": 54,
+    "shooting": 39,
+    "stamina": 57
+   },
+   "abilities": [],
+   "art": {
+    "seed": 6836,
+    "skin": 0,
+    "hair": 1,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-st-05",
+  "sport": "football",
+  "kind": "player",
+  "name": "Anders Moreau",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "LB",
+    "RW"
+   ],
+   "club": "CD Sol Naciente",
+   "league": "Iberia League (Örnek)",
+   "nation": "Serbia",
+   "overall": 61,
+   "stats": {
+    "attack": 56,
+    "defense": 60,
+    "speed": 67,
+    "technique": 55,
+    "physical": 60,
+    "passing": 55,
+    "shooting": 47,
+    "stamina": 68
+   },
+   "abilities": [],
+   "art": {
+    "seed": 598116,
+    "skin": 3,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-st-06",
+  "sport": "football",
+  "kind": "player",
+  "name": "Thiago Benali",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CM",
+    "CB"
+   ],
+   "club": "UD Brisa",
+   "league": "Iberia League (Örnek)",
+   "nation": "Greece",
+   "overall": 62,
+   "stats": {
+    "attack": 52,
+    "defense": 68,
+    "speed": 61,
+    "technique": 60,
+    "physical": 61,
+    "passing": 67,
+    "shooting": 53,
+    "stamina": 67
+   },
+   "abilities": [],
+   "art": {
+    "seed": 743856,
+    "skin": 2,
+    "hair": 2,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-st-07",
+  "sport": "football",
+  "kind": "player",
+  "name": "Deniz Bellucci",
+  "rarity": "rare",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "UD Brisa",
+   "league": "Iberia League (Örnek)",
+   "nation": "Serbia",
+   "overall": 69,
+   "stats": {
+    "attack": 67,
+    "defense": 64,
+    "speed": 66,
+    "technique": 67,
+    "physical": 63,
+    "passing": 74,
+    "shooting": 65,
+    "stamina": 72
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 201149,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-st-08",
+  "sport": "football",
+  "kind": "player",
+  "name": "Callum Whitlock",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "CM",
+    "ST"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Portugal",
+   "overall": 61,
+   "stats": {
+    "attack": 67,
+    "defense": 49,
+    "speed": 61,
+    "technique": 64,
+    "physical": 53,
+    "passing": 60,
+    "shooting": 60,
+    "stamina": 59
+   },
+   "abilities": [],
+   "art": {
+    "seed": 987604,
+    "skin": 3,
+    "hair": 2,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-st-09",
+  "sport": "football",
+  "kind": "player",
+  "name": "Diego Lindqvist",
+  "rarity": "rare",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "Başkent Kartalları",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Germany",
+   "overall": 70,
+   "stats": {
+    "attack": 73,
+    "defense": 41,
+    "speed": 70,
+    "technique": 66,
+    "physical": 63,
+    "passing": 60,
+    "shooting": 73,
+    "stamina": 66
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 637816,
+    "skin": 0,
+    "hair": 5,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-st-10",
+  "sport": "football",
+  "kind": "player",
+  "name": "Isaiah Brookfield",
+  "rarity": "uncommon",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "CAM"
+   ],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Serbia",
+   "overall": 65,
+   "stats": {
+    "attack": 67,
+    "defense": 47,
+    "speed": 67,
+    "technique": 69,
+    "physical": 52,
+    "passing": 60,
+    "shooting": 63,
+    "stamina": 65
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 209412,
+    "skin": 1,
+    "hair": 5,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-st-11",
+  "sport": "football",
+  "kind": "player",
+  "name": "Noah Strand",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "Real Montaña",
+   "league": "Iberia League (Örnek)",
+   "nation": "Greece",
+   "overall": 61,
+   "stats": {
+    "attack": 61,
+    "defense": 31,
+    "speed": 58,
+    "technique": 60,
+    "physical": 55,
+    "passing": 55,
+    "shooting": 67,
+    "stamina": 53
+   },
+   "abilities": [],
+   "art": {
+    "seed": 280875,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "bb-st-01",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Amadou Takamura",
+  "rarity": "uncommon",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "BC Baltic Storm",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "France",
+   "overall": 66,
+   "stats": {
+    "attack": 66,
+    "defense": 58,
+    "shooting": 66,
+    "threePoint": 64,
+    "midRange": 55,
+    "finishing": 58,
+    "passing": 70,
+    "ballHandling": 71,
+    "rebounding": 43,
+    "speed": 67,
+    "physical": 45,
+    "stamina": 57
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 512460,
+    "skin": 4,
+    "hair": 4,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-st-02",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Hugo Silvano",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Desert Mirage",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "France",
+   "overall": 62,
+   "stats": {
+    "attack": 61,
+    "defense": 61,
+    "shooting": 62,
+    "threePoint": 63,
+    "midRange": 65,
+    "finishing": 55,
+    "passing": 61,
+    "ballHandling": 58,
+    "rebounding": 51,
+    "speed": 60,
+    "physical": 55,
+    "stamina": 59
+   },
+   "abilities": [],
+   "art": {
+    "seed": 534086,
+    "skin": 1,
+    "hair": 4,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-st-03",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Mert Aldana",
+  "rarity": "rare",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "KK Danube Stars",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Senegal",
+   "overall": 69,
+   "stats": {
+    "attack": 69,
+    "defense": 73,
+    "shooting": 71,
+    "threePoint": 68,
+    "midRange": 71,
+    "finishing": 69,
+    "passing": 69,
+    "ballHandling": 64,
+    "rebounding": 64,
+    "speed": 67,
+    "physical": 65,
+    "stamina": 69
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 402176,
+    "skin": 0,
+    "hair": 1,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-st-04",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tomas Toprakçı",
+  "rarity": "common",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Iberia Basket Club",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "USA",
+   "overall": 62,
+   "stats": {
+    "attack": 55,
+    "defense": 63,
+    "shooting": 59,
+    "threePoint": 50,
+    "midRange": 55,
+    "finishing": 63,
+    "passing": 52,
+    "ballHandling": 54,
+    "rebounding": 64,
+    "speed": 50,
+    "physical": 66,
+    "stamina": 59
+   },
+   "abilities": [],
+   "art": {
+    "seed": 640424,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-st-05",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Isaiah Varga",
+  "rarity": "uncommon",
+  "series": "starter",
+  "acquisition": "starter",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Bay City Comets",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Croatia",
+   "overall": 65,
+   "stats": {
+    "attack": 62,
+    "defense": 61,
+    "shooting": 55,
+    "threePoint": 46,
+    "midRange": 54,
+    "finishing": 69,
+    "passing": 49,
+    "ballHandling": 44,
+    "rebounding": 72,
+    "speed": 53,
+    "physical": 63,
+    "stamina": 58
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 779451,
+    "skin": 1,
+    "hair": 1,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0001",
+  "sport": "football",
+  "kind": "player",
+  "name": "Jonas Varga",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "LB"
+   ],
+   "club": "Racing Vallon",
+   "league": "Gallia League (Örnek)",
+   "nation": "Australia",
+   "overall": 57,
+   "stats": {
+    "attack": 37,
+    "defense": 65,
+    "speed": 50,
+    "technique": 46,
+    "physical": 59,
+    "passing": 56,
+    "shooting": 39,
+    "stamina": 51
+   },
+   "abilities": [],
+   "art": {
+    "seed": 142086,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0002",
+  "sport": "football",
+  "kind": "player",
+  "name": "Noah Rossetti",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "LB"
+   ],
+   "club": "SV Nordlicht",
+   "league": "Rhine League (Örnek)",
+   "nation": "France",
+   "overall": 59,
+   "stats": {
+    "attack": 35,
+    "defense": 67,
+    "speed": 48,
+    "technique": 52,
+    "physical": 67,
+    "passing": 51,
+    "shooting": 40,
+    "stamina": 55
+   },
+   "abilities": [],
+   "art": {
+    "seed": 269730,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0003",
+  "sport": "football",
+  "kind": "player",
+  "name": "Quentin Varga",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "RB",
+    "LW"
+   ],
+   "club": "Başkent Kartalları",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 64,
+   "stats": {
+    "attack": 61,
+    "defense": 65,
+    "speed": 69,
+    "technique": 56,
+    "physical": 62,
+    "passing": 62,
+    "shooting": 49,
+    "stamina": 65
+   },
+   "abilities": [],
+   "art": {
+    "seed": 254632,
+    "skin": 3,
+    "hair": 5,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0004",
+  "sport": "football",
+  "kind": "player",
+  "name": "Enzo Ilgaz",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "RW",
+    "CB"
+   ],
+   "club": "Olympique Littoral",
+   "league": "Gallia League (Örnek)",
+   "nation": "Greece",
+   "overall": 62,
+   "stats": {
+    "attack": 56,
+    "defense": 66,
+    "speed": 61,
+    "technique": 55,
+    "physical": 60,
+    "passing": 60,
+    "shooting": 43,
+    "stamina": 65
+   },
+   "abilities": [],
+   "art": {
+    "seed": 497385,
+    "skin": 1,
+    "hair": 3,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0005",
+  "sport": "football",
+  "kind": "player",
+  "name": "Enzo Weissberg",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CM"
+   ],
+   "club": "Sporting Valle",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Japan",
+   "overall": 62,
+   "stats": {
+    "attack": 57,
+    "defense": 60,
+    "speed": 57,
+    "technique": 60,
+    "physical": 63,
+    "passing": 67,
+    "shooting": 49,
+    "stamina": 69
+   },
+   "abilities": [],
+   "art": {
+    "seed": 12277,
+    "skin": 3,
+    "hair": 3,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "fb-0006",
+  "sport": "football",
+  "kind": "player",
+  "name": "Elias Karadeniz",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [],
+   "club": "Northgate United",
+   "league": "Albion League (Örnek)",
+   "nation": "Germany",
+   "overall": 60,
+   "stats": {
+    "attack": 56,
+    "defense": 58,
+    "speed": 57,
+    "technique": 58,
+    "physical": 60,
+    "passing": 63,
+    "shooting": 61,
+    "stamina": 63
+   },
+   "abilities": [],
+   "art": {
+    "seed": 464976,
+    "skin": 0,
+    "hair": 2,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0007",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marcus Benali",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "CM",
+    "ST"
+   ],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Netherlands",
+   "overall": 57,
+   "stats": {
+    "attack": 60,
+    "defense": 43,
+    "speed": 49,
+    "technique": 60,
+    "physical": 48,
+    "passing": 58,
+    "shooting": 60,
+    "stamina": 59
+   },
+   "abilities": [],
+   "art": {
+    "seed": 707689,
+    "skin": 1,
+    "hair": 0,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0008",
+  "sport": "football",
+  "kind": "player",
+  "name": "Arda Benali",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "Portugal",
+   "overall": 62,
+   "stats": {
+    "attack": 54,
+    "defense": 61,
+    "speed": 59,
+    "technique": 61,
+    "physical": 62,
+    "passing": 67,
+    "shooting": 63,
+    "stamina": 61
+   },
+   "abilities": [],
+   "art": {
+    "seed": 928002,
+    "skin": 2,
+    "hair": 0,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0009",
+  "sport": "football",
+  "kind": "player",
+  "name": "Rhys Rossetti",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "ST"
+   ],
+   "club": "Ironbridge Town",
+   "league": "Albion League (Örnek)",
+   "nation": "Germany",
+   "overall": 57,
+   "stats": {
+    "attack": 59,
+    "defense": 37,
+    "speed": 63,
+    "technique": 61,
+    "physical": 45,
+    "passing": 54,
+    "shooting": 55,
+    "stamina": 58
+   },
+   "abilities": [],
+   "art": {
+    "seed": 264746,
+    "skin": 3,
+    "hair": 1,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0010",
+  "sport": "football",
+  "kind": "player",
+  "name": "Jalen Montesar",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "CAM",
+    "ST"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Portugal",
+   "overall": 59,
+   "stats": {
+    "attack": 64,
+    "defense": 40,
+    "speed": 63,
+    "technique": 62,
+    "physical": 50,
+    "passing": 56,
+    "shooting": 55,
+    "stamina": 54
+   },
+   "abilities": [],
+   "art": {
+    "seed": 831812,
+    "skin": 0,
+    "hair": 2,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0011",
+  "sport": "football",
+  "kind": "player",
+  "name": "Hugo Thornbury",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "RW"
+   ],
+   "club": "Riverside Rovers",
+   "league": "Albion League (Örnek)",
+   "nation": "Morocco",
+   "overall": 58,
+   "stats": {
+    "attack": 61,
+    "defense": 30,
+    "speed": 56,
+    "technique": 56,
+    "physical": 54,
+    "passing": 43,
+    "shooting": 60,
+    "stamina": 52
+   },
+   "abilities": [],
+   "art": {
+    "seed": 719127,
+    "skin": 3,
+    "hair": 4,
+    "kit": "#111827"
+   }
+  }
+ },
+ {
+  "id": "fb-0012",
+  "sport": "football",
+  "kind": "player",
+  "name": "Malik Demirtaş",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "SV Nordlicht",
+   "league": "Rhine League (Örnek)",
+   "nation": "Canada",
+   "overall": 59,
+   "stats": {
+    "attack": 58,
+    "defense": 39,
+    "speed": 54,
+    "technique": 61,
+    "physical": 61,
+    "passing": 48,
+    "shooting": 62,
+    "stamina": 52
+   },
+   "abilities": [],
+   "art": {
+    "seed": 298915,
+    "skin": 3,
+    "hair": 5,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0013",
+  "sport": "football",
+  "kind": "player",
+  "name": "Jonas Valcárcel",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Harbor City FC",
+   "league": "Albion League (Örnek)",
+   "nation": "Slovenia",
+   "overall": 57,
+   "stats": {
+    "attack": 28,
+    "defense": 44,
+    "speed": 38,
+    "technique": 46,
+    "physical": 59,
+    "passing": 53,
+    "shooting": 22,
+    "stamina": 52,
+    "reflex": 57,
+    "positioning": 61,
+    "handling": 57,
+    "diving": 54
+   },
+   "abilities": [],
+   "art": {
+    "seed": 979697,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0014",
+  "sport": "football",
+  "kind": "player",
+  "name": "Andrei Varga",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM",
+    "RB"
+   ],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 57,
+   "stats": {
+    "attack": 34,
+    "defense": 62,
+    "speed": 47,
+    "technique": 45,
+    "physical": 66,
+    "passing": 55,
+    "shooting": 38,
+    "stamina": 52
+   },
+   "abilities": [],
+   "art": {
+    "seed": 222434,
+    "skin": 3,
+    "hair": 5,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0015",
+  "sport": "football",
+  "kind": "player",
+  "name": "Enzo Ortízar",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "Olympique Littoral",
+   "league": "Gallia League (Örnek)",
+   "nation": "Netherlands",
+   "overall": 62,
+   "stats": {
+    "attack": 46,
+    "defense": 68,
+    "speed": 54,
+    "technique": 52,
+    "physical": 67,
+    "passing": 62,
+    "shooting": 48,
+    "stamina": 59
+   },
+   "abilities": [],
+   "art": {
+    "seed": 615105,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0016",
+  "sport": "football",
+  "kind": "player",
+  "name": "Efe Castellano",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "RB",
+    "LW"
+   ],
+   "club": "CD Sol Naciente",
+   "league": "Iberia League (Örnek)",
+   "nation": "France",
+   "overall": 57,
+   "stats": {
+    "attack": 51,
+    "defense": 58,
+    "speed": 61,
+    "technique": 55,
+    "physical": 56,
+    "passing": 59,
+    "shooting": 49,
+    "stamina": 57
+   },
+   "abilities": [],
+   "art": {
+    "seed": 485369,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0017",
+  "sport": "football",
+  "kind": "player",
+  "name": "Jonas Kovalenko",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "LB",
+    "CB"
+   ],
+   "club": "SV Nordlicht",
+   "league": "Rhine League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 61,
+   "stats": {
+    "attack": 59,
+    "defense": 61,
+    "speed": 68,
+    "technique": 56,
+    "physical": 54,
+    "passing": 66,
+    "shooting": 46,
+    "stamina": 60
+   },
+   "abilities": [],
+   "art": {
+    "seed": 247041,
+    "skin": 0,
+    "hair": 0,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0018",
+  "sport": "football",
+  "kind": "player",
+  "name": "Yusuf Vanterpool",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CM",
+    "CB"
+   ],
+   "club": "Real Montaña",
+   "league": "Iberia League (Örnek)",
+   "nation": "Brazil",
+   "overall": 56,
+   "stats": {
+    "attack": 45,
+    "defense": 61,
+    "speed": 49,
+    "technique": 56,
+    "physical": 60,
+    "passing": 59,
+    "shooting": 51,
+    "stamina": 60
+   },
+   "abilities": [],
+   "art": {
+    "seed": 404016,
+    "skin": 2,
+    "hair": 3,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0019",
+  "sport": "football",
+  "kind": "player",
+  "name": "Diego Kovalenko",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CAM"
+   ],
+   "club": "Ege Dalgaları",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 57,
+   "stats": {
+    "attack": 56,
+    "defense": 52,
+    "speed": 47,
+    "technique": 54,
+    "physical": 49,
+    "passing": 63,
+    "shooting": 48,
+    "stamina": 63
+   },
+   "abilities": [],
+   "art": {
+    "seed": 195699,
+    "skin": 4,
+    "hair": 4,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0020",
+  "sport": "football",
+  "kind": "player",
+  "name": "Sven Ilgaz",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "ST",
+    "LW"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Ghana",
+   "overall": 59,
+   "stats": {
+    "attack": 59,
+    "defense": 44,
+    "speed": 56,
+    "technique": 62,
+    "physical": 47,
+    "passing": 64,
+    "shooting": 62,
+    "stamina": 56
+   },
+   "abilities": [],
+   "art": {
+    "seed": 342911,
+    "skin": 0,
+    "hair": 0,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0021",
+  "sport": "football",
+  "kind": "player",
+  "name": "Theo Brandvik",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Japan",
+   "overall": 62,
+   "stats": {
+    "attack": 55,
+    "defense": 56,
+    "speed": 59,
+    "technique": 61,
+    "physical": 57,
+    "passing": 70,
+    "shooting": 55,
+    "stamina": 65
+   },
+   "abilities": [],
+   "art": {
+    "seed": 798387,
+    "skin": 1,
+    "hair": 3,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0022",
+  "sport": "football",
+  "kind": "player",
+  "name": "Ilan Sarıgül",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "RW",
+    "ST"
+   ],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "England",
+   "overall": 63,
+   "stats": {
+    "attack": 64,
+    "defense": 50,
+    "speed": 65,
+    "technique": 66,
+    "physical": 53,
+    "passing": 66,
+    "shooting": 62,
+    "stamina": 61
+   },
+   "abilities": [],
+   "art": {
+    "seed": 118945,
+    "skin": 1,
+    "hair": 4,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0023",
+  "sport": "football",
+  "kind": "player",
+  "name": "Pavel Rossetti",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "LW"
+   ],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "England",
+   "overall": 62,
+   "stats": {
+    "attack": 64,
+    "defense": 37,
+    "speed": 67,
+    "technique": 63,
+    "physical": 53,
+    "passing": 62,
+    "shooting": 61,
+    "stamina": 55
+   },
+   "abilities": [],
+   "art": {
+    "seed": 121438,
+    "skin": 2,
+    "hair": 4,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0024",
+  "sport": "football",
+  "kind": "player",
+  "name": "Karim Strand",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "LW"
+   ],
+   "club": "Olympique Littoral",
+   "league": "Gallia League (Örnek)",
+   "nation": "Belgium",
+   "overall": 58,
+   "stats": {
+    "attack": 57,
+    "defense": 37,
+    "speed": 57,
+    "technique": 56,
+    "physical": 58,
+    "passing": 53,
+    "shooting": 60,
+    "stamina": 51
+   },
+   "abilities": [],
+   "art": {
+    "seed": 333188,
+    "skin": 0,
+    "hair": 1,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0025",
+  "sport": "football",
+  "kind": "player",
+  "name": "Pavel Durmazer",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "RW"
+   ],
+   "club": "Trabzon Fırtına SK",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Slovenia",
+   "overall": 56,
+   "stats": {
+    "attack": 61,
+    "defense": 34,
+    "speed": 59,
+    "technique": 50,
+    "physical": 50,
+    "passing": 47,
+    "shooting": 55,
+    "stamina": 50
+   },
+   "abilities": [],
+   "art": {
+    "seed": 410940,
+    "skin": 5,
+    "hair": 4,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "fb-0026",
+  "sport": "football",
+  "kind": "player",
+  "name": "Lucas Vanterpool",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Riverside Rovers",
+   "league": "Albion League (Örnek)",
+   "nation": "France",
+   "overall": 65,
+   "stats": {
+    "attack": 38,
+    "defense": 59,
+    "speed": 46,
+    "technique": 51,
+    "physical": 63,
+    "passing": 59,
+    "shooting": 41,
+    "stamina": 56,
+    "reflex": 66,
+    "positioning": 63,
+    "handling": 62,
+    "diving": 71
+   },
+   "abilities": [],
+   "art": {
+    "seed": 178065,
+    "skin": 2,
+    "hair": 5,
+    "kit": "#111827"
+   }
+  }
+ },
+ {
+  "id": "fb-0027",
+  "sport": "football",
+  "kind": "player",
+  "name": "Caio Takamura",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM",
+    "LB"
+   ],
+   "club": "Ege Dalgaları",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 58,
+   "stats": {
+    "attack": 45,
+    "defense": 61,
+    "speed": 55,
+    "technique": 45,
+    "physical": 62,
+    "passing": 55,
+    "shooting": 44,
+    "stamina": 60
+   },
+   "abilities": [],
+   "art": {
+    "seed": 996618,
+    "skin": 2,
+    "hair": 0,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0028",
+  "sport": "football",
+  "kind": "player",
+  "name": "Isaiah Benali",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM",
+    "RB"
+   ],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "Japan",
+   "overall": 63,
+   "stats": {
+    "attack": 40,
+    "defense": 69,
+    "speed": 59,
+    "technique": 53,
+    "physical": 63,
+    "passing": 63,
+    "shooting": 49,
+    "stamina": 64
+   },
+   "abilities": [],
+   "art": {
+    "seed": 716496,
+    "skin": 0,
+    "hair": 2,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0029",
+  "sport": "football",
+  "kind": "player",
+  "name": "Callum Castellano",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "RB"
+   ],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Serbia",
+   "overall": 56,
+   "stats": {
+    "attack": 52,
+    "defense": 59,
+    "speed": 64,
+    "technique": 54,
+    "physical": 49,
+    "passing": 51,
+    "shooting": 47,
+    "stamina": 59
+   },
+   "abilities": [],
+   "art": {
+    "seed": 598916,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0030",
+  "sport": "football",
+  "kind": "player",
+  "name": "Nico Ashworth",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "LB",
+    "CB"
+   ],
+   "club": "Harbor City FC",
+   "league": "Albion League (Örnek)",
+   "nation": "Senegal",
+   "overall": 64,
+   "stats": {
+    "attack": 55,
+    "defense": 65,
+    "speed": 68,
+    "technique": 61,
+    "physical": 61,
+    "passing": 65,
+    "shooting": 52,
+    "stamina": 67
+   },
+   "abilities": [],
+   "art": {
+    "seed": 806137,
+    "skin": 3,
+    "hair": 3,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0031",
+  "sport": "football",
+  "kind": "player",
+  "name": "Dario Valcárcel",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CM",
+    "CB"
+   ],
+   "club": "Northgate United",
+   "league": "Albion League (Örnek)",
+   "nation": "Belgium",
+   "overall": 60,
+   "stats": {
+    "attack": 48,
+    "defense": 66,
+    "speed": 56,
+    "technique": 55,
+    "physical": 67,
+    "passing": 65,
+    "shooting": 55,
+    "stamina": 67
+   },
+   "abilities": [],
+   "art": {
+    "seed": 122139,
+    "skin": 1,
+    "hair": 0,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0032",
+  "sport": "football",
+  "kind": "player",
+  "name": "Hugo Valcárcel",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "Başkent Kartalları",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 64,
+   "stats": {
+    "attack": 62,
+    "defense": 57,
+    "speed": 62,
+    "technique": 68,
+    "physical": 59,
+    "passing": 64,
+    "shooting": 58,
+    "stamina": 71
+   },
+   "abilities": [],
+   "art": {
+    "seed": 486257,
+    "skin": 5,
+    "hair": 0,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0033",
+  "sport": "football",
+  "kind": "player",
+  "name": "Luca Yalçınkaya",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "CM"
+   ],
+   "club": "Harbor City FC",
+   "league": "Albion League (Örnek)",
+   "nation": "Croatia",
+   "overall": 57,
+   "stats": {
+    "attack": 57,
+    "defense": 38,
+    "speed": 60,
+    "technique": 58,
+    "physical": 53,
+    "passing": 63,
+    "shooting": 63,
+    "stamina": 55
+   },
+   "abilities": [],
+   "art": {
+    "seed": 720894,
+    "skin": 3,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0034",
+  "sport": "football",
+  "kind": "player",
+  "name": "Milan Kaplanoğlu",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Belgium",
+   "overall": 58,
+   "stats": {
+    "attack": 55,
+    "defense": 50,
+    "speed": 57,
+    "technique": 62,
+    "physical": 50,
+    "passing": 57,
+    "shooting": 51,
+    "stamina": 64
+   },
+   "abilities": [],
+   "art": {
+    "seed": 278817,
+    "skin": 0,
+    "hair": 4,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0035",
+  "sport": "football",
+  "kind": "player",
+  "name": "Mert Vanterpool",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "RW",
+    "CAM"
+   ],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "Canada",
+   "overall": 63,
+   "stats": {
+    "attack": 65,
+    "defense": 39,
+    "speed": 68,
+    "technique": 65,
+    "physical": 53,
+    "passing": 63,
+    "shooting": 59,
+    "stamina": 58
+   },
+   "abilities": [],
+   "art": {
+    "seed": 746066,
+    "skin": 0,
+    "hair": 3,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0036",
+  "sport": "football",
+  "kind": "player",
+  "name": "Sven Okafor",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "ST"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "France",
+   "overall": 56,
+   "stats": {
+    "attack": 57,
+    "defense": 39,
+    "speed": 56,
+    "technique": 59,
+    "physical": 47,
+    "passing": 53,
+    "shooting": 56,
+    "stamina": 47
+   },
+   "abilities": [],
+   "art": {
+    "seed": 522398,
+    "skin": 2,
+    "hair": 1,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0037",
+  "sport": "football",
+  "kind": "player",
+  "name": "Anders Vanterpool",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Italy",
+   "overall": 61,
+   "stats": {
+    "attack": 65,
+    "defense": 38,
+    "speed": 58,
+    "technique": 56,
+    "physical": 64,
+    "passing": 57,
+    "shooting": 61,
+    "stamina": 53
+   },
+   "abilities": [],
+   "art": {
+    "seed": 267625,
+    "skin": 0,
+    "hair": 5,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0038",
+  "sport": "football",
+  "kind": "player",
+  "name": "Oren Takamura",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "RW"
+   ],
+   "club": "CD Sol Naciente",
+   "league": "Iberia League (Örnek)",
+   "nation": "Senegal",
+   "overall": 62,
+   "stats": {
+    "attack": 61,
+    "defense": 42,
+    "speed": 61,
+    "technique": 59,
+    "physical": 65,
+    "passing": 57,
+    "shooting": 66,
+    "stamina": 60
+   },
+   "abilities": [],
+   "art": {
+    "seed": 261271,
+    "skin": 3,
+    "hair": 1,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0039",
+  "sport": "football",
+  "kind": "player",
+  "name": "Thiago Delacroix",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Atlético Puerto Alto",
+   "league": "Iberia League (Örnek)",
+   "nation": "USA",
+   "overall": 61,
+   "stats": {
+    "attack": 27,
+    "defense": 47,
+    "speed": 50,
+    "technique": 43,
+    "physical": 61,
+    "passing": 55,
+    "shooting": 31,
+    "stamina": 54,
+    "reflex": 60,
+    "positioning": 65,
+    "handling": 65,
+    "diving": 57
+   },
+   "abilities": [],
+   "art": {
+    "seed": 353580,
+    "skin": 5,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0040",
+  "sport": "football",
+  "kind": "player",
+  "name": "Jonas Albarado",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "RB",
+    "LB"
+   ],
+   "club": "Olympique Littoral",
+   "league": "Gallia League (Örnek)",
+   "nation": "England",
+   "overall": 63,
+   "stats": {
+    "attack": 39,
+    "defense": 71,
+    "speed": 51,
+    "technique": 54,
+    "physical": 71,
+    "passing": 59,
+    "shooting": 47,
+    "stamina": 57
+   },
+   "abilities": [],
+   "art": {
+    "seed": 990038,
+    "skin": 5,
+    "hair": 2,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0041",
+  "sport": "football",
+  "kind": "player",
+  "name": "Arda Demirtaş",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM",
+    "LB"
+   ],
+   "club": "Sporting Valle",
+   "league": "Lombardy League (Örnek)",
+   "nation": "France",
+   "overall": 67,
+   "stats": {
+    "attack": 45,
+    "defense": 69,
+    "speed": 62,
+    "technique": 63,
+    "physical": 72,
+    "passing": 62,
+    "shooting": 50,
+    "stamina": 71
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 166034,
+    "skin": 2,
+    "hair": 3,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "fb-0042",
+  "sport": "football",
+  "kind": "player",
+  "name": "Thiago Yalçınkaya",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "CB"
+   ],
+   "club": "Riverside Rovers",
+   "league": "Albion League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 66,
+   "stats": {
+    "attack": 61,
+    "defense": 66,
+    "speed": 72,
+    "technique": 65,
+    "physical": 60,
+    "passing": 64,
+    "shooting": 53,
+    "stamina": 74
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 2432,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#111827"
+   }
+  }
+ },
+ {
+  "id": "fb-0043",
+  "sport": "football",
+  "kind": "player",
+  "name": "Ozan Takamura",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "RW",
+    "CB"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Argentina",
+   "overall": 64,
+   "stats": {
+    "attack": 53,
+    "defense": 67,
+    "speed": 69,
+    "technique": 54,
+    "physical": 59,
+    "passing": 64,
+    "shooting": 50,
+    "stamina": 65
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 673369,
+    "skin": 0,
+    "hair": 1,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0044",
+  "sport": "football",
+  "kind": "player",
+  "name": "Arda Takamura",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "France",
+   "overall": 67,
+   "stats": {
+    "attack": 61,
+    "defense": 70,
+    "speed": 61,
+    "technique": 66,
+    "physical": 71,
+    "passing": 69,
+    "shooting": 60,
+    "stamina": 73
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 668237,
+    "skin": 2,
+    "hair": 5,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0045",
+  "sport": "football",
+  "kind": "player",
+  "name": "Bastien Ferraz",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [],
+   "club": "Harbor City FC",
+   "league": "Albion League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 70,
+   "stats": {
+    "attack": 64,
+    "defense": 67,
+    "speed": 69,
+    "technique": 70,
+    "physical": 65,
+    "passing": 75,
+    "shooting": 69,
+    "stamina": 67
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 828005,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0046",
+  "sport": "football",
+  "kind": "player",
+  "name": "Noah Takamura",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "ST",
+    "LW"
+   ],
+   "club": "Northgate United",
+   "league": "Albion League (Örnek)",
+   "nation": "Senegal",
+   "overall": 69,
+   "stats": {
+    "attack": 71,
+    "defense": 50,
+    "speed": 68,
+    "technique": 72,
+    "physical": 61,
+    "passing": 73,
+    "shooting": 72,
+    "stamina": 70
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 948916,
+    "skin": 3,
+    "hair": 0,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0047",
+  "sport": "football",
+  "kind": "player",
+  "name": "Lucas Ferraz",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Ghana",
+   "overall": 63,
+   "stats": {
+    "attack": 60,
+    "defense": 58,
+    "speed": 59,
+    "technique": 65,
+    "physical": 59,
+    "passing": 64,
+    "shooting": 61,
+    "stamina": 67
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 577009,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0048",
+  "sport": "football",
+  "kind": "player",
+  "name": "Jamal Bellucci",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "RW"
+   ],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Australia",
+   "overall": 68,
+   "stats": {
+    "attack": 68,
+    "defense": 51,
+    "speed": 69,
+    "technique": 73,
+    "physical": 57,
+    "passing": 64,
+    "shooting": 69,
+    "stamina": 64
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 436263,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0049",
+  "sport": "football",
+  "kind": "player",
+  "name": "Karim Ortízar",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "LW"
+   ],
+   "club": "SV Nordlicht",
+   "league": "Rhine League (Örnek)",
+   "nation": "USA",
+   "overall": 68,
+   "stats": {
+    "attack": 68,
+    "defense": 49,
+    "speed": 72,
+    "technique": 73,
+    "physical": 61,
+    "passing": 67,
+    "shooting": 66,
+    "stamina": 71
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 142539,
+    "skin": 3,
+    "hair": 1,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0050",
+  "sport": "football",
+  "kind": "player",
+  "name": "Tomas Brandvik",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [],
+   "club": "Real Montaña",
+   "league": "Iberia League (Örnek)",
+   "nation": "Slovenia",
+   "overall": 64,
+   "stats": {
+    "attack": 64,
+    "defense": 43,
+    "speed": 64,
+    "technique": 61,
+    "physical": 65,
+    "passing": 58,
+    "shooting": 65,
+    "stamina": 63
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 67996,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0051",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marco Ferraz",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 61,
+   "stats": {
+    "attack": 62,
+    "defense": 41,
+    "speed": 54,
+    "technique": 59,
+    "physical": 59,
+    "passing": 53,
+    "shooting": 68,
+    "stamina": 59
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 642596,
+    "skin": 2,
+    "hair": 5,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0052",
+  "sport": "football",
+  "kind": "player",
+  "name": "Pavel Hargrove",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Argentina",
+   "overall": 64,
+   "stats": {
+    "attack": 31,
+    "defense": 56,
+    "speed": 50,
+    "technique": 47,
+    "physical": 67,
+    "passing": 60,
+    "shooting": 38,
+    "stamina": 60,
+    "reflex": 62,
+    "positioning": 68,
+    "handling": 65,
+    "diving": 62
+   },
+   "abilities": [
+    "fb-cat"
+   ],
+   "art": {
+    "seed": 13093,
+    "skin": 4,
+    "hair": 1,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0053",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marco Asante",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "LB"
+   ],
+   "club": "Kadıköy Wolves",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Serbia",
+   "overall": 70,
+   "stats": {
+    "attack": 56,
+    "defense": 72,
+    "speed": 68,
+    "technique": 61,
+    "physical": 77,
+    "passing": 66,
+    "shooting": 50,
+    "stamina": 71
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 431019,
+    "skin": 5,
+    "hair": 4,
+    "kit": "#1d4ed8"
+   }
+  }
+ },
+ {
+  "id": "fb-0054",
+  "sport": "football",
+  "kind": "player",
+  "name": "Sven Silvano",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "Trabzon Fırtına SK",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 69,
+   "stats": {
+    "attack": 50,
+    "defense": 77,
+    "speed": 61,
+    "technique": 59,
+    "physical": 71,
+    "passing": 64,
+    "shooting": 49,
+    "stamina": 66
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 340168,
+    "skin": 0,
+    "hair": 2,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "fb-0055",
+  "sport": "football",
+  "kind": "player",
+  "name": "Mert Brandvik",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "RB"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Spain",
+   "overall": 69,
+   "stats": {
+    "attack": 68,
+    "defense": 72,
+    "speed": 68,
+    "technique": 60,
+    "physical": 67,
+    "passing": 68,
+    "shooting": 61,
+    "stamina": 73
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 296246,
+    "skin": 0,
+    "hair": 3,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0056",
+  "sport": "football",
+  "kind": "player",
+  "name": "Nico Mbaye",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "LB",
+    "RW"
+   ],
+   "club": "UD Brisa",
+   "league": "Iberia League (Örnek)",
+   "nation": "Serbia",
+   "overall": 63,
+   "stats": {
+    "attack": 55,
+    "defense": 63,
+    "speed": 69,
+    "technique": 64,
+    "physical": 62,
+    "passing": 62,
+    "shooting": 55,
+    "stamina": 67
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 615808,
+    "skin": 2,
+    "hair": 3,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0057",
+  "sport": "football",
+  "kind": "player",
+  "name": "Quentin Demirtaş",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CM",
+    "CB"
+   ],
+   "club": "Ege Dalgaları",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 65,
+   "stats": {
+    "attack": 56,
+    "defense": 65,
+    "speed": 63,
+    "technique": 60,
+    "physical": 67,
+    "passing": 70,
+    "shooting": 60,
+    "stamina": 73
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 529550,
+    "skin": 1,
+    "hair": 4,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0058",
+  "sport": "football",
+  "kind": "player",
+  "name": "Diego Yalçınkaya",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Japan",
+   "overall": 61,
+   "stats": {
+    "attack": 59,
+    "defense": 55,
+    "speed": 58,
+    "technique": 59,
+    "physical": 59,
+    "passing": 65,
+    "shooting": 53,
+    "stamina": 67
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 369888,
+    "skin": 2,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0059",
+  "sport": "football",
+  "kind": "player",
+  "name": "Dario Rossetti",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "ST",
+    "LW"
+   ],
+   "club": "Racing Vallon",
+   "league": "Gallia League (Örnek)",
+   "nation": "Croatia",
+   "overall": 62,
+   "stats": {
+    "attack": 64,
+    "defense": 42,
+    "speed": 62,
+    "technique": 63,
+    "physical": 58,
+    "passing": 69,
+    "shooting": 59,
+    "stamina": 58
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 900388,
+    "skin": 4,
+    "hair": 5,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0060",
+  "sport": "football",
+  "kind": "player",
+  "name": "Arda Yalçınkaya",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "Sporting Valle",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Portugal",
+   "overall": 66,
+   "stats": {
+    "attack": 65,
+    "defense": 63,
+    "speed": 60,
+    "technique": 68,
+    "physical": 65,
+    "passing": 67,
+    "shooting": 64,
+    "stamina": 65
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 874773,
+    "skin": 5,
+    "hair": 4,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "fb-0061",
+  "sport": "football",
+  "kind": "player",
+  "name": "Andre Demirtaş",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "CAM",
+    "ST"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Morocco",
+   "overall": 66,
+   "stats": {
+    "attack": 70,
+    "defense": 49,
+    "speed": 69,
+    "technique": 67,
+    "physical": 57,
+    "passing": 67,
+    "shooting": 64,
+    "stamina": 65
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 326892,
+    "skin": 0,
+    "hair": 1,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0062",
+  "sport": "football",
+  "kind": "player",
+  "name": "Noah Aksoylu",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "LW"
+   ],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "Argentina",
+   "overall": 65,
+   "stats": {
+    "attack": 64,
+    "defense": 45,
+    "speed": 73,
+    "technique": 73,
+    "physical": 55,
+    "passing": 61,
+    "shooting": 59,
+    "stamina": 64
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 598727,
+    "skin": 2,
+    "hair": 1,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0063",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marcus Sarıgül",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "Olympique Littoral",
+   "league": "Gallia League (Örnek)",
+   "nation": "Serbia",
+   "overall": 63,
+   "stats": {
+    "attack": 67,
+    "defense": 38,
+    "speed": 62,
+    "technique": 61,
+    "physical": 60,
+    "passing": 55,
+    "shooting": 64,
+    "stamina": 56
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 87673,
+    "skin": 3,
+    "hair": 2,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0064",
+  "sport": "football",
+  "kind": "player",
+  "name": "Baran Rossetti",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM"
+   ],
+   "club": "UD Brisa",
+   "league": "Iberia League (Örnek)",
+   "nation": "Italy",
+   "overall": 61,
+   "stats": {
+    "attack": 61,
+    "defense": 39,
+    "speed": 59,
+    "technique": 59,
+    "physical": 61,
+    "passing": 55,
+    "shooting": 64,
+    "stamina": 53
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 835831,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0065",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marcus Haddadi",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Belgium",
+   "overall": 64,
+   "stats": {
+    "attack": 33,
+    "defense": 49,
+    "speed": 48,
+    "technique": 43,
+    "physical": 55,
+    "passing": 58,
+    "shooting": 25,
+    "stamina": 55,
+    "reflex": 66,
+    "positioning": 63,
+    "handling": 63,
+    "diving": 65
+   },
+   "abilities": [
+    "fb-cat"
+   ],
+   "art": {
+    "seed": 971821,
+    "skin": 0,
+    "hair": 1,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0066",
+  "sport": "football",
+  "kind": "player",
+  "name": "Sven Ashworth",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM",
+    "RB"
+   ],
+   "club": "Kadıköy Wolves",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Japan",
+   "overall": 64,
+   "stats": {
+    "attack": 44,
+    "defense": 66,
+    "speed": 61,
+    "technique": 51,
+    "physical": 74,
+    "passing": 62,
+    "shooting": 45,
+    "stamina": 63
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 617990,
+    "skin": 1,
+    "hair": 0,
+    "kit": "#1d4ed8"
+   }
+  }
+ },
+ {
+  "id": "fb-0067",
+  "sport": "football",
+  "kind": "player",
+  "name": "Noah Varga",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "RB",
+    "LB"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Senegal",
+   "overall": 68,
+   "stats": {
+    "attack": 51,
+    "defense": 71,
+    "speed": 64,
+    "technique": 63,
+    "physical": 73,
+    "passing": 66,
+    "shooting": 50,
+    "stamina": 68
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 585160,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0068",
+  "sport": "football",
+  "kind": "player",
+  "name": "Iker Whitlock",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "RB"
+   ],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Croatia",
+   "overall": 67,
+   "stats": {
+    "attack": 64,
+    "defense": 66,
+    "speed": 74,
+    "technique": 62,
+    "physical": 65,
+    "passing": 62,
+    "shooting": 53,
+    "stamina": 75
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 554748,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0069",
+  "sport": "football",
+  "kind": "player",
+  "name": "Diego Varga",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "LB",
+    "CB"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Morocco",
+   "overall": 65,
+   "stats": {
+    "attack": 55,
+    "defense": 68,
+    "speed": 71,
+    "technique": 57,
+    "physical": 62,
+    "passing": 63,
+    "shooting": 48,
+    "stamina": 70
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 482956,
+    "skin": 1,
+    "hair": 4,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0070",
+  "sport": "football",
+  "kind": "player",
+  "name": "Kaan Thornbury",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CB"
+   ],
+   "club": "CD Sol Naciente",
+   "league": "Iberia League (Örnek)",
+   "nation": "France",
+   "overall": 61,
+   "stats": {
+    "attack": 56,
+    "defense": 63,
+    "speed": 52,
+    "technique": 62,
+    "physical": 64,
+    "passing": 64,
+    "shooting": 55,
+    "stamina": 64
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 370468,
+    "skin": 4,
+    "hair": 4,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0071",
+  "sport": "football",
+  "kind": "player",
+  "name": "Elias Kovalenko",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CAM"
+   ],
+   "club": "Anka Spor",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "USA",
+   "overall": 74,
+   "stats": {
+    "attack": 68,
+    "defense": 67,
+    "speed": 73,
+    "technique": 73,
+    "physical": 67,
+    "passing": 80,
+    "shooting": 66,
+    "stamina": 82
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 951368,
+    "skin": 0,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0072",
+  "sport": "football",
+  "kind": "player",
+  "name": "Mateo Varlıoğlu",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "ST"
+   ],
+   "club": "Racing Vallon",
+   "league": "Gallia League (Örnek)",
+   "nation": "Ghana",
+   "overall": 68,
+   "stats": {
+    "attack": 71,
+    "defense": 46,
+    "speed": 67,
+    "technique": 68,
+    "physical": 58,
+    "passing": 75,
+    "shooting": 69,
+    "stamina": 67
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 502790,
+    "skin": 5,
+    "hair": 3,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0073",
+  "sport": "football",
+  "kind": "player",
+  "name": "Enzo Hoshino",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Argentina",
+   "overall": 75,
+   "stats": {
+    "attack": 69,
+    "defense": 65,
+    "speed": 69,
+    "technique": 77,
+    "physical": 65,
+    "passing": 79,
+    "shooting": 73,
+    "stamina": 78
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 110628,
+    "skin": 4,
+    "hair": 1,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0074",
+  "sport": "football",
+  "kind": "player",
+  "name": "Theo Benali",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "CAM"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 75,
+   "stats": {
+    "attack": 75,
+    "defense": 53,
+    "speed": 84,
+    "technique": 80,
+    "physical": 65,
+    "passing": 76,
+    "shooting": 70,
+    "stamina": 77
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 588819,
+    "skin": 0,
+    "hair": 4,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0075",
+  "sport": "football",
+  "kind": "player",
+  "name": "Tyrese Benali",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "CAM",
+    "ST"
+   ],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Brazil",
+   "overall": 69,
+   "stats": {
+    "attack": 70,
+    "defense": 53,
+    "speed": 73,
+    "technique": 68,
+    "physical": 64,
+    "passing": 68,
+    "shooting": 69,
+    "stamina": 68
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 183132,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0076",
+  "sport": "football",
+  "kind": "player",
+  "name": "Sven Weissberg",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Netherlands",
+   "overall": 67,
+   "stats": {
+    "attack": 71,
+    "defense": 46,
+    "speed": 65,
+    "technique": 63,
+    "physical": 63,
+    "passing": 58,
+    "shooting": 70,
+    "stamina": 58
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 325859,
+    "skin": 1,
+    "hair": 5,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0077",
+  "sport": "football",
+  "kind": "player",
+  "name": "Hugo Kingsley",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "Ironbridge Town",
+   "league": "Albion League (Örnek)",
+   "nation": "USA",
+   "overall": 72,
+   "stats": {
+    "attack": 76,
+    "defense": 52,
+    "speed": 67,
+    "technique": 64,
+    "physical": 70,
+    "passing": 63,
+    "shooting": 77,
+    "stamina": 64
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 246456,
+    "skin": 2,
+    "hair": 4,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0078",
+  "sport": "football",
+  "kind": "player",
+  "name": "Arda Petrescu",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Trabzon Fırtına SK",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Belgium",
+   "overall": 67,
+   "stats": {
+    "attack": 37,
+    "defense": 57,
+    "speed": 51,
+    "technique": 49,
+    "physical": 60,
+    "passing": 62,
+    "shooting": 34,
+    "stamina": 59,
+    "reflex": 67,
+    "positioning": 67,
+    "handling": 68,
+    "diving": 67
+   },
+   "abilities": [
+    "fb-cat"
+   ],
+   "art": {
+    "seed": 790450,
+    "skin": 4,
+    "hair": 5,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "fb-0079",
+  "sport": "football",
+  "kind": "player",
+  "name": "Tyrese Mbaye",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "RB",
+    "LB"
+   ],
+   "club": "Riverside Rovers",
+   "league": "Albion League (Örnek)",
+   "nation": "Canada",
+   "overall": 67,
+   "stats": {
+    "attack": 53,
+    "defense": 70,
+    "speed": 58,
+    "technique": 53,
+    "physical": 76,
+    "passing": 68,
+    "shooting": 52,
+    "stamina": 67
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 623372,
+    "skin": 2,
+    "hair": 2,
+    "kit": "#111827"
+   }
+  }
+ },
+ {
+  "id": "fb-0080",
+  "sport": "football",
+  "kind": "player",
+  "name": "Callum Quintela",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Netherlands",
+   "overall": 68,
+   "stats": {
+    "attack": 46,
+    "defense": 73,
+    "speed": 60,
+    "technique": 55,
+    "physical": 75,
+    "passing": 65,
+    "shooting": 44,
+    "stamina": 66
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 733838,
+    "skin": 5,
+    "hair": 3,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0081",
+  "sport": "football",
+  "kind": "player",
+  "name": "Malik Thornbury",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "CB"
+   ],
+   "club": "Kadıköy Wolves",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Portugal",
+   "overall": 66,
+   "stats": {
+    "attack": 63,
+    "defense": 67,
+    "speed": 69,
+    "technique": 61,
+    "physical": 63,
+    "passing": 67,
+    "shooting": 52,
+    "stamina": 73
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 535676,
+    "skin": 3,
+    "hair": 4,
+    "kit": "#1d4ed8"
+   }
+  }
+ },
+ {
+  "id": "fb-0082",
+  "sport": "football",
+  "kind": "player",
+  "name": "Tuna Varga",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "RW"
+   ],
+   "club": "AS Montclair",
+   "league": "Gallia League (Örnek)",
+   "nation": "Netherlands",
+   "overall": 70,
+   "stats": {
+    "attack": 64,
+    "defense": 73,
+    "speed": 76,
+    "technique": 66,
+    "physical": 67,
+    "passing": 69,
+    "shooting": 54,
+    "stamina": 69
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 985344,
+    "skin": 4,
+    "hair": 4,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0083",
+  "sport": "football",
+  "kind": "player",
+  "name": "Darius Kingsley",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CM",
+    "CB"
+   ],
+   "club": "FC Rheinwald",
+   "league": "Rhine League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 72,
+   "stats": {
+    "attack": 60,
+    "defense": 77,
+    "speed": 69,
+    "technique": 71,
+    "physical": 71,
+    "passing": 77,
+    "shooting": 64,
+    "stamina": 77
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 63253,
+    "skin": 5,
+    "hair": 2,
+    "kit": "#db2777"
+   }
+  }
+ },
+ {
+  "id": "fb-0084",
+  "sport": "football",
+  "kind": "player",
+  "name": "Karim Kaplanoğlu",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CAM"
+   ],
+   "club": "CD Sol Naciente",
+   "league": "Iberia League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 73,
+   "stats": {
+    "attack": 71,
+    "defense": 71,
+    "speed": 70,
+    "technique": 73,
+    "physical": 64,
+    "passing": 76,
+    "shooting": 71,
+    "stamina": 71
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 836312,
+    "skin": 2,
+    "hair": 1,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0085",
+  "sport": "football",
+  "kind": "player",
+  "name": "Hugo Novakov",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "LW"
+   ],
+   "club": "Sporting Valle",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Australia",
+   "overall": 67,
+   "stats": {
+    "attack": 65,
+    "defense": 53,
+    "speed": 63,
+    "technique": 73,
+    "physical": 54,
+    "passing": 71,
+    "shooting": 67,
+    "stamina": 60
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 132219,
+    "skin": 3,
+    "hair": 4,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "fb-0086",
+  "sport": "football",
+  "kind": "player",
+  "name": "Bruno Castellano",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Canada",
+   "overall": 73,
+   "stats": {
+    "attack": 73,
+    "defense": 71,
+    "speed": 70,
+    "technique": 74,
+    "physical": 66,
+    "passing": 75,
+    "shooting": 73,
+    "stamina": 74
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 717507,
+    "skin": 1,
+    "hair": 5,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0087",
+  "sport": "football",
+  "kind": "player",
+  "name": "Bruno Kaplanoğlu",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "RW",
+    "CAM"
+   ],
+   "club": "Riverside Rovers",
+   "league": "Albion League (Örnek)",
+   "nation": "Portugal",
+   "overall": 68,
+   "stats": {
+    "attack": 66,
+    "defense": 53,
+    "speed": 70,
+    "technique": 73,
+    "physical": 56,
+    "passing": 71,
+    "shooting": 69,
+    "stamina": 71
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 379761,
+    "skin": 0,
+    "hair": 5,
+    "kit": "#111827"
+   }
+  }
+ },
+ {
+  "id": "fb-0088",
+  "sport": "football",
+  "kind": "player",
+  "name": "Malik Strand",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "LW",
+    "CAM"
+   ],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Netherlands",
+   "overall": 73,
+   "stats": {
+    "attack": 75,
+    "defense": 58,
+    "speed": 73,
+    "technique": 80,
+    "physical": 63,
+    "passing": 73,
+    "shooting": 70,
+    "stamina": 68
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 519582,
+    "skin": 2,
+    "hair": 3,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0089",
+  "sport": "football",
+  "kind": "player",
+  "name": "Idris Kaplanoğlu",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "CAM",
+    "LW"
+   ],
+   "club": "Real Montaña",
+   "league": "Iberia League (Örnek)",
+   "nation": "Slovenia",
+   "overall": 72,
+   "stats": {
+    "attack": 74,
+    "defense": 46,
+    "speed": 69,
+    "technique": 67,
+    "physical": 71,
+    "passing": 63,
+    "shooting": 77,
+    "stamina": 72
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 193310,
+    "skin": 0,
+    "hair": 0,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0090",
+  "sport": "football",
+  "kind": "player",
+  "name": "Milan Yalçınkaya",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [],
+   "club": "Trabzon Fırtına SK",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Serbia",
+   "overall": 75,
+   "stats": {
+    "attack": 74,
+    "defense": 47,
+    "speed": 72,
+    "technique": 73,
+    "physical": 76,
+    "passing": 66,
+    "shooting": 79,
+    "stamina": 67
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 434678,
+    "skin": 2,
+    "hair": 4,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "fb-0091",
+  "sport": "football",
+  "kind": "player",
+  "name": "Andrei Montesar",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "CD Sol Naciente",
+   "league": "Iberia League (Örnek)",
+   "nation": "Japan",
+   "overall": 76,
+   "stats": {
+    "attack": 44,
+    "defense": 65,
+    "speed": 56,
+    "technique": 62,
+    "physical": 74,
+    "passing": 70,
+    "shooting": 42,
+    "stamina": 63,
+    "reflex": 79,
+    "positioning": 75,
+    "handling": 73,
+    "diving": 79
+   },
+   "abilities": [
+    "fb-cat"
+   ],
+   "art": {
+    "seed": 493773,
+    "skin": 3,
+    "hair": 4,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0092",
+  "sport": "football",
+  "kind": "player",
+  "name": "Thiago Ferrandi",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM"
+   ],
+   "club": "Kadıköy Wolves",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Greece",
+   "overall": 73,
+   "stats": {
+    "attack": 56,
+    "defense": 76,
+    "speed": 70,
+    "technique": 63,
+    "physical": 79,
+    "passing": 70,
+    "shooting": 55,
+    "stamina": 72
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 617849,
+    "skin": 4,
+    "hair": 4,
+    "kit": "#1d4ed8"
+   }
+  }
+ },
+ {
+  "id": "fb-0093",
+  "sport": "football",
+  "kind": "player",
+  "name": "Anders Kaplanoğlu",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [],
+   "club": "Ironbridge Town",
+   "league": "Albion League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 73,
+   "stats": {
+    "attack": 58,
+    "defense": 76,
+    "speed": 69,
+    "technique": 64,
+    "physical": 81,
+    "passing": 68,
+    "shooting": 62,
+    "stamina": 72
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 259345,
+    "skin": 5,
+    "hair": 4,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0094",
+  "sport": "football",
+  "kind": "player",
+  "name": "Rami Brookfield",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "RB",
+    "LW"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Australia",
+   "overall": 73,
+   "stats": {
+    "attack": 67,
+    "defense": 72,
+    "speed": 73,
+    "technique": 70,
+    "physical": 74,
+    "passing": 69,
+    "shooting": 60,
+    "stamina": 81
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 343176,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0095",
+  "sport": "football",
+  "kind": "player",
+  "name": "Rafael Strand",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "RW"
+   ],
+   "club": "SV Nordlicht",
+   "league": "Rhine League (Örnek)",
+   "nation": "Belgium",
+   "overall": 77,
+   "stats": {
+    "attack": 70,
+    "defense": 74,
+    "speed": 81,
+    "technique": 76,
+    "physical": 77,
+    "passing": 78,
+    "shooting": 68,
+    "stamina": 85
+   },
+   "abilities": [
+    "fb-rock"
+   ],
+   "art": {
+    "seed": 191155,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0096",
+  "sport": "football",
+  "kind": "player",
+  "name": "Caio Brookfield",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CB"
+   ],
+   "club": "Sporting Valle",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Germany",
+   "overall": 72,
+   "stats": {
+    "attack": 59,
+    "defense": 70,
+    "speed": 65,
+    "technique": 75,
+    "physical": 72,
+    "passing": 77,
+    "shooting": 68,
+    "stamina": 75
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 834014,
+    "skin": 5,
+    "hair": 2,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "fb-0097",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marcus Aldana",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "club": "Unione Torre",
+   "league": "Lombardy League (Örnek)",
+   "nation": "USA",
+   "overall": 72,
+   "stats": {
+    "attack": 65,
+    "defense": 74,
+    "speed": 64,
+    "technique": 74,
+    "physical": 72,
+    "passing": 72,
+    "shooting": 71,
+    "stamina": 79
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 113173,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0098",
+  "sport": "football",
+  "kind": "player",
+  "name": "Nico Novakov",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "CM",
+    "ST"
+   ],
+   "club": "Olympique Littoral",
+   "league": "Gallia League (Örnek)",
+   "nation": "Greece",
+   "overall": 81,
+   "stats": {
+    "attack": 84,
+    "defense": 67,
+    "speed": 77,
+    "technique": 89,
+    "physical": 70,
+    "passing": 84,
+    "shooting": 78,
+    "stamina": 77
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 658143,
+    "skin": 4,
+    "hair": 1,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0099",
+  "sport": "football",
+  "kind": "player",
+  "name": "Milan Okonkwo",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [
+    "CAM"
+   ],
+   "club": "Atlético Puerto Alto",
+   "league": "Iberia League (Örnek)",
+   "nation": "Slovenia",
+   "overall": 80,
+   "stats": {
+    "attack": 74,
+    "defense": 73,
+    "speed": 74,
+    "technique": 82,
+    "physical": 78,
+    "passing": 86,
+    "shooting": 76,
+    "stamina": 80
+   },
+   "abilities": [
+    "fb-playmaker"
+   ],
+   "art": {
+    "seed": 916097,
+    "skin": 1,
+    "hair": 0,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0100",
+  "sport": "football",
+  "kind": "player",
+  "name": "Pavel Varlıoğlu",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LW",
+   "altPositions": [
+    "RW",
+    "ST"
+   ],
+   "club": "Trabzon Fırtına SK",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 77,
+   "stats": {
+    "attack": 79,
+    "defense": 61,
+    "speed": 83,
+    "technique": 78,
+    "physical": 67,
+    "passing": 74,
+    "shooting": 75,
+    "stamina": 79
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 961900,
+    "skin": 0,
+    "hair": 4,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "fb-0101",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marcus Calloway",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RW",
+   "altPositions": [
+    "LW",
+    "CAM"
+   ],
+   "club": "Anka Spor",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Serbia",
+   "overall": 73,
+   "stats": {
+    "attack": 77,
+    "defense": 50,
+    "speed": 81,
+    "technique": 73,
+    "physical": 61,
+    "passing": 65,
+    "shooting": 69,
+    "stamina": 65
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 74504,
+    "skin": 2,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0102",
+  "sport": "football",
+  "kind": "player",
+  "name": "Luca Hoshino",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "LW",
+    "RW"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Australia",
+   "overall": 72,
+   "stats": {
+    "attack": 69,
+    "defense": 46,
+    "speed": 73,
+    "technique": 73,
+    "physical": 68,
+    "passing": 63,
+    "shooting": 76,
+    "stamina": 62
+   },
+   "abilities": [
+    "fb-clinical"
+   ],
+   "art": {
+    "seed": 478468,
+    "skin": 5,
+    "hair": 4,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0103",
+  "sport": "football",
+  "kind": "player",
+  "name": "Elias Asante",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "ST",
+   "altPositions": [
+    "LW"
+   ],
+   "club": "Atlético Puerto Alto",
+   "league": "Iberia League (Örnek)",
+   "nation": "Germany",
+   "overall": 87,
+   "stats": {
+    "attack": 86,
+    "defense": 62,
+    "speed": 83,
+    "technique": 82,
+    "physical": 87,
+    "passing": 79,
+    "shooting": 93,
+    "stamina": 86
+   },
+   "abilities": [
+    "fb-clinical",
+    "fb-rocket"
+   ],
+   "art": {
+    "seed": 172708,
+    "skin": 2,
+    "hair": 3,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0104",
+  "sport": "football",
+  "kind": "player",
+  "name": "Quentin Haddadi",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "GK",
+   "altPositions": [],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Morocco",
+   "overall": 78,
+   "stats": {
+    "attack": 51,
+    "defense": 62,
+    "speed": 62,
+    "technique": 59,
+    "physical": 79,
+    "passing": 66,
+    "shooting": 46,
+    "stamina": 68,
+    "reflex": 83,
+    "positioning": 78,
+    "handling": 72,
+    "diving": 81
+   },
+   "abilities": [
+    "fb-cat",
+    "fb-commander"
+   ],
+   "art": {
+    "seed": 956342,
+    "skin": 2,
+    "hair": 0,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0105",
+  "sport": "football",
+  "kind": "player",
+  "name": "Emir Ilgaz",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [],
+   "club": "Harbor City FC",
+   "league": "Albion League (Örnek)",
+   "nation": "France",
+   "overall": 78,
+   "stats": {
+    "attack": 60,
+    "defense": 82,
+    "speed": 69,
+    "technique": 70,
+    "physical": 85,
+    "passing": 79,
+    "shooting": 61,
+    "stamina": 71
+   },
+   "abilities": [
+    "fb-rock",
+    "fb-interceptor"
+   ],
+   "art": {
+    "seed": 773184,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "fb-0106",
+  "sport": "football",
+  "kind": "player",
+  "name": "Bruno Tekinalp",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CB",
+   "altPositions": [
+    "CDM",
+    "RB"
+   ],
+   "club": "Ege Dalgaları",
+   "league": "Bosphorus League (Örnek)",
+   "nation": "Canada",
+   "overall": 86,
+   "stats": {
+    "attack": 70,
+    "defense": 88,
+    "speed": 79,
+    "technique": 82,
+    "physical": 96,
+    "passing": 79,
+    "shooting": 66,
+    "stamina": 85
+   },
+   "abilities": [
+    "fb-rock",
+    "fb-interceptor"
+   ],
+   "art": {
+    "seed": 596443,
+    "skin": 5,
+    "hair": 4,
+    "kit": "#e63946"
+   }
+  }
+ },
+ {
+  "id": "fb-0107",
+  "sport": "football",
+  "kind": "player",
+  "name": "Devin Valcárcel",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "LB",
+   "altPositions": [
+    "RB",
+    "LW"
+   ],
+   "club": "SV Nordlicht",
+   "league": "Rhine League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 84,
+   "stats": {
+    "attack": 74,
+    "defense": 87,
+    "speed": 85,
+    "technique": 79,
+    "physical": 83,
+    "passing": 83,
+    "shooting": 69,
+    "stamina": 88
+   },
+   "abilities": [
+    "fb-rock",
+    "fb-interceptor"
+   ],
+   "art": {
+    "seed": 391490,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "fb-0108",
+  "sport": "football",
+  "kind": "player",
+  "name": "Marco Montesar",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "RB",
+   "altPositions": [
+    "LB"
+   ],
+   "club": "Borussia Eisental",
+   "league": "Rhine League (Örnek)",
+   "nation": "Portugal",
+   "overall": 78,
+   "stats": {
+    "attack": 69,
+    "defense": 81,
+    "speed": 79,
+    "technique": 74,
+    "physical": 76,
+    "passing": 78,
+    "shooting": 66,
+    "stamina": 74
+   },
+   "abilities": [
+    "fb-rock",
+    "fb-interceptor"
+   ],
+   "art": {
+    "seed": 699102,
+    "skin": 4,
+    "hair": 0,
+    "kit": "#64748b"
+   }
+  }
+ },
+ {
+  "id": "fb-0109",
+  "sport": "football",
+  "kind": "player",
+  "name": "Baran Hargrove",
+  "rarity": "mythic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CDM",
+   "altPositions": [
+    "CB"
+   ],
+   "club": "Sporting Valle",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Brazil",
+   "overall": 86,
+   "stats": {
+    "attack": 80,
+    "defense": 86,
+    "speed": 86,
+    "technique": 85,
+    "physical": 95,
+    "passing": 88,
+    "shooting": 76,
+    "stamina": 96
+   },
+   "abilities": [
+    "fb-playmaker",
+    "fb-engine"
+   ],
+   "art": {
+    "seed": 814408,
+    "skin": 1,
+    "hair": 0,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "fb-0110",
+  "sport": "football",
+  "kind": "player",
+  "name": "Ren Kovalenko",
+  "rarity": "mythic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CM",
+   "altPositions": [],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Canada",
+   "overall": 88,
+   "stats": {
+    "attack": 86,
+    "defense": 86,
+    "speed": 89,
+    "technique": 88,
+    "physical": 85,
+    "passing": 89,
+    "shooting": 84,
+    "stamina": 88
+   },
+   "abilities": [
+    "fb-playmaker",
+    "fb-engine"
+   ],
+   "art": {
+    "seed": 455095,
+    "skin": 2,
+    "hair": 5,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "fb-0111",
+  "sport": "football",
+  "kind": "player",
+  "name": "Liam Ferraz",
+  "rarity": "mythic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "CAM",
+   "altPositions": [
+    "CM"
+   ],
+   "club": "AC Lago Nero",
+   "league": "Lombardy League (Örnek)",
+   "nation": "Portugal",
+   "overall": 84,
+   "stats": {
+    "attack": 90,
+    "defense": 63,
+    "speed": 85,
+    "technique": 91,
+    "physical": 74,
+    "passing": 85,
+    "shooting": 80,
+    "stamina": 81
+   },
+   "abilities": [
+    "fb-playmaker",
+    "fb-engine"
+   ],
+   "art": {
+    "seed": 864589,
+    "skin": 5,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0001",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Quentin Ortízar",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG",
+    "SF"
+   ],
+   "club": "Lakeshore Lynx",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Slovenia",
+   "overall": 62,
+   "stats": {
+    "attack": 59,
+    "defense": 62,
+    "shooting": 62,
+    "threePoint": 63,
+    "midRange": 63,
+    "finishing": 62,
+    "passing": 64,
+    "ballHandling": 61,
+    "rebounding": 52,
+    "speed": 65,
+    "physical": 54,
+    "stamina": 62
+   },
+   "abilities": [],
+   "art": {
+    "seed": 310689,
+    "skin": 2,
+    "hair": 4,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0002",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Lucas Bellucci",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Capital Monarchs",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Greece",
+   "overall": 60,
+   "stats": {
+    "attack": 60,
+    "defense": 60,
+    "shooting": 64,
+    "threePoint": 55,
+    "midRange": 63,
+    "finishing": 62,
+    "passing": 56,
+    "ballHandling": 60,
+    "rebounding": 59,
+    "speed": 61,
+    "physical": 57,
+    "stamina": 55
+   },
+   "abilities": [],
+   "art": {
+    "seed": 757439,
+    "skin": 3,
+    "hair": 3,
+    "kit": "#0ea5e9"
+   }
+  }
+ },
+ {
+  "id": "bb-0003",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Yiğit Ortízar",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "C"
+   ],
+   "club": "Gulf Coast Surge",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 59,
+   "stats": {
+    "attack": 61,
+    "defense": 63,
+    "shooting": 50,
+    "threePoint": 51,
+    "midRange": 54,
+    "finishing": 59,
+    "passing": 49,
+    "ballHandling": 51,
+    "rebounding": 59,
+    "speed": 55,
+    "physical": 59,
+    "stamina": 54
+   },
+   "abilities": [],
+   "art": {
+    "seed": 801665,
+    "skin": 4,
+    "hair": 5,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0004",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Isaiah Hargrove",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "BC Baltic Storm",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Spain",
+   "overall": 57,
+   "stats": {
+    "attack": 50,
+    "defense": 53,
+    "shooting": 47,
+    "threePoint": 34,
+    "midRange": 45,
+    "finishing": 60,
+    "passing": 41,
+    "ballHandling": 38,
+    "rebounding": 59,
+    "speed": 42,
+    "physical": 62,
+    "stamina": 46
+   },
+   "abilities": [],
+   "art": {
+    "seed": 32622,
+    "skin": 4,
+    "hair": 0,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0005",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Isaiah Yalçınkaya",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Olympia Aegean",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 66,
+   "stats": {
+    "attack": 62,
+    "defense": 53,
+    "shooting": 58,
+    "threePoint": 61,
+    "midRange": 58,
+    "finishing": 60,
+    "passing": 70,
+    "ballHandling": 71,
+    "rebounding": 49,
+    "speed": 71,
+    "physical": 52,
+    "stamina": 64
+   },
+   "abilities": [],
+   "art": {
+    "seed": 429733,
+    "skin": 1,
+    "hair": 5,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0006",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Pavel Tekinalp",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG",
+    "SF"
+   ],
+   "club": "Iberia Basket Club",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Greece",
+   "overall": 65,
+   "stats": {
+    "attack": 64,
+    "defense": 55,
+    "shooting": 66,
+    "threePoint": 70,
+    "midRange": 66,
+    "finishing": 58,
+    "passing": 55,
+    "ballHandling": 60,
+    "rebounding": 46,
+    "speed": 67,
+    "physical": 52,
+    "stamina": 58
+   },
+   "abilities": [],
+   "art": {
+    "seed": 587111,
+    "skin": 3,
+    "hair": 1,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0007",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Quentin Evrenoğlu",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Iberia Basket Club",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 64,
+   "stats": {
+    "attack": 67,
+    "defense": 65,
+    "shooting": 67,
+    "threePoint": 60,
+    "midRange": 63,
+    "finishing": 64,
+    "passing": 60,
+    "ballHandling": 60,
+    "rebounding": 64,
+    "speed": 63,
+    "physical": 60,
+    "stamina": 65
+   },
+   "abilities": [],
+   "art": {
+    "seed": 478009,
+    "skin": 2,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0008",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Rafael Albarado",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF",
+    "C"
+   ],
+   "club": "Ankara Yıldızları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Japan",
+   "overall": 55,
+   "stats": {
+    "attack": 53,
+    "defense": 57,
+    "shooting": 53,
+    "threePoint": 47,
+    "midRange": 53,
+    "finishing": 54,
+    "passing": 43,
+    "ballHandling": 48,
+    "rebounding": 57,
+    "speed": 52,
+    "physical": 55,
+    "stamina": 52
+   },
+   "abilities": [],
+   "art": {
+    "seed": 875206,
+    "skin": 2,
+    "hair": 0,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "bb-0009",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Amadou Durmazer",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Lakeshore Lynx",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Greece",
+   "overall": 56,
+   "stats": {
+    "attack": 52,
+    "defense": 54,
+    "shooting": 47,
+    "threePoint": 33,
+    "midRange": 48,
+    "finishing": 58,
+    "passing": 49,
+    "ballHandling": 35,
+    "rebounding": 58,
+    "speed": 47,
+    "physical": 61,
+    "stamina": 48
+   },
+   "abilities": [],
+   "art": {
+    "seed": 537276,
+    "skin": 0,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0010",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Theo Takamura",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "BC Baltic Storm",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 57,
+   "stats": {
+    "attack": 55,
+    "defense": 52,
+    "shooting": 59,
+    "threePoint": 55,
+    "midRange": 50,
+    "finishing": 53,
+    "passing": 58,
+    "ballHandling": 65,
+    "rebounding": 36,
+    "speed": 57,
+    "physical": 39,
+    "stamina": 53
+   },
+   "abilities": [],
+   "art": {
+    "seed": 758254,
+    "skin": 5,
+    "hair": 5,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0011",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Lucas Tekinalp",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG"
+   ],
+   "club": "Desert Mirage",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Greece",
+   "overall": 60,
+   "stats": {
+    "attack": 63,
+    "defense": 49,
+    "shooting": 61,
+    "threePoint": 67,
+    "midRange": 56,
+    "finishing": 50,
+    "passing": 60,
+    "ballHandling": 61,
+    "rebounding": 43,
+    "speed": 61,
+    "physical": 49,
+    "stamina": 56
+   },
+   "abilities": [],
+   "art": {
+    "seed": 708693,
+    "skin": 5,
+    "hair": 0,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0012",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Marco Holmqvist",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Olympia Aegean",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 60,
+   "stats": {
+    "attack": 59,
+    "defense": 59,
+    "shooting": 62,
+    "threePoint": 58,
+    "midRange": 64,
+    "finishing": 64,
+    "passing": 54,
+    "ballHandling": 59,
+    "rebounding": 54,
+    "speed": 57,
+    "physical": 58,
+    "stamina": 60
+   },
+   "abilities": [],
+   "art": {
+    "seed": 255501,
+    "skin": 3,
+    "hair": 0,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0013",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Jalen Delacroix",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Japan",
+   "overall": 58,
+   "stats": {
+    "attack": 57,
+    "defense": 54,
+    "shooting": 57,
+    "threePoint": 49,
+    "midRange": 54,
+    "finishing": 59,
+    "passing": 53,
+    "ballHandling": 50,
+    "rebounding": 63,
+    "speed": 51,
+    "physical": 62,
+    "stamina": 53
+   },
+   "abilities": [],
+   "art": {
+    "seed": 264701,
+    "skin": 5,
+    "hair": 3,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0014",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Jamal Karadeniz",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Portugal",
+   "overall": 59,
+   "stats": {
+    "attack": 53,
+    "defense": 60,
+    "shooting": 48,
+    "threePoint": 35,
+    "midRange": 43,
+    "finishing": 58,
+    "passing": 48,
+    "ballHandling": 34,
+    "rebounding": 63,
+    "speed": 42,
+    "physical": 59,
+    "stamina": 47
+   },
+   "abilities": [],
+   "art": {
+    "seed": 463904,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0015",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Rhys Tekinalp",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "England",
+   "overall": 65,
+   "stats": {
+    "attack": 66,
+    "defense": 56,
+    "shooting": 65,
+    "threePoint": 63,
+    "midRange": 64,
+    "finishing": 58,
+    "passing": 65,
+    "ballHandling": 66,
+    "rebounding": 48,
+    "speed": 70,
+    "physical": 48,
+    "stamina": 58
+   },
+   "abilities": [],
+   "art": {
+    "seed": 647304,
+    "skin": 3,
+    "hair": 3,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0016",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Enzo Lindqvist",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Greece",
+   "overall": 57,
+   "stats": {
+    "attack": 58,
+    "defense": 51,
+    "shooting": 57,
+    "threePoint": 61,
+    "midRange": 53,
+    "finishing": 49,
+    "passing": 47,
+    "ballHandling": 58,
+    "rebounding": 39,
+    "speed": 57,
+    "physical": 43,
+    "stamina": 51
+   },
+   "abilities": [],
+   "art": {
+    "seed": 855785,
+    "skin": 4,
+    "hair": 5,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0017",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Yusuf Redmond",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Spain",
+   "overall": 55,
+   "stats": {
+    "attack": 53,
+    "defense": 57,
+    "shooting": 53,
+    "threePoint": 56,
+    "midRange": 55,
+    "finishing": 59,
+    "passing": 54,
+    "ballHandling": 55,
+    "rebounding": 49,
+    "speed": 59,
+    "physical": 52,
+    "stamina": 55
+   },
+   "abilities": [],
+   "art": {
+    "seed": 228100,
+    "skin": 2,
+    "hair": 1,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0018",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Mert Lindqvist",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "KK Danube Stars",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Lithuania",
+   "overall": 64,
+   "stats": {
+    "attack": 60,
+    "defense": 64,
+    "shooting": 61,
+    "threePoint": 55,
+    "midRange": 57,
+    "finishing": 64,
+    "passing": 60,
+    "ballHandling": 53,
+    "rebounding": 68,
+    "speed": 61,
+    "physical": 66,
+    "stamina": 59
+   },
+   "abilities": [],
+   "art": {
+    "seed": 177077,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0019",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Noah Kovalenko",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [],
+   "club": "Olympia Aegean",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "France",
+   "overall": 56,
+   "stats": {
+    "attack": 44,
+    "defense": 59,
+    "shooting": 40,
+    "threePoint": 31,
+    "midRange": 46,
+    "finishing": 56,
+    "passing": 47,
+    "ballHandling": 31,
+    "rebounding": 56,
+    "speed": 43,
+    "physical": 59,
+    "stamina": 46
+   },
+   "abilities": [],
+   "art": {
+    "seed": 326522,
+    "skin": 0,
+    "hair": 1,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0020",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Elias Hargrove",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [],
+   "club": "Capital Monarchs",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 61,
+   "stats": {
+    "attack": 55,
+    "defense": 53,
+    "shooting": 55,
+    "threePoint": 65,
+    "midRange": 55,
+    "finishing": 52,
+    "passing": 62,
+    "ballHandling": 65,
+    "rebounding": 42,
+    "speed": 64,
+    "physical": 46,
+    "stamina": 60
+   },
+   "abilities": [],
+   "art": {
+    "seed": 832591,
+    "skin": 5,
+    "hair": 5,
+    "kit": "#0ea5e9"
+   }
+  }
+ },
+ {
+  "id": "bb-0021",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Diego Demirtaş",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Spain",
+   "overall": 63,
+   "stats": {
+    "attack": 66,
+    "defense": 55,
+    "shooting": 68,
+    "threePoint": 68,
+    "midRange": 60,
+    "finishing": 60,
+    "passing": 61,
+    "ballHandling": 59,
+    "rebounding": 45,
+    "speed": 62,
+    "physical": 48,
+    "stamina": 56
+   },
+   "abilities": [],
+   "art": {
+    "seed": 923053,
+    "skin": 3,
+    "hair": 5,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0022",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tuna Tekinalp",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Brazil",
+   "overall": 62,
+   "stats": {
+    "attack": 62,
+    "defense": 62,
+    "shooting": 60,
+    "threePoint": 62,
+    "midRange": 66,
+    "finishing": 60,
+    "passing": 60,
+    "ballHandling": 59,
+    "rebounding": 62,
+    "speed": 61,
+    "physical": 63,
+    "stamina": 65
+   },
+   "abilities": [],
+   "art": {
+    "seed": 573002,
+    "skin": 1,
+    "hair": 5,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0023",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Kofi Aksoylu",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF",
+    "C"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 56,
+   "stats": {
+    "attack": 55,
+    "defense": 52,
+    "shooting": 54,
+    "threePoint": 50,
+    "midRange": 52,
+    "finishing": 57,
+    "passing": 44,
+    "ballHandling": 48,
+    "rebounding": 57,
+    "speed": 45,
+    "physical": 58,
+    "stamina": 57
+   },
+   "abilities": [],
+   "art": {
+    "seed": 582727,
+    "skin": 3,
+    "hair": 5,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0024",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Kaan Aksoylu",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 61,
+   "stats": {
+    "attack": 49,
+    "defense": 64,
+    "shooting": 50,
+    "threePoint": 43,
+    "midRange": 52,
+    "finishing": 59,
+    "passing": 50,
+    "ballHandling": 41,
+    "rebounding": 60,
+    "speed": 49,
+    "physical": 65,
+    "stamina": 57
+   },
+   "abilities": [],
+   "art": {
+    "seed": 992710,
+    "skin": 3,
+    "hair": 3,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0025",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Baran Takamura",
+  "rarity": "common",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "İzmir Körfez BK",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 66,
+   "stats": {
+    "attack": 59,
+    "defense": 57,
+    "shooting": 60,
+    "threePoint": 69,
+    "midRange": 60,
+    "finishing": 55,
+    "passing": 71,
+    "ballHandling": 65,
+    "rebounding": 50,
+    "speed": 72,
+    "physical": 52,
+    "stamina": 60
+   },
+   "abilities": [],
+   "art": {
+    "seed": 649116,
+    "skin": 4,
+    "hair": 1,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0026",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Thiago Karadeniz",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG",
+    "SF"
+   ],
+   "club": "Desert Mirage",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 62,
+   "stats": {
+    "attack": 63,
+    "defense": 58,
+    "shooting": 67,
+    "threePoint": 64,
+    "midRange": 62,
+    "finishing": 61,
+    "passing": 57,
+    "ballHandling": 57,
+    "rebounding": 44,
+    "speed": 62,
+    "physical": 53,
+    "stamina": 58
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 332943,
+    "skin": 5,
+    "hair": 3,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0027",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Baran Evrenoğlu",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [],
+   "club": "Iberia Basket Club",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Portugal",
+   "overall": 63,
+   "stats": {
+    "attack": 68,
+    "defense": 66,
+    "shooting": 60,
+    "threePoint": 61,
+    "midRange": 61,
+    "finishing": 63,
+    "passing": 62,
+    "ballHandling": 56,
+    "rebounding": 59,
+    "speed": 64,
+    "physical": 62,
+    "stamina": 63
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 990726,
+    "skin": 2,
+    "hair": 0,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0028",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tyrese Okafor",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "C"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Japan",
+   "overall": 61,
+   "stats": {
+    "attack": 61,
+    "defense": 66,
+    "shooting": 58,
+    "threePoint": 54,
+    "midRange": 56,
+    "finishing": 61,
+    "passing": 55,
+    "ballHandling": 56,
+    "rebounding": 63,
+    "speed": 54,
+    "physical": 61,
+    "stamina": 58
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 896193,
+    "skin": 1,
+    "hair": 1,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0029",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Malik Varga",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Olympia Aegean",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 63,
+   "stats": {
+    "attack": 55,
+    "defense": 60,
+    "shooting": 54,
+    "threePoint": 45,
+    "midRange": 49,
+    "finishing": 62,
+    "passing": 50,
+    "ballHandling": 40,
+    "rebounding": 67,
+    "speed": 48,
+    "physical": 66,
+    "stamina": 56
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 507126,
+    "skin": 0,
+    "hair": 3,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0030",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Ozan Sarıgül",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "İzmir Körfez BK",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 69,
+   "stats": {
+    "attack": 66,
+    "defense": 60,
+    "shooting": 66,
+    "threePoint": 71,
+    "midRange": 67,
+    "finishing": 55,
+    "passing": 71,
+    "ballHandling": 67,
+    "rebounding": 53,
+    "speed": 73,
+    "physical": 53,
+    "stamina": 69
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 838216,
+    "skin": 4,
+    "hair": 5,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0031",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tuna Quintela",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG",
+    "SF"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Serbia",
+   "overall": 69,
+   "stats": {
+    "attack": 67,
+    "defense": 61,
+    "shooting": 68,
+    "threePoint": 75,
+    "midRange": 72,
+    "finishing": 58,
+    "passing": 60,
+    "ballHandling": 65,
+    "rebounding": 58,
+    "speed": 68,
+    "physical": 57,
+    "stamina": 64
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 264864,
+    "skin": 2,
+    "hair": 2,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0032",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Bastien Brandvik",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Olympia Aegean",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 68,
+   "stats": {
+    "attack": 72,
+    "defense": 67,
+    "shooting": 70,
+    "threePoint": 70,
+    "midRange": 63,
+    "finishing": 71,
+    "passing": 62,
+    "ballHandling": 67,
+    "rebounding": 64,
+    "speed": 65,
+    "physical": 62,
+    "stamina": 65
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 364456,
+    "skin": 0,
+    "hair": 4,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0033",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Milan Strand",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF",
+    "C"
+   ],
+   "club": "İzmir Körfez BK",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Spain",
+   "overall": 68,
+   "stats": {
+    "attack": 63,
+    "defense": 66,
+    "shooting": 65,
+    "threePoint": 55,
+    "midRange": 68,
+    "finishing": 69,
+    "passing": 58,
+    "ballHandling": 53,
+    "rebounding": 73,
+    "speed": 62,
+    "physical": 71,
+    "stamina": 61
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 234997,
+    "skin": 1,
+    "hair": 0,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0034",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Caio Albarado",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Lakeshore Lynx",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Belgium",
+   "overall": 65,
+   "stats": {
+    "attack": 55,
+    "defense": 64,
+    "shooting": 55,
+    "threePoint": 48,
+    "midRange": 51,
+    "finishing": 62,
+    "passing": 54,
+    "ballHandling": 48,
+    "rebounding": 73,
+    "speed": 53,
+    "physical": 69,
+    "stamina": 55
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 760048,
+    "skin": 3,
+    "hair": 1,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0035",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Ren Petrescu",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 68,
+   "stats": {
+    "attack": 64,
+    "defense": 66,
+    "shooting": 68,
+    "threePoint": 68,
+    "midRange": 70,
+    "finishing": 66,
+    "passing": 71,
+    "ballHandling": 69,
+    "rebounding": 48,
+    "speed": 68,
+    "physical": 50,
+    "stamina": 64
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 987152,
+    "skin": 4,
+    "hair": 4,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0036",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Andrei Evrenoğlu",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG",
+    "SF"
+   ],
+   "club": "Ankara Yıldızları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Spain",
+   "overall": 60,
+   "stats": {
+    "attack": 62,
+    "defense": 52,
+    "shooting": 62,
+    "threePoint": 62,
+    "midRange": 59,
+    "finishing": 57,
+    "passing": 51,
+    "ballHandling": 54,
+    "rebounding": 48,
+    "speed": 59,
+    "physical": 49,
+    "stamina": 60
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 991835,
+    "skin": 0,
+    "hair": 4,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "bb-0037",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Kofi Okafor",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Lakeshore Lynx",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Brazil",
+   "overall": 65,
+   "stats": {
+    "attack": 69,
+    "defense": 68,
+    "shooting": 60,
+    "threePoint": 58,
+    "midRange": 65,
+    "finishing": 68,
+    "passing": 56,
+    "ballHandling": 63,
+    "rebounding": 64,
+    "speed": 67,
+    "physical": 64,
+    "stamina": 61
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 318525,
+    "skin": 0,
+    "hair": 5,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0038",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Liam Demirtaş",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF",
+    "C"
+   ],
+   "club": "Olympia Aegean",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 61,
+   "stats": {
+    "attack": 61,
+    "defense": 55,
+    "shooting": 58,
+    "threePoint": 49,
+    "midRange": 61,
+    "finishing": 65,
+    "passing": 55,
+    "ballHandling": 52,
+    "rebounding": 62,
+    "speed": 50,
+    "physical": 66,
+    "stamina": 54
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 190637,
+    "skin": 0,
+    "hair": 5,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0039",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tyrese Valcárcel",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Bay City Comets",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Canada",
+   "overall": 65,
+   "stats": {
+    "attack": 54,
+    "defense": 62,
+    "shooting": 47,
+    "threePoint": 42,
+    "midRange": 58,
+    "finishing": 68,
+    "passing": 51,
+    "ballHandling": 42,
+    "rebounding": 71,
+    "speed": 51,
+    "physical": 66,
+    "stamina": 56
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 794557,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "bb-0040",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Marco Rossetti",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 65,
+   "stats": {
+    "attack": 64,
+    "defense": 58,
+    "shooting": 68,
+    "threePoint": 69,
+    "midRange": 60,
+    "finishing": 56,
+    "passing": 68,
+    "ballHandling": 68,
+    "rebounding": 48,
+    "speed": 64,
+    "physical": 51,
+    "stamina": 60
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 245346,
+    "skin": 2,
+    "hair": 1,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0041",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Andrei Demirtaş",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Olympia Aegean",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Nigeria",
+   "overall": 64,
+   "stats": {
+    "attack": 63,
+    "defense": 56,
+    "shooting": 62,
+    "threePoint": 67,
+    "midRange": 69,
+    "finishing": 61,
+    "passing": 60,
+    "ballHandling": 61,
+    "rebounding": 53,
+    "speed": 66,
+    "physical": 53,
+    "stamina": 60
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 741495,
+    "skin": 1,
+    "hair": 3,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0042",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Arda Silvano",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Ankara Yıldızları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Türkiye",
+   "overall": 68,
+   "stats": {
+    "attack": 69,
+    "defense": 65,
+    "shooting": 70,
+    "threePoint": 67,
+    "midRange": 68,
+    "finishing": 70,
+    "passing": 62,
+    "ballHandling": 65,
+    "rebounding": 59,
+    "speed": 71,
+    "physical": 68,
+    "stamina": 64
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 262719,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "bb-0043",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Anders Varga",
+  "rarity": "uncommon",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Desert Mirage",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Canada",
+   "overall": 70,
+   "stats": {
+    "attack": 62,
+    "defense": 70,
+    "shooting": 67,
+    "threePoint": 62,
+    "midRange": 70,
+    "finishing": 74,
+    "passing": 64,
+    "ballHandling": 56,
+    "rebounding": 69,
+    "speed": 67,
+    "physical": 76,
+    "stamina": 66
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 749021,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0044",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Idris Novakov",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Ankara Yıldızları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 71,
+   "stats": {
+    "attack": 67,
+    "defense": 69,
+    "shooting": 55,
+    "threePoint": 47,
+    "midRange": 63,
+    "finishing": 70,
+    "passing": 63,
+    "ballHandling": 55,
+    "rebounding": 78,
+    "speed": 55,
+    "physical": 70,
+    "stamina": 67
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 943677,
+    "skin": 1,
+    "hair": 3,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "bb-0045",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Dario Delacroix",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Kapadokya Kanatları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Portugal",
+   "overall": 70,
+   "stats": {
+    "attack": 66,
+    "defense": 61,
+    "shooting": 65,
+    "threePoint": 68,
+    "midRange": 70,
+    "finishing": 57,
+    "passing": 76,
+    "ballHandling": 72,
+    "rebounding": 54,
+    "speed": 69,
+    "physical": 58,
+    "stamina": 65
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 108833,
+    "skin": 5,
+    "hair": 2,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0046",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Caio Okonkwo",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Bay City Comets",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 72,
+   "stats": {
+    "attack": 73,
+    "defense": 65,
+    "shooting": 76,
+    "threePoint": 71,
+    "midRange": 74,
+    "finishing": 63,
+    "passing": 69,
+    "ballHandling": 69,
+    "rebounding": 54,
+    "speed": 70,
+    "physical": 58,
+    "stamina": 68
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 14243,
+    "skin": 2,
+    "hair": 1,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "bb-0047",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Jonas Rossetti",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Desert Mirage",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "USA",
+   "overall": 69,
+   "stats": {
+    "attack": 74,
+    "defense": 70,
+    "shooting": 66,
+    "threePoint": 68,
+    "midRange": 67,
+    "finishing": 67,
+    "passing": 63,
+    "ballHandling": 61,
+    "rebounding": 64,
+    "speed": 73,
+    "physical": 70,
+    "stamina": 71
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 946789,
+    "skin": 5,
+    "hair": 1,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0048",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tuna Demirtaş",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF",
+    "C"
+   ],
+   "club": "Ankara Yıldızları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 72,
+   "stats": {
+    "attack": 73,
+    "defense": 75,
+    "shooting": 71,
+    "threePoint": 60,
+    "midRange": 67,
+    "finishing": 71,
+    "passing": 61,
+    "ballHandling": 63,
+    "rebounding": 76,
+    "speed": 68,
+    "physical": 71,
+    "stamina": 66
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 397099,
+    "skin": 4,
+    "hair": 5,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "bb-0049",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Kenji Bellucci",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Mountain Thunder",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 66,
+   "stats": {
+    "attack": 62,
+    "defense": 70,
+    "shooting": 55,
+    "threePoint": 41,
+    "midRange": 54,
+    "finishing": 64,
+    "passing": 49,
+    "ballHandling": 51,
+    "rebounding": 66,
+    "speed": 52,
+    "physical": 68,
+    "stamina": 59
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 392527,
+    "skin": 2,
+    "hair": 5,
+    "kit": "#1d4ed8"
+   }
+  }
+ },
+ {
+  "id": "bb-0050",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Kenji Toprakçı",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "BC Baltic Storm",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "England",
+   "overall": 74,
+   "stats": {
+    "attack": 74,
+    "defense": 64,
+    "shooting": 67,
+    "threePoint": 75,
+    "midRange": 71,
+    "finishing": 61,
+    "passing": 75,
+    "ballHandling": 75,
+    "rebounding": 54,
+    "speed": 77,
+    "physical": 53,
+    "stamina": 69
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 790251,
+    "skin": 0,
+    "hair": 5,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0051",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Karim Toprakçı",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Capital Monarchs",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Italy",
+   "overall": 75,
+   "stats": {
+    "attack": 78,
+    "defense": 65,
+    "shooting": 73,
+    "threePoint": 78,
+    "midRange": 76,
+    "finishing": 66,
+    "passing": 69,
+    "ballHandling": 74,
+    "rebounding": 60,
+    "speed": 73,
+    "physical": 65,
+    "stamina": 75
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 853645,
+    "skin": 4,
+    "hair": 0,
+    "kit": "#0ea5e9"
+   }
+  }
+ },
+ {
+  "id": "bb-0052",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Emir Dragović",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Desert Mirage",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Portugal",
+   "overall": 70,
+   "stats": {
+    "attack": 72,
+    "defense": 70,
+    "shooting": 67,
+    "threePoint": 72,
+    "midRange": 66,
+    "finishing": 70,
+    "passing": 63,
+    "ballHandling": 66,
+    "rebounding": 69,
+    "speed": 73,
+    "physical": 71,
+    "stamina": 74
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 27368,
+    "skin": 5,
+    "hair": 5,
+    "kit": "#7c3aed"
+   }
+  }
+ },
+ {
+  "id": "bb-0053",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Ren Yalçınkaya",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Croatia",
+   "overall": 71,
+   "stats": {
+    "attack": 67,
+    "defense": 67,
+    "shooting": 64,
+    "threePoint": 61,
+    "midRange": 72,
+    "finishing": 77,
+    "passing": 63,
+    "ballHandling": 57,
+    "rebounding": 73,
+    "speed": 64,
+    "physical": 71,
+    "stamina": 66
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 442985,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0054",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tyrese Calloway",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Gulf Coast Surge",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Netherlands",
+   "overall": 71,
+   "stats": {
+    "attack": 66,
+    "defense": 71,
+    "shooting": 59,
+    "threePoint": 48,
+    "midRange": 61,
+    "finishing": 70,
+    "passing": 59,
+    "ballHandling": 53,
+    "rebounding": 76,
+    "speed": 53,
+    "physical": 69,
+    "stamina": 65
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 404620,
+    "skin": 3,
+    "hair": 2,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0055",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Kenji Lindqvist",
+  "rarity": "rare",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [],
+   "club": "Bay City Comets",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Italy",
+   "overall": 73,
+   "stats": {
+    "attack": 74,
+    "defense": 62,
+    "shooting": 70,
+    "threePoint": 73,
+    "midRange": 67,
+    "finishing": 70,
+    "passing": 73,
+    "ballHandling": 76,
+    "rebounding": 58,
+    "speed": 79,
+    "physical": 59,
+    "stamina": 75
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 811321,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#facc15"
+   }
+  }
+ },
+ {
+  "id": "bb-0056",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Joel Strand",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG"
+   ],
+   "club": "Boğaziçi Basket",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Morocco",
+   "overall": 72,
+   "stats": {
+    "attack": 72,
+    "defense": 66,
+    "shooting": 78,
+    "threePoint": 75,
+    "midRange": 68,
+    "finishing": 62,
+    "passing": 63,
+    "ballHandling": 69,
+    "rebounding": 56,
+    "speed": 67,
+    "physical": 59,
+    "stamina": 67
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 714115,
+    "skin": 1,
+    "hair": 1,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0057",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Ren Strand",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "İzmir Körfez BK",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 74,
+   "stats": {
+    "attack": 74,
+    "defense": 72,
+    "shooting": 74,
+    "threePoint": 72,
+    "midRange": 75,
+    "finishing": 78,
+    "passing": 77,
+    "ballHandling": 78,
+    "rebounding": 75,
+    "speed": 76,
+    "physical": 74,
+    "stamina": 82
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 606034,
+    "skin": 4,
+    "hair": 1,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0058",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Efe Ashworth",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF",
+    "C"
+   ],
+   "club": "Gulf Coast Surge",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 76,
+   "stats": {
+    "attack": 72,
+    "defense": 77,
+    "shooting": 73,
+    "threePoint": 64,
+    "midRange": 73,
+    "finishing": 79,
+    "passing": 70,
+    "ballHandling": 70,
+    "rebounding": 79,
+    "speed": 73,
+    "physical": 76,
+    "stamina": 77
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 948512,
+    "skin": 1,
+    "hair": 2,
+    "kit": "#f97316"
+   }
+  }
+ },
+ {
+  "id": "bb-0059",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Caio Whitlock",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Mountain Thunder",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Argentina",
+   "overall": 77,
+   "stats": {
+    "attack": 70,
+    "defense": 80,
+    "shooting": 68,
+    "threePoint": 57,
+    "midRange": 69,
+    "finishing": 80,
+    "passing": 67,
+    "ballHandling": 57,
+    "rebounding": 76,
+    "speed": 65,
+    "physical": 80,
+    "stamina": 67
+   },
+   "abilities": [
+    "bb-rim-protector"
+   ],
+   "art": {
+    "seed": 636852,
+    "skin": 0,
+    "hair": 4,
+    "kit": "#1d4ed8"
+   }
+  }
+ },
+ {
+  "id": "bb-0060",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Emir Brookfield",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Iberia Basket Club",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Belgium",
+   "overall": 78,
+   "stats": {
+    "attack": 79,
+    "defense": 64,
+    "shooting": 74,
+    "threePoint": 78,
+    "midRange": 77,
+    "finishing": 66,
+    "passing": 77,
+    "ballHandling": 84,
+    "rebounding": 56,
+    "speed": 80,
+    "physical": 60,
+    "stamina": 76
+   },
+   "abilities": [
+    "bb-floor-general"
+   ],
+   "art": {
+    "seed": 688574,
+    "skin": 2,
+    "hair": 4,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0061",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Theo Novakov",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "BC Baltic Storm",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Australia",
+   "overall": 73,
+   "stats": {
+    "attack": 70,
+    "defense": 72,
+    "shooting": 74,
+    "threePoint": 72,
+    "midRange": 76,
+    "finishing": 64,
+    "passing": 72,
+    "ballHandling": 74,
+    "rebounding": 62,
+    "speed": 69,
+    "physical": 57,
+    "stamina": 70
+   },
+   "abilities": [
+    "bb-sniper"
+   ],
+   "art": {
+    "seed": 133295,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0062",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Pavel Diallow",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Capital Monarchs",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 79,
+   "stats": {
+    "attack": 80,
+    "defense": 77,
+    "shooting": 78,
+    "threePoint": 80,
+    "midRange": 82,
+    "finishing": 82,
+    "passing": 72,
+    "ballHandling": 71,
+    "rebounding": 77,
+    "speed": 75,
+    "physical": 79,
+    "stamina": 77
+   },
+   "abilities": [
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 989395,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#0ea5e9"
+   }
+  }
+ },
+ {
+  "id": "bb-0063",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Kenji Durmazer",
+  "rarity": "epic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF",
+    "C"
+   ],
+   "club": "Capital Monarchs",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Brazil",
+   "overall": 73,
+   "stats": {
+    "attack": 66,
+    "defense": 75,
+    "shooting": 61,
+    "threePoint": 65,
+    "midRange": 68,
+    "finishing": 76,
+    "passing": 66,
+    "ballHandling": 65,
+    "rebounding": 75,
+    "speed": 63,
+    "physical": 79,
+    "stamina": 74
+   },
+   "abilities": [
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 923366,
+    "skin": 0,
+    "hair": 5,
+    "kit": "#0ea5e9"
+   }
+  }
+ },
+ {
+  "id": "bb-0064",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Tomas Varlıoğlu",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [
+    "PF"
+   ],
+   "club": "Iberia Basket Club",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Senegal",
+   "overall": 86,
+   "stats": {
+    "attack": 79,
+    "defense": 87,
+    "shooting": 70,
+    "threePoint": 67,
+    "midRange": 73,
+    "finishing": 88,
+    "passing": 71,
+    "ballHandling": 65,
+    "rebounding": 87,
+    "speed": 72,
+    "physical": 89,
+    "stamina": 77
+   },
+   "abilities": [
+    "bb-rim-protector",
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 15456,
+    "skin": 2,
+    "hair": 3,
+    "kit": "#16a34a"
+   }
+  }
+ },
+ {
+  "id": "bb-0065",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Marco Strand",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PG",
+   "altPositions": [
+    "SG"
+   ],
+   "club": "Ankara Yıldızları",
+   "league": "Anatolia Hoops League (Örnek)",
+   "nation": "Greece",
+   "overall": 82,
+   "stats": {
+    "attack": 84,
+    "defense": 70,
+    "shooting": 85,
+    "threePoint": 77,
+    "midRange": 75,
+    "finishing": 79,
+    "passing": 82,
+    "ballHandling": 87,
+    "rebounding": 59,
+    "speed": 85,
+    "physical": 67,
+    "stamina": 84
+   },
+   "abilities": [
+    "bb-floor-general",
+    "bb-handles"
+   ],
+   "art": {
+    "seed": 704760,
+    "skin": 4,
+    "hair": 3,
+    "kit": "#f59e0b"
+   }
+  }
+ },
+ {
+  "id": "bb-0066",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Quentin Kaplanoğlu",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SG",
+   "altPositions": [
+    "PG",
+    "SF"
+   ],
+   "club": "BC Baltic Storm",
+   "league": "Euro Hoops League (Örnek)",
+   "nation": "Spain",
+   "overall": 78,
+   "stats": {
+    "attack": 77,
+    "defense": 69,
+    "shooting": 85,
+    "threePoint": 76,
+    "midRange": 78,
+    "finishing": 70,
+    "passing": 70,
+    "ballHandling": 75,
+    "rebounding": 60,
+    "speed": 79,
+    "physical": 69,
+    "stamina": 77
+   },
+   "abilities": [
+    "bb-sniper",
+    "bb-clutch"
+   ],
+   "art": {
+    "seed": 641039,
+    "skin": 0,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0067",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Arda Delacroix",
+  "rarity": "legendary",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "SF",
+   "altPositions": [
+    "SG",
+    "PF"
+   ],
+   "club": "Capital Monarchs",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Ghana",
+   "overall": 87,
+   "stats": {
+    "attack": 88,
+    "defense": 87,
+    "shooting": 89,
+    "threePoint": 84,
+    "midRange": 86,
+    "finishing": 89,
+    "passing": 86,
+    "ballHandling": 87,
+    "rebounding": 78,
+    "speed": 91,
+    "physical": 82,
+    "stamina": 85
+   },
+   "abilities": [
+    "bb-slasher",
+    "bb-pest"
+   ],
+   "art": {
+    "seed": 144135,
+    "skin": 5,
+    "hair": 2,
+    "kit": "#0ea5e9"
+   }
+  }
+ },
+ {
+  "id": "bb-0068",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Baran Silvano",
+  "rarity": "mythic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "PF",
+   "altPositions": [
+    "SF"
+   ],
+   "club": "Lakeshore Lynx",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "France",
+   "overall": 86,
+   "stats": {
+    "attack": 82,
+    "defense": 88,
+    "shooting": 76,
+    "threePoint": 75,
+    "midRange": 88,
+    "finishing": 84,
+    "passing": 74,
+    "ballHandling": 73,
+    "rebounding": 91,
+    "speed": 82,
+    "physical": 85,
+    "stamina": 83
+   },
+   "abilities": [
+    "bb-glass-cleaner",
+    "bb-slasher"
+   ],
+   "art": {
+    "seed": 988104,
+    "skin": 2,
+    "hair": 3,
+    "kit": "#14b8a6"
+   }
+  }
+ },
+ {
+  "id": "bb-0069",
+  "sport": "basketball",
+  "kind": "player",
+  "name": "Theo Delacroix",
+  "rarity": "mythic",
+  "series": "base",
+  "acquisition": "standard",
+  "dataSource": "sample",
+  "requiresLicense": false,
+  "data": {
+   "position": "C",
+   "altPositions": [],
+   "club": "Lakeshore Lynx",
+   "league": "Continental Hoops League (Örnek)",
+   "nation": "Germany",
+   "overall": 91,
+   "stats": {
+    "attack": 81,
+    "defense": 89,
+    "shooting": 81,
+    "threePoint": 69,
+    "midRange": 83,
+    "finishing": 89,
+    "passing": 73,
+    "ballHandling": 75,
+    "rebounding": 94,
+    "speed": 78,
+    "physical": 97,
+    "stamina": 88
+   },
+   "abilities": [
+    "bb-rim-protector",
+    "bb-glass-cleaner"
+   ],
+   "art": {
+    "seed": 818014,
+    "skin": 4,
+    "hair": 2,
+    "kit": "#14b8a6"
+   }
+  }
+ }
+]
