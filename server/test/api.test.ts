@@ -74,7 +74,7 @@ describe('starter grant', () => {
 describe('catalog', () => {
   it('serves the catalog with a sample-data notice', async () => {
     const res = (await app.inject({ url: '/api/cards' })).json();
-    expect(res.cards.length).toBe(247);
+    expect(res.cards.length).toBe(269) // 247 base+legends+tactics, +22 Special/Limited (Aşama 5);
     expect(res.dataNotice).toMatch(/kurgusal/);
     expect(res.cards.every((c: { dataSource: string }) => c.dataSource === 'sample')).toBe(true);
   });

@@ -76,6 +76,8 @@ export function connectRealtime() {
   const bumpCompetitions = () => useRealtime.setState((s) => ({ competitionVersion: s.competitionVersion + 1 }));
   socket.on('competition:update', bumpCompetitions);
   socket.on('competition:invite', bumpCompetitions);
+  // Balance changed on the server (purchase settled, market sale): refresh the wallet in the top bar.
+  socket.on('wallet:update', () => { void import('./game').then((m) => m.useGame.getState().loadProfile().catch(() => {})); });
   socket.onAny((event, data) => emitLocal(event, data));
 }
 

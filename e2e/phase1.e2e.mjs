@@ -29,10 +29,11 @@ await page.locator('.currency.coins', { hasText: '500' }).waitFor();
 step('register → welcome + 500 coins');
 await shot('02-menu');
 
-// Locked section is honest
+// Since Aşama 5 every menu section is live: no tile may claim to be locked.
+assert(await page.locator('.menu-tile.locked').count() === 0, 'no locked menu tiles remain');
 await page.getByRole('link', { name: /Packs/ }).click();
-await page.getByText('Henüz kullanılamıyor').waitFor();
-step('locked section shows phase info');
+await page.locator('.pack-tile').first().waitFor();
+step('all menu sections live (Packs opens the pack store)');
 await page.goto(`${BASE}/`);
 
 // Collection

@@ -97,6 +97,9 @@ const BB_COUNTS: Record<Rarity, number> = { common: 25, uncommon: 18, rare: 12, 
 const FB_POS_CYCLE: FootballPosition[] = ['GK', 'CB', 'CB', 'LB', 'RB', 'CDM', 'CM', 'CAM', 'CM', 'LW', 'RW', 'ST', 'ST'];
 const BB_POS_CYCLE: BasketballPosition[] = ['PG', 'SG', 'SF', 'PF', 'C'];
 
+type Line = 'starter' | 'base' | 'special' | 'limited';
+const ACQ = { starter: 'starter', base: 'standard', special: 'premium', limited: 'premium' } as const;
+
 export function generatePlayers(seed = 20261216) {
   const rng = mulberry32(seed);
   const name = uniqueNamer(rng);
@@ -104,7 +107,7 @@ export function generatePlayers(seed = 20261216) {
   const bbClub = clubPicker(rng, BASKETBALL_LEAGUES);
   const cards: (FootballPlayerCard | BasketballPlayerCard)[] = [];
 
-  const football = (id: string, position: FootballPosition, rarity: Rarity, target: number, starter: boolean) => {
+  const football = (id: string, position: FootballPosition, rarity: Rarity, target: number, series: Line) => {
     const line = FOOTBALL_POSITION_LINE[position];
     const keys = position === 'GK' ? [...FOOTBALL_OUTFIELD_STATS, ...FOOTBALL_GK_STATS] : [...FOOTBALL_OUTFIELD_STATS];
     const stats = fitStats(rng, keys, FB_PROFILES[position], target, (s) => footballOverall(line, s));
@@ -112,7 +115,7 @@ export function generatePlayers(seed = 20261216) {
     const alts = FB_ALTS[position].filter(() => rng() < 0.6).slice(0, 2);
     cards.push({
       id, sport: 'football', kind: 'player', name: name(), rarity,
-      series: starter ? 'starter' : 'base', acquisition: starter ? 'starter' : 'standard',
+      series, acquisition: ACQ[series],
       dataSource: 'sample', requiresLicense: false,
       data: {
         position, altPositions: alts, club, league, nation: pick(rng, NATIONS),
@@ -123,12 +126,12 @@ export function generatePlayers(seed = 20261216) {
     });
   };
 
-  const basketball = (id: string, position: BasketballPosition, rarity: Rarity, target: number, starter: boolean) => {
+  const basketball = (id: string, position: BasketballPosition, rarity: Rarity, target: number, series: Line) => {
     const stats = fitStats(rng, BASKETBALL_STATS, BB_PROFILES[position], target, (s) => basketballOverall(position, s as never));
     const { league, club } = bbClub();
     cards.push({
       id, sport: 'basketball', kind: 'player', name: name(), rarity,
-      series: starter ? 'starter' : 'base', acquisition: starter ? 'starter' : 'standard',
+      series, acquisition: ACQ[series],
       dataSource: 'sample', requiresLicense: false,
       data: {
         position, altPositions: BB_ALTS[position].filter(() => rng() < 0.7), club, league, nation: pick(rng, NATIONS),
@@ -144,22 +147,35 @@ export function generatePlayers(seed = 20261216) {
     ['GK', 'uncommon', 66], ['GK', 'common', 61], ['CB', 'uncommon', 66], ['CB', 'common', 62], ['RB', 'common', 61],
     ['CDM', 'common', 62], ['CM', 'rare', 69], ['CAM', 'common', 61], ['ST', 'rare', 70], ['LW', 'uncommon', 65], ['ST', 'common', 61],
   ];
-  fbStarter.forEach(([p, r, t], i) => football(`fb-st-${String(i + 1).padStart(2, '0')}`, p, r, t, true));
+  fbStarter.forEach(([p, r, t], i) => football(`fb-st-${String(i + 1).padStart(2, '0')}`, p, r, t, 'starter'));
   const bbStarter: [BasketballPosition, Rarity, number][] = [
     ['PG', 'uncommon', 66], ['SG', 'common', 62], ['SF', 'rare', 69], ['PF', 'common', 62], ['C', 'uncommon', 65],
   ];
-  bbStarter.forEach(([p, r, t], i) => basketball(`bb-st-${String(i + 1).padStart(2, '0')}`, p, r, t, true));
+  bbStarter.forEach(([p, r, t], i) => basketball(`bb-st-${String(i + 1).padStart(2, '0')}`, p, r, t, 'starter'));
 
   let n = 0;
   for (const [rarity, count] of Object.entries(FB_COUNTS) as [Rarity, number][]) {
     const [lo, hi] = RARITY_INFO[rarity].ovrBand;
-    for (let i = 0; i < count; i++) football(`fb-${String(++n).padStart(4, '0')}`, FB_POS_CYCLE[n % FB_POS_CYCLE.length]!, rarity, randInt(rng, lo, hi), false);
+    for (let i = 0; i < count; i++) football(`fb-${String(++n).padStart(4, '0')}`, FB_POS_CYCLE[n % FB_POS_CYCLE.length]!, rarity, randInt(rng, lo, hi), 'base');
   }
   n = 0;
   for (const [rarity, count] of Object.entries(BB_COUNTS) as [Rarity, number][]) {
     const [lo, hi] = RARITY_INFO[rarity].ovrBand;
-    for (let i = 0; i < count; i++) basketball(`bb-${String(++n).padStart(4, '0')}`, BB_POS_CYCLE[n % BB_POS_CYCLE.length]!, rarity, randInt(rng, lo, hi), false);
+    for (let i = 0; i < count; i++) basketball(`bb-${String(++n).padStart(4, '0')}`, BB_POS_CYCLE[n % BB_POS_CYCLE.length]!, rarity, randInt(rng, lo, hi), 'base');
   }
+
+  // Premium series (Aşama 5): only in gem packs. Same rarity bands as the base set — collection value, not extra power.
+  // Generated after the base set so existing card ids and stats never change.
+  const extra = (prefix: string, series: Line, fb: [FootballPosition, Rarity][], bb: [BasketballPosition, Rarity][]) => {
+    fb.forEach(([p, r], i) => { const [lo, hi] = RARITY_INFO[r].ovrBand; football(`fb-${prefix}-${String(i + 1).padStart(2, '0')}`, p, r, randInt(rng, lo, hi), series); });
+    bb.forEach(([p, r], i) => { const [lo, hi] = RARITY_INFO[r].ovrBand; basketball(`bb-${prefix}-${String(i + 1).padStart(2, '0')}`, p, r, randInt(rng, lo, hi), series); });
+  };
+  extra('sp', 'special',
+    [['ST', 'epic'], ['CM', 'epic'], ['CB', 'epic'], ['GK', 'epic'], ['LW', 'legendary'], ['CAM', 'legendary'], ['ST', 'mythic']],
+    [['PG', 'epic'], ['SF', 'epic'], ['C', 'epic'], ['SG', 'legendary'], ['PF', 'legendary'], ['SF', 'mythic']]);
+  extra('lim', 'limited',
+    [['RW', 'epic'], ['CDM', 'epic'], ['GK', 'epic'], ['ST', 'legendary'], ['CB', 'legendary']],
+    [['SG', 'epic'], ['PF', 'epic'], ['PG', 'legendary'], ['C', 'legendary']]);
   return cards;
 }
 

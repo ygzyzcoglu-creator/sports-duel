@@ -7,6 +7,8 @@ import { Portrait } from './Portrait';
 import { Icon } from './Icon';
 import { keyStats, nameLang } from '../lib/cardStats';
 
+const SERIES_TAG: Record<string, string> = { legends: 'LEGENDS', special: 'SPECIAL', limited: 'LIMITED' };
+
 export type CardSize = 'xs' | 'sm' | 'md' | 'lg';
 
 interface Props {
@@ -42,7 +44,7 @@ export function GameCard({ card, size = 'md', count, owned = true, selected, bad
 
   const classes = [
     'gcard', `size-${size}`, `rarity-${card.rarity}`, `kind-${card.kind}`, `sport-${card.sport}`,
-    legend && 'legend', !owned && 'unowned', selected && 'selected', onClick && 'clickable',
+    legend && 'legend', `series-${card.series}`, !owned && 'unowned', selected && 'selected', onClick && 'clickable',
   ].filter(Boolean).join(' ');
 
   return (
@@ -81,7 +83,7 @@ function PlayerFace({ card, size }: { card: PlayerCard; size: CardSize }) {
           <span className="pc-pos">{d.position}</span>
         </div>
         <div className="pc-rarity" lang="en" title={RARITY_INFO[card.rarity].label}>
-          {card.series === 'legends' ? 'LEGENDS' : RARITY_INFO[card.rarity].label.toUpperCase()}
+          {SERIES_TAG[card.series] ?? RARITY_INFO[card.rarity].label.toUpperCase()}
         </div>
       </div>
       <div className="pc-art">

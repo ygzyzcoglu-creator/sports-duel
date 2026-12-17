@@ -6,12 +6,12 @@ import { buildApp } from '../src/app';
 
 export const TEST_DB = process.env.TEST_DATABASE_URL ?? 'postgres://sportsduel:sportsduel@localhost:5432/sportsduel_test';
 
-export async function setupTestApp() {
+export async function setupTestApp(overrides: Record<string, unknown> = {}) {
   const pool: Pool = createPool(TEST_DB);
   await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
   await migrate(pool);
   await seedCatalog(pool);
-  const config = { ...loadConfig({ DATABASE_URL: TEST_DB }), starterCoins: 500 };
+  const config = { ...loadConfig({ DATABASE_URL: TEST_DB }), starterCoins: 500, ...overrides } as ReturnType<typeof loadConfig>;
   const app = await buildApp({ config, pool });
   return { app, pool };
 }

@@ -25,6 +25,10 @@ export interface CollectionEntry {
   instanceId: string;
   cardId: string;
   source: string;
+  /** Obtained with free coins or on the market: can be listed or quick-sold. Gem/starter cards are account-bound. */
+  tradable: boolean;
+  /** Currently listed on the market (not usable in decks). */
+  locked: boolean;
   acquiredAt: string;
 }
 

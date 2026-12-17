@@ -44,6 +44,7 @@ export function DeckBuilderPage() {
   const owned = useMemo(() => {
     const m = new Map<string, CardDefinition>();
     for (const c of collection) {
+      if (c.locked) continue; // listed on the market
       const def = catalog.get(c.cardId);
       if (def && def.sport === sport) m.set(c.instanceId, def);
     }

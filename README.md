@@ -26,6 +26,10 @@ npm run dev:client     # Oyun → http://localhost:5173
 
 Ortam değişkenleri (server): `DATABASE_URL`, `JWT_SECRET` (production'da zorunlu, ≥32 karakter), `PORT`, `CORS_ORIGINS`, `STARTER_COINS`, `REDIS_URL` (isteğe bağlı; ayarlanırsa Socket.IO Redis adapter'ı açılır ve bildirimler/çevrimiçi durumu tüm sunucu örneklerinde paylaşılır).
 
+Ödeme (Aşama 5): `APP_ORIGIN` (ödeme dönüş adresleri için istemci adresi), `STRIPE_SECRET_KEY` ve `STRIPE_WEBHOOK_SECRET` (ikisi de verilirse gerçek Stripe Checkout kullanılır; webhook adresi `POST /api/payments/stripe/webhook`, dinlenecek olaylar: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`), `PAYMENTS_SANDBOX` (geliştirmede varsayılan açık; `false` ile kapatılır; production'da hiçbir koşulda açılmaz). Anahtar yoksa ve sandbox kapalıysa mağaza “ödeme yapılandırılmadı” der ve Gems satılmaz.
+
+Katalog güncellendiğinde (ör. yeni Special/Limited kartları) `npm run db:seed -w server` çalıştır.
+
 Dereceli sezon 28 gün sürer ve sunucu tarafından otomatik devredilir; elle kapatmak için: `npm run season:rollover -w server -- --force`.
 
 Çevrimiçi modları denemek için iki ayrı tarayıcı (ya da bir gizli pencere) açıp iki hesapla giriş yap.

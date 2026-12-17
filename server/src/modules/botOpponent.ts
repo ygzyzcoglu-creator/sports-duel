@@ -17,7 +17,7 @@ export const BOT_NAMES: Record<Sport, Record<BotLevel, string>> = {
 export function buildBotSide(cards: CardDefinition[], sport: Sport, userAvgOvr: number, level: BotLevel, seed: number): SideSetup {
   const rng = mulberry32(seed);
   const target = userAvgOvr + OVR_OFFSET[level];
-  const pool = cards.filter((c): c is PlayerCard => c.kind === 'player' && c.sport === sport && c.series !== 'legends');
+  const pool = cards.filter((c): c is PlayerCard => c.kind === 'player' && c.sport === sport && (c.series === 'base' || c.series === 'starter'));
   const used = new Set<string>();
   const pick = (cands: PlayerCard[]) => {
     for (let tol = 2; tol < 40; tol += 2) {
@@ -51,7 +51,7 @@ export function buildBotSide(cards: CardDefinition[], sport: Sport, userAvgOvr: 
 
 function botTactics(rng: Rng, cards: CardDefinition[], sport: Sport, level: BotLevel): TacticCard[] {
   const allowed = level === 'hard' ? ['common', 'uncommon', 'rare'] : level === 'normal' ? ['common', 'uncommon'] : ['common'];
-  const pool = cards.filter((c): c is TacticCard => c.kind !== 'player' && c.sport === sport && allowed.includes(c.rarity) && c.series !== 'legends');
+  const pool = cards.filter((c): c is TacticCard => c.kind !== 'player' && c.sport === sport && allowed.includes(c.rarity) && (c.series === 'base' || c.series === 'starter'));
   const out: TacticCard[] = [];
   const want = { attack: 5, defense: 5, poison: 2 } as const;
   for (const kind of ['attack', 'defense', 'poison'] as const) {

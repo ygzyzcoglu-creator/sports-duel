@@ -1,8 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BASKETBALL_POSITION_LABELS, FOOTBALL_POSITION_LABELS, KIND_LABELS, RARITY_INFO, SPORT_LABELS, getAbility,
-  type CardDefinition,
+  QUICK_SELL, type CardDefinition, type CollectionEntry,
 } from '@sports-duel/shared';
+import { api, ApiError } from '../lib/api';
+import { useGame } from '../lib/game';
 import { GameCard } from './GameCard';
 import { Icon } from './Icon';
 import { allStats, nameLang, statColor } from '../lib/cardStats';
@@ -10,11 +13,11 @@ import { allStats, nameLang, statColor } from '../lib/cardStats';
 const TARGET: Record<string, string> = { own_player: 'Kendi oyuncun', own_team: 'Kendi takımın', opponent_player: 'Rakip oyuncu', opponent_team: 'Rakip takım' };
 const PHASE: Record<string, string> = { attack: 'Hücumda', defense: 'Savunmada', any: 'Her an' };
 const ACQ: Record<string, string> = {
-  starter: 'Başlangıç destesi', standard: 'Standart paketler (Aşama 5)', premium: 'Premium paketler (Aşama 5)',
-  paid_only: 'Yalnızca ücretli Legends paketleri (Aşama 5)', reward: 'Ödül',
+  starter: 'Başlangıç destesi', standard: 'Coin ve Gems paketleri', premium: 'Yalnızca Gems paketleri (Special / Limited)',
+  paid_only: 'Yalnızca ücretli Legends paketi', reward: 'Ödül',
 };
 
-export function CardDetail({ card, owned, onClose }: { card: CardDefinition; owned: number; onClose: () => void }) {
+export function CardDetail({ card, owned, onClose, instances }: { card: CardDefinition; owned: number; onClose: () => void; instances?: CollectionEntry[] }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -38,6 +41,7 @@ export function CardDetail({ card, owned, onClose }: { card: CardDefinition; own
           </div>
           <h2 lang={nameLang(card)}>{card.name}</h2>
           <p className="muted">{owned > 0 ? `Koleksiyonunda ${owned} adet` : 'Koleksiyonunda yok'} · Kaynak: {ACQ[card.acquisition]}</p>
+          {instances && <Instances card={card} instances={instances} />}
 
           {card.kind === 'player' ? (
             <>
@@ -86,6 +90,42 @@ export function CardDetail({ card, owned, onClose }: { card: CardDefinition; own
           {card.dataSource === 'sample' && <p className="note">Bu kart kurgusal örnek veridir; gerçek bir sporcuyu temsil etmez.</p>}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Owned copies: tradable (coin packs / market), account-bound (starter / Gems), or listed on the market. */
+function Instances({ card, instances }: { card: CardDefinition; instances: CollectionEntry[] }) {
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const value = QUICK_SELL[card.kind === 'player' ? 'player' : 'tactic'][card.rarity] ?? 0;
+  async function quickSell(id: string) {
+    if (!window.confirm(`Bu kopyayı oyuna ${value} coin karşılığı sat? Kart silinir.`)) return;
+    setBusy(true); setMsg('');
+    try {
+      const r = await api<{ coins: number }>(`/api/collection/${id}/quick-sell`, { method: 'POST' });
+      setMsg(`+${r.coins} coin`);
+      await Promise.all([useGame.getState().loadCollection(), useGame.getState().loadProfile()]);
+    } catch (e) { setMsg(e instanceof ApiError ? e.message : 'Satılamadı.'); }
+    finally { setBusy(false); }
+  }
+  return (
+    <div className="instances">
+      {instances.map((i) => (
+        <div key={i.instanceId} className="instance-row">
+          <span className={`bound-tag ${i.locked ? 'listed' : i.tradable ? 'trade' : ''}`}>
+            {i.locked ? 'Pazarda' : i.tradable ? 'Takas edilebilir' : 'Hesaba bağlı'}
+          </span>
+          <small className="muted">{new Date(i.acquiredAt).toLocaleDateString('tr-TR')}</small>
+          {i.tradable && !i.locked && (
+            <span className="row-actions">
+              <Link className="btn small ghost" to="/market">Pazarda sat</Link>
+              <button className="btn small" disabled={busy} onClick={() => quickSell(i.instanceId)}>Hızlı sat · {value}</button>
+            </span>
+          )}
+        </div>
+      ))}
+      {msg && <small role="status">{msg}</small>}
     </div>
   );
 }

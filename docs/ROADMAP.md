@@ -56,12 +56,17 @@ Durum işaretleri: ✅ bitti · 🟡 kısmi · ⬜ yapılmadı
 - ⬜ Çift eleme / İsviçre sistemi turnuva formatları
 - ⬜ Lig içi duyuru / sohbet (moderasyon gerektirir)
 
-## AŞAMA 5 — Ekonomi
-- Paket tanımları + yayımlanan olasılık tabloları + sunucu tarafı (kriptografik RNG) paket açma, pity sayacı
-- Coins / Gems, günlük görevler, başarımlar
-- Mağaza, Stripe Checkout + webhook (idempotent), mobil IAP makbuz doğrulama
-- Legends serisi (lisans tamamlandığında), özel açılış animasyonu
-- Kart pazarı (yalnızca coin; vergi/ücret; fiyat bantları — manipülasyon önleme)
+## AŞAMA 5 — Ekonomi ✅
+- ✅ 7 paket (Starter, Basic, Premium, Elite, Special Player, Limited Edition, Legends); yuva bazlı olasılık tabloları `/api/packs` ve arayüzde yayımlanır
+- ✅ Sunucuda kriptografik RNG (`crypto.randomInt`) ile tek işlemde paket açma; pity (şans garantisi) sayacı; hesap/sezon sınırı ve satış penceresi
+- ✅ Coins / Gems ayrımı: Gems yalnızca gerçek para; Gems ile açılan kartlar hesaba bağlı (pazara çıkmaz)
+- ✅ Günlük görevler (kullanıcıya özgü 3 görev), sezon görevleri, 12 başarım — ilerleme sunucuda maç sonucundan hesaplanır
+- ✅ Mağaza: Stripe Checkout + imzalı webhook (idempotent, iade = Gems geri alımı), aylık harcama sınırı; geliştirme için açıkça etiketli sandbox sağlayıcı (production'da kapalı)
+- ✅ Legends serisi (kurgusal arketipler, lisans tamamlanana dek) + özel altın açılış animasyonu; Special ve Limited serileri
+- ✅ Kart pazarı: yalnızca coin, %5 ücret, fiyat bantları, ilan sınırı, seviye şartı; hızlı satış (pazar tabanının altında sabit değer)
+- ⏳ Mobil IAP makbuz doğrulama (App Store / Google Play) — mobil uygulama paketlenince
+- ⏳ Gerçek Stripe hesabıyla canlı ödeme testi (anahtar ve api.stripe.com erişimi gerekiyor)
+- ⏳ Turnuva giriş ücreti / ödül havuzu (Aşama 4'ten devreden)
 
 ## AŞAMA 6 — Yayına hazırlık
 - Performans (kod bölme, görsel CDN, sorgu indeksleri), PWA/Capacitor

@@ -21,6 +21,10 @@ import { matchmakingRoutes } from './modules/matchmaking';
 import { competitionRoutes } from './modules/competitions';
 import { CompetitionService } from './modules/competitionService';
 import { rankingRoutes, rolloverRankedSeason } from './modules/rankings';
+import { packRoutes } from './modules/packs';
+import { paymentRoutes } from './modules/payments';
+import { progressionRoutes, recordQuestProgress } from './modules/progression';
+import { marketRoutes, expireListings } from './modules/market';
 import { Realtime } from './realtime';
 import { SESSION } from './modules/auth';
 
@@ -42,6 +46,7 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   app.decorate('matches', new MatchService(app));
   app.decorate('competitions', new CompetitionService(app));
   app.matches.onFinish((c, r, abandoned) => app.competitions.onMatchFinished(c, r, abandoned));
+  app.matches.onFinish(async (c, r, abandoned) => { await recordQuestProgress(c, r, abandoned); return null; });
 
   await app.register(helmet, { contentSecurityPolicy: false });
   await app.register(cors, { origin: opts.config.corsOrigins, credentials: true });
@@ -71,6 +76,10 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   await app.register(matchmakingRoutes);
   await app.register(competitionRoutes);
   await app.register(rankingRoutes);
+  await app.register(packRoutes);
+  await app.register(paymentRoutes);
+  await app.register(progressionRoutes);
+  await app.register(marketRoutes);
 
   await app.realtime.attach(app, opts.config.redisUrl);
   if (opts.background !== false) {
@@ -81,6 +90,7 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
       slow = setInterval(() => {
         rolloverRankedSeason(app).catch((err) => app.log.error({ err }, 'ranked rollover failed'));
         app.competitions.autoSettle().catch((err) => app.log.error({ err }, 'auto-settle failed'));
+        expireListings(app.pool).catch((err) => app.log.error({ err }, 'market expiry failed'));
       }, 60_000);
       slow.unref();
     });

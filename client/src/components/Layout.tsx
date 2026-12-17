@@ -28,7 +28,7 @@ export function Layout() {
         </div>
         <div className="topbar-right">
           <div className="currency coins" title="Coins — oynayarak kazanılır"><Icon name="coin" size={16} />{profile?.wallet.coins ?? '—'}</div>
-          <div className="currency gems" title="Gems — premium para birimi (Aşama 5)"><Icon name="gem" size={16} />{profile?.wallet.gems ?? '—'}</div>
+          <Link to="/shop" className="currency gems" title="Gems — yalnızca gerçek parayla alınır. Mağazaya git"><Icon name="gem" size={16} />{profile?.wallet.gems ?? '—'}</Link>
           <Link to="/profile" className="avatar-chip">
             {user && <Avatar id={user.id} name={user.username} avatar={user.avatar} online={connected} />}
             <span className="avatar-meta"><b>{user?.username}</b><small>Lv {user?.level}</small></span>

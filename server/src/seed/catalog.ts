@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { DECK_RULES, type CardDefinition, type PlayerCard } from '@sports-duel/shared';
+import { DECK_RULES, RARITY_INFO, type CardDefinition, type PlayerCard } from '@sports-duel/shared';
 import { ALL_TACTICS } from './tacticCards';
 import { LEGEND_CARDS } from './legends';
 
@@ -28,5 +28,12 @@ export function assertCatalog(cards: CardDefinition[]) {
       if (c.data.durationTurns > DECK_RULES.poison.maxDurationTurns) throw new Error(`Poison ${c.id} too long`);
     }
     if (c.series === 'legends' && c.acquisition !== 'paid_only') throw new Error(`Legend ${c.id} must be paid_only`);
+    if ((c.series === 'special' || c.series === 'limited') && c.acquisition !== 'premium') throw new Error(`${c.id} must be premium`);
+    if (c.kind === 'player') {
+      // No pay-to-win: premium/legend cards stay inside their rarity's overall band like everyone else.
+      // Legends may sit anywhere up to the Mythic ceiling, never above it.
+      const [lo, hi] = c.series === 'legends' ? [RARITY_INFO.legendary.ovrBand[0], RARITY_INFO.mythic.ovrBand[1]] : RARITY_INFO[c.rarity].ovrBand;
+      if (c.data.overall < lo - 2 || c.data.overall > hi) throw new Error(`${c.id} overall ${c.data.overall} outside ${c.rarity} band`);
+    }
   }
 }

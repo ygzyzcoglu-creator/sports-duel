@@ -95,7 +95,7 @@ export function CollectionPage() {
         </div>
       )}
       <p className="data-notice">{dataNotice}</p>
-      {detail && <CardDetail card={detail} owned={counts.get(detail.id) ?? 0} onClose={() => setDetail(null)} />}
+      {detail && <CardDetail card={detail} owned={counts.get(detail.id) ?? 0} instances={collection.filter((c) => c.cardId === detail.id)} onClose={() => setDetail(null)} />}
     </div>
   );
 }

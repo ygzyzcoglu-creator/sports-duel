@@ -47,7 +47,7 @@ Saf, yan etkisiz TypeScript:
 - `deckRules.ts` — deste doğrulama (sunucu ve istemci aynı kuralı çalıştırır)
 - (Aşama 2) `engine/` — deterministik, tohumlu RNG kullanan maç motoru
 
-## 3. Veritabanı şeması (Aşama 4 itibarıyla)
+## 3. Veritabanı şeması (Aşama 5 itibarıyla)
 
 ```
 users            (id uuid PK, username UQ, email UQ, password_hash, avatar, level, xp, created_at)
@@ -84,10 +84,20 @@ fixtures         (id, season_id, stage regular|semi|final|cup, round, slot, home
 user_trophies    (id, user_id, kind, title, detail, competition_id, coins)
 ranked_seasons   (id serial, name, starts_at, ends_at, status active|closed)  -- tek aktif sezon
 ranked_season_results (season_id, user_id, sport PK, rank, display, tier, games, wins, coins)
+user_cards.tradable (bool)  -- yalnızca coin paketi / pazar kaynaklı kartlar true
+pack_openings    (id, user_id, pack_id, sport, currency, price, cards jsonb, pity_used, created_at)
+pack_pity        (user_id, pack_id PK, misses)
+purchases        (id, user_id, bundle_id, gems, amount, currency, provider stripe|sandbox, provider_ref UNIQUE, payment_ref,
+                  status pending|paid|failed|expired|refunded, gems_clawed, paid_at, refunded_at)
+payment_events   (provider, event_id PK, type)          -- webhook idempotency
+user_quests      (user_id, quest_id, period_key PK, progress, claimed_at)
+user_achievements(user_id, achievement_id PK, coins, claimed_at)
+market_listings  (id, seller_id, user_card_id, card_id, price, fee, status active|sold|cancelled|expired, buyer_id, expires_at, closed_at)
+                  -- kart başına tek aktif ilan (kısmi unique index)
 schema_migrations(version, applied_at)
 ```
 
-Planlanan tablolar (Aşama 5): `pack_definitions`, `pack_openings`, `purchases`, `market_listings`.
+Paket tanımları veritabanında değil, sürümlenen kodda (`economy.ts`): her değişiklik incelemeden ve testten geçer, yayımlanan olasılıklarla açılış mantığı aynı kaynaktan gelir.
 
 **Kritik kurallar (DB seviyesinde):**
 - `wallets.coins/gems` için `CHECK (>= 0)` — eksi bakiye imkânsız.
@@ -133,12 +143,32 @@ Her kartın: `cost` (Momentum enerjisi), `phase` (attack/defense/any), `target`,
 - Taktik destesi: tam **12** kart; Attack ≤ 6, Defense ≤ 6, Poison ≤ 3; aynı kart ≤ 2 kopya (Poison ≤ 1)
 - Kartlar yalnızca kendi sporunda kullanılabilir; sahiplik sunucuda doğrulanır; aynı kart örneği iki slotta kullanılamaz.
 
-## 5. Ekonomi (Aşama 5'te tam uygulanacak, model şimdiden hazır)
-- **Coins** (ücretsiz): maç, görev, sezon, turnuva, başarım. **Gems** (premium): yalnızca gerçek para.
-- İki para birimi ayrı sütun + ayrı defter; birbirine **dönüştürülemez**.
-- **Legends** serisi `acquisition='paid_only'`: yalnızca Legends Pack / özel koleksiyon paketlerinden; coin ile satın alınamaz, normal paketlerden çıkmaz.
-- Anti pay-to-win: maçta kullanılan güç, kart OVR'sinden çok taktik kart + diziliş + karar ağırlıklı; ranked'de eşleştirme MMR ile; Legends kartlarının OVR'si Mythic bandını aşmaz (koleksiyon/görsel değeri yüksek, ham güç sınırlı).
-- Tüm paket olasılıkları API'den (`/api/packs`) yayımlanacak ve arayüzde gösterilecek.
+## 5. Ekonomi (Aşama 5)
+Kurallar tek yerde: `packages/shared/src/economy.ts` (paketler, olasılıklar, Gem paketleri, görevler, başarımlar, pazar kuralları). Sunucu ve istemci aynı tabloyu kullanır; test edilir.
+
+**İki para birimi.** Coins (ücretsiz: maç, görev, sezon, lig/kupa, başarım) ve Gems (yalnızca gerçek para). Ayrı sütunlar (`wallets`, negatif bakiye DB'de imkânsız), her değişiklik aynı işlemde `wallet_ledger`'a yazılır. Birbirine dönüştürülemez.
+
+**Paketler.** Her yuvanın nadirlik ağırlıkları baz puan (toplam 10000). Bir sporda o nadirlikte kart yoksa ağırlık kalanlara orantılı dağıtılır (yayımlanan tablo da bunu gösterir). Açma tek işlemde: cüzdan `FOR UPDATE` → satış penceresi / sınır / bakiye → borç + defter → pity → `crypto.randomInt` → kartlar → `pack_openings` kaydı.
+
+| Paket | Fiyat | Öne çıkan |
+|---|---|---|
+| Starter | 100 coin, hesap başına 3 | yeni oyuncu takviyesi |
+| Basic | 300 coin | %2 Legendary+ |
+| Premium | 900 coin / 90 Gems | 1 Rare+ garantili, 30 pakette Legendary+ garantisi |
+| Elite | 2400 coin / 240 Gems | Rare+ ve Epic+ garantili, 15 pakette Legendary+ |
+| Special Player | 300 Gems | Special serisi, 10 pakette Legendary+ |
+| Limited Edition | 350 Gems, 10/hesap, tarih penceresi | Limited serisi |
+| Legends | 600 Gems | 1 Legends kartı (Legendary/Mythic), 8 pakette Mythic |
+
+**Legends / Special / Limited yalnızca Gems.** Üç katmanlı koruma: paket tablosu doğrulayıcısı (`validatePacks`), `openPack` içinde Gems dışı para birimi reddi, `paid_only` kartın Gems dışında verilmesine karşı çalışma zamanı kontrolü (+ Legends için DB kısıtı).
+
+**Anti pay-to-win.** Gems ile aynı güç havuzuna daha hızlı erişilir ama: (1) Special/Limited kartları normal nadirlik OVR bantlarında kalır (katalog doğrulayıcı zorlar), Legends Mythic tavanını aşmaz; (2) Gems kartları hesaba bağlıdır, pazara dökülüp ekonomiyi bozamaz; (3) maç sonucu kart gücünden çok taktik karar ağırlıklıdır (Aşama 2 denge testleri); (4) aylık harcama sınırı (3.000 TL, örnek değer).
+
+**Ödeme.** `PaymentProvider` soyutlaması. `StripeProvider`: Checkout Session (kart bilgisi sunucumuza gelmez), webhook HMAC-SHA256 imza + 5 dk zaman toleransı, `payment_events` ile idempotent; Gems yalnızca `paid` olayında verilir, iade olayında geri alınır (bakiye yetmezse kalan kadar, `gems_clawed` kaydı). `SandboxProvider`: yalnızca production dışı, “gerçek para çekilmez” etiketli test sayfası.
+
+**Görevler ve başarımlar.** Maç bitiş kancası (`MatchService.onFinish`) aynı işlemde görev ilerlemesini yazar; terk edilen, teslim olan taraf ve erken teslim maçlar sayılmaz. Günlük görevler kullanıcı+gün özetinden deterministik seçilir (tüm sunucularda aynı). Başarım ölçütleri her istekte sunucuda DB'den hesaplanır; ödül PK ile tek sefer.
+
+**Pazar.** Yalnızca coin, satıcıdan %5 ücret (coin yakımı), nadirliğe göre fiyat bantları (hesaplar arası coin aktarımını sınırlar), en fazla 10 aktif ilan, 72 saat, satış için seviye 3. İlandaki kart kilitlenir (destede/maçta kullanılamaz). Hızlı satış değeri her zaman pazar tabanının altındadır.
 
 ## 6. Oyuncu verisi ve lisans
 - Şu an **tüm sporcular kurgusaldır** (`data_source='sample'`), kulüpler kurgusaldır, görseller prosedürel SVG yer tutuculardır.

@@ -9,3 +9,4 @@ export * from './api';
 export * from './engine';
 export * from './rating';
 export * from './competition';
+export * from './economy';

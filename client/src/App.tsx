@@ -1,3 +1,7 @@
+import { PacksPage } from './pages/PacksPage';
+import { ShopPage, SandboxCheckoutPage } from './pages/ShopPage';
+import { MarketPage } from './pages/MarketPage';
+import { QuestsPage } from './pages/QuestsPage';
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import type { PublicUser } from '@sports-duel/shared';
@@ -70,6 +74,11 @@ export function App() {
           <Route path="/leagues/:id" element={<LeagueDetailPage />} />
           <Route path="/rankings" element={<RankingsPage />} />
           <Route path="/players/:username" element={<PlayerPage />} />
+          <Route path="/packs" element={<PacksPage />} />
+          <Route path="/shop" element={<ShopPage />} />
+          <Route path="/shop/sandbox/:id" element={<SandboxCheckoutPage />} />
+          <Route path="/market" element={<MarketPage />} />
+          <Route path="/quests" element={<QuestsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

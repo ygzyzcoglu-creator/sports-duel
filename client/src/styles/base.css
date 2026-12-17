@@ -160,7 +160,8 @@ button.chip { cursor: pointer; }
 @keyframes toast { from { opacity: 0; transform: translate(-50%, 10px); } }
 
 @media (max-width: 640px) {
-  .avatar-meta, .currency.gems { display: none; }
+  .avatar-meta { display: none; }
+  .currency { padding: 5px 8px; font-size: 14px; }
   .logo { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {

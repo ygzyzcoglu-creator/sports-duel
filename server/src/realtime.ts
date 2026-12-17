@@ -11,7 +11,7 @@ import { Server, type Socket } from 'socket.io';
  * across instances, and presence (fetchSockets) sees sockets on every instance.
  */
 export type PushEvent =
-  | 'presence' | 'friends:changed' | 'invite' | 'invite:update' | 'match:found' | 'match:update' | 'room:update' | 'queue:update' | 'competition:update' | 'competition:invite';
+  | 'presence' | 'friends:changed' | 'invite' | 'invite:update' | 'match:found' | 'match:update' | 'room:update' | 'queue:update' | 'competition:update' | 'competition:invite' | 'wallet:update';
 
 export interface PresenceHooks {
   online(userId: string): Promise<void> | void;
