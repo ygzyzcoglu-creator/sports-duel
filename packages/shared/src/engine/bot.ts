@@ -1,26 +1,13 @@
 import { attackPlans, defensePlans } from './rules';
-import { blend, other, outfield, type TurnFlags } from './core';
+import { blend, other, outfield } from './core';
 import { nextRandom } from './rng';
-import { footballOdds } from './football';
-import { basketballOdds } from './basketball';
+import { expectedPoints } from './botEval';
+import { hardBotAction } from './botHard';
 import { cardBlocker, defaultKeyPlayer, validateAction } from './match';
 import type { CardPlay, MatchState, Side, TurnAction } from './types';
 
 export type BotLevel = 'easy' | 'normal' | 'hard';
 export const BOT_LEVELS: BotLevel[] = ['easy', 'normal', 'hard'];
-
-const NO_FLAGS = (): TurnFlags => [new Set(), new Set()];
-
-/** Expected points of one possession, without card effects. Deterministic (no RNG). */
-export function expectedPoints(st: MatchState, att: Side, a: TurnAction, d: TurnAction): number {
-  if (st.sport === 'football') {
-    const o = footballOdds(st, att, a, d, NO_FLAGS());
-    return o.pChance * (1 - o.pOffside) * o.pScore;
-  }
-  const o = basketballOdds(st, att, a, d, NO_FLAGS());
-  const pc = o.pChance * (1 - o.pSteal);
-  return pc * (o.pScore * o.points + (1 - o.pScore) * o.pOreb * o.pPutback);
-}
 
 /** Frequency model of what `side` did in a role so far (Laplace-smoothed). */
 function tendencies(st: MatchState, side: Side, role: 'attack' | 'defense'): Map<string, number> {
@@ -48,6 +35,7 @@ function pickSoft<T>(st: MatchState, items: { item: T; score: number }[], temper
 const TEMP: Record<BotLevel, number> = { easy: 0.25, normal: 0.04, hard: 0.01 };
 
 export function botAction(st: MatchState, side: Side, level: BotLevel): TurnAction {
+  if (level === 'hard') return hardBotAction(st, side);
   const opp = other(side);
   const attacking = st.possession === side;
   let action: TurnAction;

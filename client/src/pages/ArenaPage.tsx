@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, Navigate, useNavigate } from 'react-router-dom';
 import { getFormation, SPORT_LABELS, basketballLineupStyle, BASKETBALL_STYLE_LABELS, type Sport, type BasketballPlayerCard, type CardDefinition, type BotLevel } from '@sports-duel/shared';
-import { matchApi, LEVEL_LABELS, type MatchDto } from '../lib/match';
+import { matchApi, LEVEL_HINTS, LEVEL_LABELS, type MatchDto } from '../lib/match';
 import { ApiError } from '../lib/api';
 import { useGame, type DeckWithIssues } from '../lib/game';
 import { GameCard } from '../components/GameCard';
@@ -99,11 +99,12 @@ export function ArenaPage() {
           <p>Sunucu tarafında hesaplanan maç. Zorluk seç:</p>
           <div className="level-buttons">
             {(['easy', 'normal', 'hard'] as BotLevel[]).map((l) => (
-              <button key={l} className={`btn ${l === 'normal' ? 'primary' : ''}`} disabled={!!starting || !!ongoing || (active?.issues.length ?? 1) > 0} onClick={() => startBot(l)}>
+              <button key={l} title={LEVEL_HINTS[l]} className={`btn ${l === 'normal' ? 'primary' : ''}`} disabled={!!starting || !!ongoing || (active?.issues.length ?? 1) > 0} onClick={() => startBot(l)}>
                 {starting === l ? 'Başlıyor…' : LEVEL_LABELS[l]}
               </button>
             ))}
           </div>
+          <p className="muted small level-hint"><b>Zor:</b> {LEVEL_HINTS.hard}</p>
           {active && active.issues.length > 0 && <p className="err small">Aktif deste geçersiz: {active.issues[0]!.message}</p>}
           {startError && <p className="err small">{startError}</p>}
         </div>

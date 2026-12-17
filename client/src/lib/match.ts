@@ -66,4 +66,9 @@ export const friendsApi = {
 };
 
 export const LEVEL_LABELS: Record<BotLevel, string> = { easy: 'Kolay', normal: 'Normal', hard: 'Zor' };
+export const LEVEL_HINTS: Record<BotLevel, string> = {
+  easy: 'Sık hata yapar, kartlarını az kullanır.',
+  normal: 'Senin en sık oynadığın plana karşılık verir.',
+  hard: 'Tahmin edilemez oynar, alışkanlıklarını maç içinde öğrenip cezalandırır, kartlarını hesaplayarak kullanır. Kadrosu senden biraz güçlü (+3 OVR).',
+};
 export const MODE_LABELS: Record<MatchMode, string> = { bot: 'Bot', quick: 'Quick Match', ranked: 'Ranked', friendly: 'Dostluk', private: 'Özel Oda', league: 'Lig Maçı', cup: 'Kupa Maçı' };

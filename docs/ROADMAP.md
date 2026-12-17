@@ -85,4 +85,5 @@ Durum işaretleri: ✅ bitti · 🟡 kısmi · ⬜ yapılmadı
 - [ ] Staging ortamı, alan adı + TLS, görsel CDN, yedekleme/geri yükleme provası, log/metrik panoları ve alarm kuralları
 - [ ] Yasal metinlerin hukukçu tarafından son hali; mesafeli satış sözleşmesi, ön bilgilendirme formu, VERBİS kaydı gerekiyorsa
 - [ ] Dağıtık izleme (trace) — şimdilik istek kimliği ile log korelasyonu var
-- [ ] Önceki aşamalardan: "Zor" bot yeterince güçlü değil; Legends lisanslı değil (kurgusal)
+- [x] Zor bot: denge stratejisi + rakip modeli + kart değerlendirmesi (ARCHITECTURE §8.1)
+- [ ] Önceki aşamalardan: Legends lisanslı değil (kurgusal)

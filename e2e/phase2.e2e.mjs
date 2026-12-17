@@ -23,13 +23,18 @@ async function register(page, user) {
   await page.getByText('Başlangıç destelerin').waitFor();
 }
 
+// Bot level for the full matches: Kolay | Normal | Zor (env E2E_BOT_LEVEL).
+const LEVEL = process.env.E2E_BOT_LEVEL ?? 'Normal';
+
 async function playMatch(page, sport, prefix) {
   const shot = async (name) => { if (!SHOTS) return; await page.waitForTimeout(500); await page.screenshot({ path: `${SHOTS}/${prefix}-${name}.png` }); };
   await page.goto(`${BASE}/arena/${sport}`);
-  await page.getByRole('button', { name: 'Normal' }).click();
+  await page.locator('.level-hint').waitFor(); // difficulty hint shown
+  await shot('arena');
+  await page.getByRole('button', { name: LEVEL }).click();
   await page.waitForURL('**/match/**');
   await page.locator('.scoreboard').waitFor();
-  step(`${sport}: match started`);
+  step(`${sport}: match started vs ${LEVEL} bot`);
   await shot('match-start');
 
   let turns = 0, replays = 0, cardsPlayed = 0;

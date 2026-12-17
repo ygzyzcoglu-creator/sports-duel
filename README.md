@@ -73,6 +73,7 @@ node e2e/phase4.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   
 node e2e/phase5.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # paketler, sandbox Gems ödemesi, Legends, görevler, pazar
 node e2e/phase6.e2e.mjs http://localhost:5173 http://localhost:8080 [klasör]  # onay, yasal sayfalar, şikâyet/engel, ban, veri indirme/silme, PWA (2. adres: production, "-" ile atlanır)
 npm run sim -w server -- 10000             # denge simülasyonu (maç/eşleşme sayısı)
+npm run bench:bots -w server -- 2000       # bot seviyeleri ve insan benzeri oyuncu tiplerine karşı güç ölçümü
 ```
 
 Yük testleri (production derlemesine, geçici bir veritabanıyla ve yüksek `RATE_LIMIT_PER_MINUTE` ile; hesaplar oluşturur):

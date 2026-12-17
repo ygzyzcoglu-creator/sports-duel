@@ -225,9 +225,40 @@ Konum: `packages/shared/src/engine` — saf TypeScript, I/O yok; sunucu, testler
 | 80 vs 70 | %65.5 | %67.5 |
 | 85 vs 70 | %71.7 | %78.5 |
 
-Hedef: güçlü kadro belirgin avantaj sağlasın, ama 15 OVR farkında bile zayıf taraf maçların ~%20-30'unu alabilsin. Taktik kartlarını kullanmak, kullanmamaya karşı ~%60 pay sağlar. Kolay bot Normal'e karşı futbolda %46, basketbolda %40 pay alıyor. **Bilinen eksik:** Zor bot Normal'den ölçülebilir şekilde güçlü değil (~%49-50); şu an farkı yalnızca rakip kadro gücü (+3 OVR) ve kart kalitesi yaratıyor.
+Hedef: güçlü kadro belirgin avantaj sağlasın, ama 15 OVR farkında bile zayıf taraf maçların ~%20-30'unu alabilsin. Taktik kartlarını kullanmak, kullanmamaya karşı ~%60 pay sağlar. Kolay bot Normal'e karşı futbolda %46, basketbolda %40 pay alıyor. Bot seviyeleri ve Zor botun karar mantığı için bkz. §8.1.
 
 **Tasarım değişiklikleri (Aşama 2):** taktik kart değerleri yeni ölçeğe göre ~×1.6 büyütüldü; Poison tavanı −12 → −15; Stamina Drain / Fatigue anında −15 enerji ekler; basketbolda 3x3 puanlaması (yay dışı 2, diğer 1).
+
+### 8.1 Bot seviyeleri
+
+| Seviye | Plan seçimi | Kartlar | Kadro |
+|---|---|---|---|
+| Kolay | %35 rastgele, kalanı çok yumuşak seçim | Yarı yarıya hiç kart oynamaz | −5 OVR, yalnızca Common kartlar |
+| Normal | Rakibin en sık planına karşılık (sıklık modeli) | Güç/maliyet sezgisi | ±0, Common–Uncommon |
+| Zor (`engine/botHard.ts`) | Denge stratejisi + rakip modeli | Gerçek etkisine göre hesaplanır | +3 OVR, Common–Rare |
+
+Zor bot yalnızca kendi tarafının bilebileceği bilgiyi kullanır (kendi eli, açık durum, her turdan sonra açıklanan hamleler) ve rastgeleliğini maçın RNG'sinden alır; maç tohumundan tekrar üretilebilir.
+
+1. **Tahmin edilemezlik.** Plan seçimi bir tahmin oyunudur (hücum planı + kilit oyuncu ↔ savunma planı + markaj hedefi). Bot, tüm seçenek çiftlerinin beklenen sayı tablosunu motorun kendi olasılık formülleriyle kurar ve sıfır toplamlı oyunun denge karışımını (regret matching) çözer; bu karışımdan örnekler.
+2. **Rakibi öğrenme.** Rakibin bu roldeki geçmiş hamlelerini, birkaç basit oyun tarzı "uzmanı"yla açıklar: dengeli, alışkanlık (en sık plan), kontra (benim en sık hamleme cevap; seçenek ve plan düzeyinde), tekrar, rastgele. Oyuncu seçimi ayrıca öğrenilir (yıldızını ne sıklıkla kullanıyor, kimi markalıyor). Her uzman geçmişi ne kadar iyi tahmin ettiyse (yakın turlar daha ağır) o kadar söz sahibidir. Bot, kanıt ve beklenen kazanç arttıkça bu tahmine karşı **yumuşak** en iyi cevaba kayar: tek bir hamleye kilitlenmez.
+3. **Kartlar.** Her uygun oyun (1–2 kart, hedefleriyle) beklenen sayıya etkisiyle değerlendirilir: bu turun olasılıkları, gelecek tura kalan etkiler (indirimli) ve harcanan momentum ile kartın değeri (maç sonuna doğru sıfıra iner). Serbest vuruş, uzaktan şut, ofsayt tuzağı gibi bir kart planı değiştiriyorsa plan ve kart birlikte seçilir.
+
+**Ölçüm** (`npm run bench:bots -w server`; eşit kadrolar, yani yalnızca kararlar farklı; taraflar sırayla değişir; 2 000 maç/satır, oyuncu tiplerinde 1 000):
+
+| Eşleşme | Futbol | Basketbol |
+|---|---|---|
+| Zor vs Normal | **%55,8** (önce %48,4) | **%57,2** (önce %50,1) |
+| Zor vs Kolay | %59,7 | %63,1 |
+| Normal vs Kolay | %56,5 | %62,8 |
+| Alışkanlık tipine karşı: Normal / Zor | %58,6 / %58,7 | %58,8 / %60,7 |
+| Kontra tipine karşı: Normal / Zor | %52,9 / **%59,1** | %43,3 / **%67,7** |
+| Kazan-devam/kaybet-değiştir: Normal / Zor | %57,2 / %60,2 | %62,3 / %65,1 |
+
+Oyundaki haliyle (Zor bot +3 OVR, rakip Normal tarzda oynuyor): futbol %59,1 (önce %53,5), basketbol %68,8 (önce %59,4).
+
+Oyuncu tipleri insan benzeri betiklerdir: *alışkanlık* (rol başına favori plan %60), *kontra* (rakibin en sık planına cevap), *kazanınca devam / kaybedince değiştir*. Oyunda Zor bot ayrıca +3 OVR kadro ve Rare'e kadar taktik kartıyla gelir. Karşılaştırma için: rakibin hamlesini önceden bilen (hileli, yalnızca ölçüm için denenen) bir bot Normal'e karşı ~%75 alır. Hilesiz bir botun bunun altında kalması doğaldır; ayrıca oyun bilinçli olarak şans içerir, en iyi karar bile her maçı kazandırmaz. Alışkanlık tipine karşı futbolda fark ölçüm hatası içinde (±1,5 puan).
+
+Maliyet: Zor bot hamle başına ortalama ~3–6 ms CPU (en kötü ~25 ms); Normal bot <0,3 ms.
 
 ## 9. Çevrimiçi sistem (Aşama 3)
 

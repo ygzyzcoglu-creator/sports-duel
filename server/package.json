@@ -14,7 +14,8 @@
     "catalog:generate": "tsx src/seed/generatePlayers.ts",
     "sim": "tsx src/sim/balance.ts",
     "season:rollover": "tsx src/scripts/seasonRollover.ts",
-    "grant-role": "tsx src/scripts/grantRole.ts"
+    "grant-role": "tsx src/scripts/grantRole.ts",
+    "bench:bots": "tsx src/sim/botBench.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",

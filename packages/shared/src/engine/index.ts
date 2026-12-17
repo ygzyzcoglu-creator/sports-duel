@@ -6,3 +6,5 @@ export * from './football';
 export * from './basketball';
 export * from './match';
 export * from './bot';
+export * from './botEval';
+export * from './botHard';

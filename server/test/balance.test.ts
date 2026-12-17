@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { createMatch } from '@sports-duel/shared';
 import { buildTeam, play, share, simulate } from '../src/sim/balance';
 import { mulberry32 } from '../src/seed/rng';
+import { levelShare } from '../src/sim/botBench';
 
 const N = 300;
 
@@ -39,4 +40,13 @@ describe.each(['football', 'basketball'] as const)('%s balance', (sport) => {
 
 it('predictable play is punished in basketball', () => {
   expect(share(simulate('basketball', 70, 70, N, ['easy', 'normal'], 15))).toBeLessThan(0.47);
+});
+
+describe('bot difficulty', () => {
+  // Equal squads: only the decisions differ. The in-game hard bot also gets +3 overall.
+  it.each(['football', 'basketball'] as const)('%s: the hard bot beats the normal bot', (sport) => {
+    const s = levelShare(sport, 'hard', 'normal', 300, 72, 41);
+    console.log(`${sport} hard vs normal (equal squads, 300 games): ${(s * 100).toFixed(1)}%`);
+    expect(s).toBeGreaterThan(0.53);
+  }, 90_000);
 });
