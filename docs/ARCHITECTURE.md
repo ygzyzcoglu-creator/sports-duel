@@ -47,7 +47,7 @@ Saf, yan etkisiz TypeScript:
 - `deckRules.ts` — deste doğrulama (sunucu ve istemci aynı kuralı çalıştırır)
 - (Aşama 2) `engine/` — deterministik, tohumlu RNG kullanan maç motoru
 
-## 3. Veritabanı şeması (Aşama 5 itibarıyla)
+## 3. Veritabanı şeması (Aşama 6 itibarıyla)
 
 ```
 users            (id uuid PK, username UQ, email UQ, password_hash, avatar, level, xp, created_at)
@@ -94,6 +94,14 @@ user_quests      (user_id, quest_id, period_key PK, progress, claimed_at)
 user_achievements(user_id, achievement_id PK, coins, claimed_at)
 market_listings  (id, seller_id, user_card_id, card_id, price, fee, status active|sold|cancelled|expired, buyer_id, expires_at, closed_at)
                   -- kart başına tek aktif ilan (kısmi unique index)
+users +=          role player|moderator|admin, banned_until, ban_reason, failed_logins, locked_until,
+                  terms_version, terms_accepted_at, deleted_at                 -- Aşama 6
+user_blocks      (blocker_id, blocked_id PK, created_at)
+reports          (id, reporter_id, target_id, match_id, reason, detail, status open|actioned|dismissed,
+                  resolved_by, resolution)                -- reporter+hedef başına tek açık şikâyet
+abuse_flags      (id, user_id, other_id, kind, detail JSONB, reviewed)  -- otomatik sinyaller
+moderation_log   (id, moderator_id NULL=CLI, target_id, action, detail JSONB)
+matches.unrated_reason                                    -- dereceye işlenmeyen ranked maçın sebebi
 schema_migrations(version, applied_at)
 ```
 
@@ -184,6 +192,16 @@ Kurallar tek yerde: `packages/shared/src/economy.ts` (paketler, olasılıklar, G
 - Tüm girdiler Zod ile doğrulanır; tüm SQL parametrelidir.
 - Kart sahipliği ve deste doğrulama sunucuda; istemci doğrulaması sadece UX içindir.
 
+**Aşama 6 eklemeleri:**
+- Her korumalı istekte hesap durumu kontrol edilir (rol/askı/silinme, örnek başına 30 sn önbellek). Askıya alma ve silme o örnekte önbelleği hemen temizler, refresh token'ları iptal eder ve açık soketleri keser; diğer örneklerde en geç 30 sn içinde etkili olur. Moderatör yetkisi her seferinde veritabanından okunur.
+- Giriş: 5 hatalı deneme → hesap 15 dk kilitlenir (doğru parola da kabul edilmez); kilit ve askı mesajları kullanıcıya açıkça gösterilir.
+- Hız sınırı oturum açmış oyuncuda **hesap başına** (imzası doğrulanmış erişim belirtecinden), anonim isteklerde IP başına. `X-Forwarded-For` yalnızca `TRUST_PROXY_HOPS` kadar vekile güvenilerek okunur.
+- Production'da sıkı CSP (`script-src 'self'`, satır içi betik yok, `frame-ancestors 'none'`), HSTS, `nosniff`; içerik özetli dosyalar `immutable`, HTML ve service worker `no-cache`.
+- Engelleme: arkadaşlığı bitirir, istek/davet/oda katılımı/pazar alımını engeller, aramada gizler; eşleştirici engelli çiftleri eşleştirmez.
+- Hesap silme anonimleştirmedir: kişisel veriler (e-posta, parola özeti, avatar, arkadaşlıklar, engeller, oturumlar, ilanlar) silinir; maç geçmişi rakipler için "deleted_…" adıyla, ödeme ve cüzdan defteri yasal saklama için kalır. Silinen ve askıdaki hesaplar sıralamalarda ve herkese açık profilde görünmez.
+- Hile önleme sınırları `SAFETY` sabitinde (`server/src/modules/safety.ts`); aşımlar `abuse_flags`'e yazılır ve moderasyon panelinde görünür. Sinyal tek başına yaptırım değildir.
+- Bağımlılık denetimi CI'da; şu an `npm audit` 0 açık.
+
 ## 8. Maç motoru (Aşama 2)
 
 Konum: `packages/shared/src/engine` — saf TypeScript, I/O yok; sunucu, testler ve simülasyon aynı kodu çalıştırır.
@@ -253,3 +271,28 @@ Hedef: güçlü kadro belirgin avantaj sağlasın, ama 15 OVR farkında bile zay
 **Dereceli sezonlar:** 28 gün; ilk istek veya sunucu açılışında otomatik açılır. Bitince (dakikalık iş ya da `npm run season:rollover -w server [-- --force]`): yerleştirmeyi tamamlamış herkes için final tablo `ranked_season_results`'a yazılır; kademe ödülü (Bronz 50 … Şampiyon 500) + ilk 3 bonusu (300/200/100) coin olarak ödenir ve deftere yazılır; ilk 3 ve Şampiyon kademesi trofe alır; dereceler 1500'e doğru yarı yarıya yaklaşır, RD ≥ 200, maç sayaçları sıfırlanır (yeniden yerleştirme). İşlem tek transaction'dır ve aktif sezon satırı kilitlenir; iki örnek aynı anda çalıştırsa bile ikinci kez ödeme yapılmaz.
 
 **Gizlilik:** Herkese açık profilde yalnızca çevrimiçi (insan vs insan) maçlar, dereceler, trofeler ve sezon sonuçları görünür. Bot maçları, cüzdan ve ödüller görünmez; çevrimiçi durumu yalnızca arkadaşlara gösterilir. Özel ligler dışarıdan 404 döner, katılım kodu yalnızca üyelere gösterilir.
+
+## 11. İşletim, performans ve yayın (Aşama 6)
+
+**Dağıtım.** Tek Docker imajı (`Dockerfile`, Node 22, root olmayan kullanıcı, `/api/ready` healthcheck): sunucu API'yi, Socket.IO'yu ve derlenmiş istemciyi (`CLIENT_DIST`) birlikte sunar; böylece çerez, CSP ve CORS tek kaynakta kalır. `docker-compose.yml` yerel/production benzeri yığın kurar (PostgreSQL 16 + Redis 7 + oyun). Migration'lar açılışta, katalog seed'i `dist/seed.js` ile (idempotent). Yatay ölçek: birden fazla örnek + `REDIS_URL`; eşleştirme kuyruğu PostgreSQL'de olduğu için örnekler arası tutarlıdır.
+
+**Derleme.** Sunucu `tsup` ile paketlenir (paylaşılan paket içine gömülür, npm bağımlılıkları dışarıda); her CLI'nin kendi giriş dosyası vardır (`dist/index.js`, `migrate.js`, `seed.js`, `grant-role.js`, `season-rollover.js`). İstemci rota bazlı bölünür: giriş ekranı için ≈ 250 kB JS (gzip ≈ 83 kB: React 60, Socket.IO 13, uygulama 9 kB); diğer sayfalar ilk ziyarette yüklenir.
+
+**PWA.** `manifest.webmanifest` + ikonlar (maskable dahil) + `sw.js`. Service worker yalnızca `/assets/*` (içerik özetli) ve `/icons/*` dosyalarını önbellekten verir, sayfaları ağdan ister ve ağ yoksa çevrimdışı sayfasını gösterir. `/api` ve `/socket.io` hiçbir zaman önbelleğe alınmaz: kart, cüzdan ve maç verisi daima sunucudan gelir.
+
+**Gözlemlenebilirlik.** JSON loglar (pino) her istekte `reqId` taşır; yük dengeleyiciden gelen `x-request-id` korunur ve yanıtta döner. `/api/metrics` (Prometheus metin formatı, `METRICS_TOKEN` ile): rota/durum bazlı istek sayısı ve süre histogramı, iş sayaçları (`user_registered`, `login_failed`, `pack_opened:*`, `payment_paid/refunded`, `market_sale`, `match_finished:*`), kuyruk uzunluğu, aktif maç, bağlı soket, DB havuzu ve süreç metrikleri. Dağıtık izleme (trace) henüz yok.
+
+**Yük testi** (4 çekirdekli geliştirme makinesi, tek Node süreci, yerel PostgreSQL, production derlemesi):
+
+| Uç | İstek/sn | p50 | p99 |
+|---|---|---|---|
+| `GET /api/profile` | ≈ 3 400 | 12 ms | 36 ms |
+| `GET /api/collection` | ≈ 4 550 | 11 ms | 15 ms |
+| `GET /api/rankings` | ≈ 3 230 | 14 ms | 26 ms |
+| `GET /api/market` | ≈ 3 760 | 13 ms | 19 ms |
+| `GET /api/packs` | ≈ 4 450 (önbellek öncesi 1 490) | 11 ms | 14 ms |
+| `GET /api/cards` (tüm katalog) | ≈ 2 460 (önbellek öncesi 1 190) | 19 ms | 39 ms |
+
+Oyun döngüsü: 50 eş zamanlı oyuncu × 2 tam bot maçı (1 414 hamle) 2,3 sn'de; saniyede ≈ 620 hamle, hamle başına p50 50 ms, p95 83 ms, p99 132 ms (her hamle kilitli transaction + motor adımı + yazma). Ölçümler küçük veriyle yapıldı; gerçek kapasite planı için staging'de üretim büyüklüğünde veriyle tekrarlanmalı.
+
+**CI.** `.github/workflows/ci.yml`: `npm ci` → `npm audit --omit=dev` → tip kontrolü → testler (PostgreSQL servis konteyneriyle) → derleme → Docker imajı. Uçtan uca testler şimdilik elle (`e2e/`), çünkü çalışan geliştirme sunucuları ve tarayıcı gerektirir.

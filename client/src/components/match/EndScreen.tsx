@@ -58,6 +58,10 @@ export function EndScreen({ match, onRematch, busy, rematchLabel = 'Tekrar Oyna'
             </span>
           </p>
         )}
+        {match.unratedReason && <p className="muted small center unrated">{match.unratedReason}</p>}
+        {match.mode === 'ranked' && !match.ratingChange && !match.unratedReason && match.view.forfeit !== null && match.view.forfeit !== match.view.me && (
+          <p className="muted small center unrated">Rakip maçın başında teslim oldu: bu galibiyet derecene işlenmedi, yalnızca teslim olanın derecesi düştü.</p>
+        )}
         {match.mode !== 'bot' && match.rewards && match.rewards.coins === 0 && !match.rewards.capped && (match.mode === 'friendly' || match.mode === 'private') && (
           <p className="muted small center">Dostluk ve özel oda maçları coin vermez.</p>
         )}

@@ -1,3 +1,4 @@
+import { SAFETY, flagAbuse, rankedGamesBetween } from './safety';
 import type { FastifyInstance } from 'fastify';
 import { randomInt } from 'node:crypto';
 import {
@@ -15,7 +16,7 @@ export interface MatchRow {
   id: string; sport: Sport; mode: MatchMode; player1_id: string; player2_id: string | null; bot_level: BotLevel | null;
   status: 'active' | 'finished'; state: MatchState; turn_deadline: Date | null; timeouts1: number; timeouts2: number;
   result: 'p1' | 'p2' | 'draw' | null; forfeit: boolean; score1: number; score2: number;
-  rating_change: (RatingChange | null)[] | null; created_at: Date; finished_at: Date | null;
+  rating_change: (RatingChange | null)[] | null; unrated_reason?: string | null; created_at: Date; finished_at: Date | null;
 }
 export interface Rewards { coins: number; xp: number; capped: boolean; levelUp: number | null }
 export interface RatingChange { before: number; after: number }
@@ -189,7 +190,11 @@ export class MatchService {
       await c.query('DELETE FROM active_players WHERE match_id=$1', [r.id]);
       const abandoned = this.abandoned.delete(r.id);
       r.forfeit = r.state.forfeit !== null || abandoned;
-      if (r.mode === 'ranked' && !abandoned) r.rating_change = await this.rate(c, r);
+      if (r.mode === 'ranked' && !abandoned) {
+        const reason = await this.unratedReason(c, r);
+        if (reason) r.unrated_reason = reason;
+        else r.rating_change = await this.rate(c, r);
+      }
       for (const s of humanSides(r)) await this.grantRewards(c, r, s, abandoned);
       for (const h of this.finishHooks) {
         const after = await h(c, r, abandoned);
@@ -199,14 +204,24 @@ export class MatchService {
     const res = r.state.result;
     await c.query(
       `UPDATE matches SET state=$2, status=$3, turn_deadline=$4, timeouts1=$5, timeouts2=$6, result=$7, forfeit=$8,
-         score1=$9, score2=$10, rating_change=$11, finished_at = CASE WHEN $3 = 'finished' THEN coalesce(finished_at, now()) END
+         score1=$9, score2=$10, rating_change=$11, unrated_reason=$12, finished_at = CASE WHEN $3 = 'finished' THEN coalesce(finished_at, now()) END
        WHERE id=$1`,
       [r.id, JSON.stringify(r.state), r.status, r.status === 'active' ? r.turn_deadline : null, r.timeouts1, r.timeouts2,
         res === null ? null : res === 'draw' ? 'draw' : res === 0 ? 'p1' : 'p2', r.forfeit,
-        r.state.sides[0].score, r.state.sides[1].score, r.rating_change ? JSON.stringify(r.rating_change) : null]);
+        r.state.sides[0].score, r.state.sides[1].score, r.rating_change ? JSON.stringify(r.rating_change) : null, r.unrated_reason ?? null]);
   }
 
-  private async rate(c: Client, r: MatchRow): Promise<RatingChange[]> {
+  /** Anti-boosting: some finished ranked games are recorded but do not move ratings. */
+  private async unratedReason(c: Client, r: MatchRow): Promise<string | null> {
+    const n = await rankedGamesBetween(c, r.player1_id, r.player2_id!);
+    if (n >= SAFETY.rankedPairPerDay) {
+      await flagAbuse(c, r.player1_id, r.player2_id, 'ranked_pair_limit', { match: r.id, gamesToday: n + 1 });
+      return `Aynı rakiple son 24 saatte ${SAFETY.rankedPairPerDay} dereceli maç oynandı: bu maç dereceye işlenmedi.`;
+    }
+    return null;
+  }
+
+  private async rate(c: Client, r: MatchRow): Promise<(RatingChange | null)[]> {
     const ids = [r.player1_id, r.player2_id!];
     await c.query(`INSERT INTO ratings (user_id, sport) SELECT unnest($1::uuid[]), $2 ON CONFLICT DO NOTHING`, [ids, r.sport]);
     const { rows } = await c.query<Rating & { user_id: string }>(
@@ -214,8 +229,12 @@ export class MatchService {
     const get = (u: string) => rows.find((x) => x.user_id === u) ?? { ...RATING_DEFAULT, user_id: u };
     const before = ids.map(get);
     const res = r.state.result;
-    const changes: RatingChange[] = [];
+    const changes: (RatingChange | null)[] = [];
+    // Early resignation: the player who left still loses rating (no free dodging), but the winner gains nothing
+    // (two accounts cannot feed each other points by resigning at once).
+    const early = r.state.forfeit !== null && r.state.log.length < REWARDS.minTurnsForForfeitWin;
     for (const s of [0, 1] as Side[]) {
+      if (early && r.state.forfeit !== s) { changes.push(null); continue; }
       const score = res === 'draw' ? 0.5 : res === s ? 1 : 0;
       const next = glicko2(before[s]!, before[1 - s]!, score);
       changes.push({ before: displayRating(before[s]!), after: displayRating(next) });
@@ -284,6 +303,7 @@ export class MatchService {
       summary: r.status === 'finished' ? summarize(r.state) : null,
       rewards,
       ratingChange: r.rating_change?.[side] ?? null,
+      unratedReason: r.unrated_reason ?? null,
       opponent: oppId ? { id: oppId, online: await this.app.realtime.isOnline(oppId) } : null,
     };
   }

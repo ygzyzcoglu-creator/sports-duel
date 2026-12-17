@@ -1,3 +1,4 @@
+import { blockedEither } from './safety';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { authenticate } from './auth';
@@ -60,7 +61,8 @@ export async function friendRoutes(app: FastifyInstance) {
     const { rows } = await app.pool.query(
       `SELECT u.id, u.username, u.level, u.avatar, f.status, f.requester
        FROM users u LEFT JOIN friendships f ON f.user_lo = LEAST(u.id, $1::uuid) AND f.user_hi = GREATEST(u.id, $1::uuid)
-       WHERE lower(u.username) LIKE lower($2) AND u.id <> $1 ORDER BY length(u.username), u.username LIMIT 10`, [uid, like]);
+       WHERE lower(u.username) LIKE lower($2) AND u.id <> $1 AND u.deleted_at IS NULL
+         AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE b.blocker_id=u.id AND b.blocked_id=$1) ORDER BY length(u.username), u.username LIMIT 10`, [uid, like]);
     return {
       users: rows.map((r) => ({
         id: r.id, username: r.username, level: r.level, avatar: r.avatar,
@@ -73,10 +75,11 @@ export async function friendRoutes(app: FastifyInstance) {
     const { username } = z.object({ username: z.string().trim().min(3).max(20) }).parse(req.body);
     const uid = req.user.sub;
     const result = await withTransaction(app.pool, async (c) => {
-      const t = await c.query<{ id: string }>('SELECT id FROM users WHERE lower(username)=lower($1)', [username]);
+      const t = await c.query<{ id: string }>('SELECT id FROM users WHERE lower(username)=lower($1) AND deleted_at IS NULL', [username]);
       const target = t.rows[0]?.id;
       if (!target) throw notFound('Kullanıcı');
       if (target === uid) throw new AppError(422, 'self', 'Kendini arkadaş olarak ekleyemezsin.');
+      if (await blockedEither(c, uid, target)) throw new AppError(403, 'blocked', 'Bu kullanıcıya istek gönderilemiyor.');
       const [lo, hi] = pair(uid, target);
       const ex = await c.query<{ status: string; requester: string }>('SELECT status, requester FROM friendships WHERE user_lo=$1 AND user_hi=$2 FOR UPDATE', [lo, hi]);
       const row = ex.rows[0];

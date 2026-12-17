@@ -1,3 +1,4 @@
+import { countEvent } from '../lib/metrics';
 import type { FastifyInstance } from 'fastify';
 import { randomInt } from 'node:crypto';
 import { z } from 'zod';
@@ -150,7 +151,7 @@ export async function packRoutes(app: FastifyInstance) {
           id: p.id, name: p.name, tagline: p.tagline, theme: p.theme, prices: p.prices, cardCount: packCardCount(p),
           limit: p.limit ? { ...p.limit, used } : null, window: p.window ?? null, onSale,
           pityProgress: p.pity ? { misses: pity.rows.find((r) => r.pack_id === p.id)?.misses ?? 0, after: p.pity.after } : null,
-          odds: packOdds(app.catalog, p, sport),
+          odds: app.catalog.memo(`odds:${p.id}:${sport}`, () => packOdds(app.catalog, p, sport)),
         };
       }),
     };
@@ -162,6 +163,7 @@ export async function packRoutes(app: FastifyInstance) {
     const pack = getPack(id);
     if (!pack) throw notFound('Paket');
     const result = await withTransaction(app.pool, (c) => openPack(c, app.catalog, req.user.sub, pack, sport, currency));
+    countEvent(`pack_opened:${pack.id}:${currency}`);
     return result;
   });
 

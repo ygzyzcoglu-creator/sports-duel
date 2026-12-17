@@ -1,3 +1,4 @@
+import { SafetyActions } from '../components/SafetyActions';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { SPORT_LABELS, type Sport } from '@sports-duel/shared';
@@ -36,6 +37,7 @@ export function PlayerPage() {
           {p.relation === 'incoming' && <Link className="btn small primary" to="/friends">İsteği yanıtla</Link>}
           {p.relation === 'friend' && <span className="role-pill">Arkadaş</span>}
           {msg && <p className="muted small">{msg}</p>}
+          {p.relation !== 'self' && <SafetyActions username={p.user.username} onBlocked={() => void load()} />}
         </div>
       </section>
 

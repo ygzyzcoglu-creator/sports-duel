@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import { deckInputSchema, validateDeck, type DeckDto, type DeckInput } from '@sports-duel/shared';
+import { validateDeck, type DeckDto, type DeckInput } from '@sports-duel/shared';
+import { deckInputSchema } from '@sports-duel/shared/schemas';
 import { authenticate } from './auth';
 import { loadOwned } from './collection';
 import { AppError, notFound } from '../lib/errors';

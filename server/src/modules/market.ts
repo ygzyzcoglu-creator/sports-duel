@@ -1,3 +1,5 @@
+import { countEvent } from '../lib/metrics';
+import { SAFETY, blockedEither, flagAbuse } from './safety';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { MARKET_BANDS, MARKET_RULES, QUICK_SELL, marketFee, type CardDefinition } from '@sports-duel/shared';
@@ -143,6 +145,15 @@ export async function marketRoutes(app: FastifyInstance) {
       const l = rows[0];
       if (!l || l.status !== 'active' || l.expires_at <= new Date()) throw new AppError(409, 'listing_gone', 'Bu ilan artık geçerli değil.');
       if (l.seller_id === uid) throw new AppError(409, 'own_listing', 'Kendi ilanını satın alamazsın.');
+      if (await blockedEither(c, uid, l.seller_id)) throw new AppError(403, 'blocked', 'Bu satıcıdan alım yapamazsın.');
+      // Funnelling coins between two accounts through overpriced listings: cap purchases per seller per day.
+      const pairBuys = await c.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM market_listings WHERE buyer_id=$1 AND seller_id=$2 AND status='sold' AND closed_at > now() - interval '1 day'`, [uid, l.seller_id]);
+      if (pairBuys.rows[0]!.n >= SAFETY.marketPairPerDay) {
+        // Outside this transaction: it is rolled back by the error below, the flag must persist.
+        await flagAbuse(app.pool, uid, l.seller_id, 'market_pair_limit', { listing: id, price: l.price });
+        throw new AppError(429, 'seller_limit', `Aynı satıcıdan günde en fazla ${SAFETY.marketPairPerDay} kart alabilirsin.`);
+      }
       const { rows: w } = await c.query<{ coins: string }>('SELECT coins FROM wallets WHERE user_id=$1 FOR UPDATE', [uid]);
       if (Number(w[0]?.coins ?? 0) < l.price) throw new AppError(409, 'insufficient_funds', 'Yeterli coin yok.');
       await ledger(c, uid, -l.price, 'market_buy', id);
@@ -156,6 +167,7 @@ export async function marketRoutes(app: FastifyInstance) {
       return { sellerId: l.seller_id, instanceId: l.user_card_id, cardId: l.card_id, price: l.price };
     });
     touch(uid, result.sellerId);
+    countEvent('market_sale');
     return { instanceId: result.instanceId, cardId: result.cardId, price: result.price };
   });
 

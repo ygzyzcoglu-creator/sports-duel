@@ -1,3 +1,4 @@
+import { AccountPanel } from '../components/SafetyActions';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SPORT_LABELS, type Sport } from '@sports-duel/shared';
@@ -123,11 +124,11 @@ export function ProfilePage() {
       </section>
 
       <section className="panel">
-        <h2>Henüz aktif olmayan profil alanları</h2>
-        <ul className="muted">
-          <li>Başarımlar — Aşama 5</li>
-        </ul>
+        <h2>Başarımlar</h2>
+        <p className="muted">Başarımların ve görevlerin <Link to="/quests">Quests</Link> sayfasında.</p>
       </section>
+
+      <AccountPanel />
     </div>
   );
 }

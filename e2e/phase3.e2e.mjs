@@ -26,6 +26,8 @@ async function player(name, ctxOpts) {
   await page.getByLabel('Kullanıcı adı').fill(username);
   await page.getByLabel('E-posta').fill(`${username}@example.test`);
   await page.getByLabel('Parola').fill('super-secret-1');
+  await page.getByRole('checkbox', { name: /En az 13 yaşındayım/ }).check();
+  await page.getByRole('checkbox', { name: /Kullanım Koşulları/ }).check();
   await page.getByRole('button', { name: /Hesap Oluştur ve Başla/ }).click();
   await page.getByText('Başlangıç destelerin').waitFor();
   const shot = async (n) => { if (!SHOTS) return; await page.waitForTimeout(500); await page.screenshot({ path: `${SHOTS}/${name}-${n}.png` }); };
@@ -121,9 +123,10 @@ await B.page.getByRole('button', { name: 'Teslim ol' }).click();
 await A.page.locator('.end-screen').waitFor({ timeout: 10000 });
 await B.page.locator('.end-screen').waitFor({ timeout: 10000 });
 assert((await A.page.locator('.end-title').innerText()) === 'GALİBİYET', 'opponent forfeit = win');
-assert(await A.page.locator('.rating-change .up').isVisible(), 'winner rating goes up');
+// Aşama 6 anti-boosting: an early forfeit only rates the player who gave up.
+assert(await A.page.getByText('bu galibiyet derecene işlenmedi').isVisible(), 'early forfeit: winner is told it was not rated');
 assert(await B.page.locator('.rating-change .down').isVisible(), 'loser rating goes down');
-step('ranked forfeit → win/loss with Glicko-2 rating change on both screens');
+step('ranked early forfeit → loser loses rating, winner unrated with an explanation');
 await A.shot('ranked-end');
 
 // ---------- private room ----------
@@ -150,7 +153,11 @@ await A.page.locator('.profile-head .avatar img').waitFor();
 await A.page.locator('.topbar .avatar img').waitFor();
 await A.page.locator('table.history tbody tr').nth(2).waitFor();
 assert(await A.page.locator('table.history tbody tr').count() === 3, 'three matches in history');
-assert(await A.page.locator('.rating-tile .tier').count() === 1, 'one ranked rating');
+// A won the ranked game by an early forfeit, which is not rated; B (who forfeited) has a rating.
+assert(await A.page.locator('.rating-tile .tier').count() === 0, 'early-forfeit win is not rated');
+await B.page.goto(`${BASE}/profile`);
+await B.page.locator('.rating-tile .tier').first().waitFor();
+assert(await B.page.locator('.rating-tile .tier').count() === 1, 'forfeiter has one ranked rating');
 step('avatar upload, match history (3) and ranked rating on profile');
 await A.shot('profile');
 

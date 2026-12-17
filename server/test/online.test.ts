@@ -221,13 +221,15 @@ describe('matchmaking', () => {
     expect(f.json().match.status).toBe('finished');
     const endA = (await req(a, 'GET', `/api/matches/${id}`)).json().match;
     expect(endA.view.result).toBe(0);
-    expect(endA.ratingChange.after).toBeGreaterThan(endA.ratingChange.before);
+    expect(endA.ratingChange).toBeNull(); // early resignation: the winner gains nothing (anti-boosting)
     expect(f.json().match.ratingChange.after).toBeLessThan(f.json().match.ratingChange.before);
     expect(f.json().match.rewards.coins).toBe(0); // forfeiting pays nothing
     expect(endA.rewards.coins).toBe(0); // forfeit before any real play: no coins for the winner either (anti-farming)
     const prof = (await req(a, 'GET', '/api/profile')).json();
-    expect(prof.ratings.basketball).toMatchObject({ games: 1, wins: 1, placement: true, tier: 'placement' });
-    expect(prof.ratings.football).toBeNull();
+    expect(prof.ratings.basketball).toBeNull(); // winner's rating untouched by an early resignation
+    const profB = (await req(b, 'GET', '/api/profile')).json();
+    expect(profB.ratings.basketball).toMatchObject({ games: 1, losses: 1, placement: true, tier: 'placement' });
+    expect(profB.ratings.football).toBeNull();
     // b gets a push that the match ended
     await ao.waitFor('match:update', (d) => d.match.status === 'finished');
   }, 15000);

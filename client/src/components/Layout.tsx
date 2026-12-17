@@ -1,3 +1,4 @@
+import { LegalFooter } from './LegalFooter';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useAuth } from '../lib/auth';
@@ -36,6 +37,7 @@ export function Layout() {
         </div>
       </header>
       <main className="page" key={loc.pathname}><ErrorBoundary><Outlet /></ErrorBoundary></main>
+      <LegalFooter />
       <InviteToaster />
     </div>
   );

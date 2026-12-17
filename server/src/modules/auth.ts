@@ -1,3 +1,4 @@
+import { countEvent } from '../lib/metrics';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -6,11 +7,17 @@ import { hashPassword, verifyPassword } from '../lib/password';
 import { AppError } from '../lib/errors';
 import { withTransaction, type Queryable } from '../db/pool';
 import { grantStarterPack } from './starter';
+import { SAFETY, assertActive, banMessage, forgetStatus, isBanned } from './safety';
+
+/** Bump when the Terms / Privacy texts change materially; stored with each account's consent. */
+export const TERMS_VERSION = '2026-12';
 
 export const registerSchema = z.object({
   username: z.string().trim().min(3).max(20).regex(/^[a-zA-Z0-9_]+$/, 'Kullanıcı adı yalnızca harf, rakam ve _ içerebilir.'),
   email: z.string().trim().toLowerCase().email().max(254),
   password: z.string().min(8, 'Parola en az 8 karakter olmalı.').max(128),
+  acceptTerms: z.literal(true, { message: 'Kullanım Koşulları ve Gizlilik Politikası kabul edilmeli.' }),
+  ageConfirmed: z.literal(true, { message: 'Kayıt için en az 13 yaşında olmalısın.' }),
 });
 const loginSchema = z.object({ login: z.string().trim().min(1).max(254), password: z.string().min(1).max(128) });
 
@@ -30,6 +37,8 @@ export async function authenticate(req: FastifyRequest, _reply: FastifyReply) {
   } catch {
     throw new AppError(401, 'unauthorized', 'Oturum açmanız gerekiyor.');
   }
+  // Bans and deletions apply to already-issued access tokens too (cached per instance for a few seconds).
+  await assertActive(req.server.pool, req.user.sub);
 }
 
 export const SESSION = { accessTtl: '15m', refreshDays: 30, cookie: 'sd_refresh' };
@@ -70,8 +79,9 @@ export async function authRoutes(app: FastifyInstance) {
       if (exists.rows.some((r) => r.u)) throw new AppError(409, 'username_taken', 'Bu kullanıcı adı alınmış.');
       if (exists.rows.some((r) => r.e)) throw new AppError(409, 'email_taken', 'Bu e-posta ile kayıtlı bir hesap var.');
       const { rows } = await c.query<UserRow>(
-        `INSERT INTO users (username, email, password_hash) VALUES ($1,$2,$3) RETURNING id, username, avatar, level, xp, created_at`,
-        [body.username, body.email, passwordHash]);
+        `INSERT INTO users (username, email, password_hash, terms_version, terms_accepted_at) VALUES ($1,$2,$3,$4, now())
+         RETURNING id, username, avatar, level, xp, created_at`,
+        [body.username, body.email, passwordHash, TERMS_VERSION]);
       await grantStarterPack(c, app.catalog, rows[0]!.id, app.config.starterCoins);
       return rows[0]!;
     }).catch((err) => {
@@ -79,19 +89,36 @@ export async function authRoutes(app: FastifyInstance) {
       throw err;
     });
     reply.status(201);
+    countEvent('user_registered');
     return session(reply, user);
   });
 
   app.post('/api/auth/login', { config: authRateLimit }, async (req, reply): Promise<AuthResponse> => {
     const body = loginSchema.parse(req.body);
-    const { rows } = await app.pool.query<UserRow & { password_hash: string }>(
-      `SELECT id, username, avatar, level, xp, created_at, password_hash FROM users
-       WHERE lower(username) = lower($1) OR lower(email) = lower($1) LIMIT 1`, [body.login]);
+    const { rows } = await app.pool.query<UserRow & { password_hash: string; locked_until: Date | null; banned_until: Date | null }>(
+      `SELECT id, username, avatar, level, xp, created_at, password_hash, locked_until, banned_until FROM users
+       WHERE (lower(username) = lower($1) OR lower(email) = lower($1)) AND deleted_at IS NULL LIMIT 1`, [body.login]);
     const row = rows[0];
+    // Per-account lockout after repeated failures (on top of the per-IP rate limit): stops slow distributed guessing.
+    if (row?.locked_until && row.locked_until.getTime() > Date.now()) {
+      throw new AppError(429, 'account_locked', `Çok fazla hatalı deneme. ${Math.ceil((row.locked_until.getTime() - Date.now()) / 60000)} dakika sonra tekrar dene.`);
+    }
     dummyHash ??= hashPassword('dummy-password-for-timing');
     const ok = await verifyPassword(body.password, row?.password_hash ?? (await dummyHash));
-    if (!row || !ok) throw new AppError(401, 'invalid_credentials', 'Kullanıcı adı/e-posta veya parola hatalı.');
-    await app.pool.query('UPDATE users SET last_login_at = now() WHERE id = $1', [row.id]);
+    if (!row || !ok) {
+      if (row) {
+        await app.pool.query(
+          `UPDATE users SET
+             locked_until = CASE WHEN failed_logins + 1 >= $2 THEN now() + make_interval(mins => $3) ELSE locked_until END,
+             failed_logins = CASE WHEN failed_logins + 1 >= $2 THEN 0 ELSE failed_logins + 1 END
+           WHERE id=$1`, [row.id, SAFETY.maxFailedLogins, SAFETY.lockMinutes]);
+      }
+      countEvent('login_failed');
+      throw new AppError(401, 'invalid_credentials', 'Kullanıcı adı/e-posta veya parola hatalı.');
+    }
+    if (row.banned_until && isBanned({ bannedUntil: row.banned_until })) throw new AppError(403, 'banned', banMessage(row.banned_until));
+    await app.pool.query('UPDATE users SET last_login_at = now(), failed_logins = 0, locked_until = NULL WHERE id = $1', [row.id]);
+    forgetStatus(row.id);
     return session(reply, row);
   });
 
@@ -114,8 +141,9 @@ export async function authRoutes(app: FastifyInstance) {
       }
       if (t.expires_at.getTime() < Date.now()) return null;
       await c.query('UPDATE refresh_tokens SET revoked_at = now() WHERE id=$1', [t.id]);
-      const u = await c.query<UserRow>('SELECT id, username, avatar, level, xp, created_at FROM users WHERE id=$1', [t.user_id]);
-      if (!u.rows[0]) return null;
+      const u = await c.query<UserRow & { banned_until: Date | null }>(
+        'SELECT id, username, avatar, level, xp, created_at, banned_until FROM users WHERE id=$1 AND deleted_at IS NULL', [t.user_id]);
+      if (!u.rows[0] || isBanned({ bannedUntil: u.rows[0].banned_until })) return null;
       return { user: u.rows[0], token: await issueRefresh(c, t.user_id, t.family) };
     });
     if (!result) throw fail();

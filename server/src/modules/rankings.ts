@@ -95,6 +95,9 @@ export async function rankingRoutes(app: FastifyInstance) {
     rank, user: { id: r.id, username: r.username, avatar: r.avatar, level: r.level }, ...ratingInfo(r as any)!,
   });
 
+  /** Deleted and currently banned accounts are kept out of public leaderboards. */
+  const LISTED = 'u.deleted_at IS NULL AND (u.banned_until IS NULL OR u.banned_until < now())';
+
   app.get('/api/rankings', { preHandler: authenticate }, async (req) => {
     const { sport, scope } = z.object({ sport: z.enum(['football', 'basketball']), scope: z.enum(['global', 'friends']).default('global') }).parse(req.query);
     const uid = req.user.sub;
@@ -102,7 +105,7 @@ export async function rankingRoutes(app: FastifyInstance) {
     const ids = scope === 'friends' ? [...(await friendIds(app, uid)), uid] : null;
     const { rows } = await app.pool.query(
       `SELECT ${usersSelect}, r.* FROM ratings r JOIN users u ON u.id = r.user_id
-       WHERE r.sport=$1 AND r.games >= $2 ${ids ? 'AND r.user_id = ANY($3)' : ''} ORDER BY ${ORDER} LIMIT 100`,
+       WHERE r.sport=$1 AND r.games >= $2 AND ${LISTED} ${ids ? 'AND r.user_id = ANY($3)' : ''} ORDER BY ${ORDER} LIMIT 100`,
       ids ? [sport, PLACEMENT_GAMES, ids] : [sport, PLACEMENT_GAMES]);
     const entries = rows.map((r, i) => entry(r, i + 1));
     // My own position even when I am outside the top 100.
@@ -110,13 +113,13 @@ export async function rankingRoutes(app: FastifyInstance) {
     const { rows: mine } = await app.pool.query(`SELECT ${usersSelect}, r.* FROM ratings r JOIN users u ON u.id = r.user_id WHERE r.sport=$1 AND r.user_id=$2`, [sport, uid]);
     if (!me && mine[0] && mine[0].games >= PLACEMENT_GAMES) {
       const { rows: pos } = await app.pool.query<{ n: number }>(
-        `SELECT count(*)::int AS n FROM ratings r WHERE r.sport=$1 AND r.games >= $2 AND (r.rating - 2*r.rd) > $3 ${ids ? 'AND r.user_id = ANY($4)' : ''}`,
+        `SELECT count(*)::int AS n FROM ratings r JOIN users u ON u.id = r.user_id WHERE r.sport=$1 AND r.games >= $2 AND ${LISTED} AND (r.rating - 2*r.rd) > $3 ${ids ? 'AND r.user_id = ANY($4)' : ''}`,
         ids ? [sport, PLACEMENT_GAMES, mine[0].rating - 2 * mine[0].rd, ids] : [sport, PLACEMENT_GAMES, mine[0].rating - 2 * mine[0].rd]);
       me = entry(mine[0], pos[0]!.n + 1);
     }
     const placement = mine[0] && mine[0].games > 0 && mine[0].games < PLACEMENT_GAMES ? { games: mine[0].games, needed: PLACEMENT_GAMES } : null;
     const { rows: total } = await app.pool.query<{ n: number }>(
-      'SELECT count(*)::int AS n FROM ratings WHERE sport=$1 AND games >= $2', [sport, PLACEMENT_GAMES]);
+      `SELECT count(*)::int AS n FROM ratings r JOIN users u ON u.id = r.user_id WHERE r.sport=$1 AND r.games >= $2 AND ${LISTED}`, [sport, PLACEMENT_GAMES]);
     return {
       season: { id: season.id, name: season.name, startsAt: season.starts_at.toISOString(), endsAt: season.ends_at.toISOString() },
       rewards: { byTier: RANKED_SEASON.rewardsByTier, topThreeBonus: RANKED_SEASON.topThreeBonus },
@@ -130,7 +133,7 @@ export async function rankingRoutes(app: FastifyInstance) {
     const { rows } = await app.pool.query(
       `SELECT s.id AS season_id, s.name, s.ends_at, res.rank, res.display, res.tier, res.user_id, u.username, u.avatar, u.level
        FROM ranked_seasons s JOIN ranked_season_results res ON res.season_id = s.id AND res.sport = $1 AND res.rank <= 3
-       JOIN users u ON u.id = res.user_id
+       JOIN users u ON u.id = res.user_id AND u.deleted_at IS NULL
        WHERE s.status='closed' ORDER BY s.id DESC, res.rank LIMIT 30`, [sport]);
     const seasons = new Map<number, { id: number; name: string; endedAt: string; podium: unknown[] }>();
     for (const r of rows) {
@@ -146,7 +149,7 @@ export async function rankingRoutes(app: FastifyInstance) {
   app.get('/api/players/:username', { preHandler: authenticate }, async (req) => {
     const { username } = z.object({ username: z.string().min(1).max(40) }).parse(req.params);
     const uid = req.user.sub;
-    const { rows: u } = await app.pool.query('SELECT id, username, avatar, level, created_at FROM users WHERE lower(username) = lower($1)', [username]);
+    const { rows: u } = await app.pool.query('SELECT id, username, avatar, level, created_at FROM users WHERE lower(username) = lower($1) AND deleted_at IS NULL', [username]);
     const user = u[0];
     if (!user) throw notFound('Oyuncu');
     const [ratings, stats, trophies, recent, seasons, rel] = await Promise.all([

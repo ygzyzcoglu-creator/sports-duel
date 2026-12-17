@@ -31,13 +31,13 @@ describe('auth', () => {
   });
   it('rejects duplicate usernames case-insensitively', async () => {
     await registerUser(app, 'bob_dup');
-    const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { username: 'BOB_DUP', email: 'x@example.test', password: 'password123' } });
+    const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { username: 'BOB_DUP', email: 'x@example.test', password: 'password123', acceptTerms: true, ageConfirmed: true } });
     expect(res.statusCode).toBe(409);
   });
   it('rejects bad credentials and weak input', async () => {
     const bad = await app.inject({ method: 'POST', url: '/api/auth/login', payload: { login: 'nobody', password: 'x' } });
     expect(bad.statusCode).toBe(401);
-    const weak = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { username: 'ok_name', email: 'ok@example.test', password: 'short' } });
+    const weak = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { username: 'ok_name', email: 'ok@example.test', password: 'short', acceptTerms: true, ageConfirmed: true } });
     expect(weak.statusCode).toBe(400);
   });
   it('protects routes', async () => {

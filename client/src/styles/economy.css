@@ -143,3 +143,26 @@ a.currency:hover { border-color: #a78bfa; }
   .bundle-grid { grid-template-columns: 1fr 1fr; }
   .bundle-gems { font-size: 26px; }
 }
+
+/* ---------- Aşama 6: legal, consent, safety, moderation ---------- */
+.legal-footer { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; padding: 18px 16px 26px; font-size: 13px; grid-column: 1 / -1; }
+.legal-footer a { color: var(--muted); }
+.legal-footer a:hover { color: var(--text); }
+.legal-page { max-width: 900px; line-height: 1.6; }
+.legal-page h2 { margin-top: 26px; font-size: 20px; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 10px; font-size: 14px; }
+.legal-pack { margin: 14px 0; }
+.consent { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+label.check { display: flex; gap: 8px; align-items: flex-start; flex-direction: row; font-weight: 400; cursor: pointer; }
+label.check input { width: auto; margin-top: 3px; flex: none; }
+.safety-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.report-modal { max-width: 520px; }
+.report-reasons { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.report-modal textarea, .delete-box input { width: 100%; }
+textarea { font: inherit; color: inherit; background: rgba(0,0,0,0.35); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+.account-panel h3 { margin: 16px 0 6px; font-size: 16px; }
+.block-list, .flag-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.block-list li, .flag-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.delete-box { margin-top: 12px; padding: 14px; border: 1px solid rgba(248, 113, 113, 0.5); border-radius: 12px; background: rgba(248, 113, 113, 0.06); display: flex; flex-direction: column; gap: 10px; }
+.admin-page .panel { margin-bottom: 16px; }
+.unrated { color: var(--gold); }

@@ -1,3 +1,4 @@
+import { countEvent } from '../lib/metrics';
 import type { FastifyInstance } from 'fastify';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
@@ -100,6 +101,7 @@ export async function settlePurchase(c: Client, where: { id?: string; providerRe
     await c.query(`UPDATE purchases SET status='paid', paid_at=now(), payment_ref=coalesce($2, payment_ref) WHERE id=$1`, [p.id, paymentRef ?? null]);
     await c.query('UPDATE wallets SET gems = gems + $2 WHERE user_id=$1', [p.user_id, p.gems]);
     await c.query(`INSERT INTO wallet_ledger (user_id, currency, delta, reason, ref) VALUES ($1,'gems',$2,'gem_purchase',$3)`, [p.user_id, p.gems, p.id]);
+    countEvent(`purchase_paid:${p.provider}`);
     return p.user_id as string;
   }
   if (outcome === 'refunded') {
@@ -107,6 +109,7 @@ export async function settlePurchase(c: Client, where: { id?: string; providerRe
     const { rows: w } = await c.query<{ gems: number }>('SELECT gems FROM wallets WHERE user_id=$1 FOR UPDATE', [p.user_id]);
     const claw = Math.min(w[0]!.gems, p.gems);
     await c.query(`UPDATE purchases SET status='refunded', refunded_at=now(), gems_clawed=$2 WHERE id=$1`, [p.id, claw]);
+    countEvent(`purchase_refunded:${p.provider}`);
     if (claw > 0) {
       await c.query('UPDATE wallets SET gems = gems - $2 WHERE user_id=$1', [p.user_id, claw]);
       await c.query(`INSERT INTO wallet_ledger (user_id, currency, delta, reason, ref) VALUES ($1,'gems',$2,'gem_refund',$3)`, [p.user_id, -claw, p.id]);

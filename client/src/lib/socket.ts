@@ -66,6 +66,11 @@ export function connectRealtime() {
       if (!token) { disconnectRealtime(); useAuth.getState().logout(); return; }
       socket?.connect();
     }
+    // Suspended or deleted account: one API call ends the session with the server's reason.
+    if (err.message === 'forbidden') {
+      disconnectRealtime();
+      void import('./api').then((m) => m.api('/api/auth/me').catch(() => {}));
+    }
   });
   socket.on('invite', ({ invite }: { invite: InviteDto }) =>
     useRealtime.setState((s) => ({ invites: [invite, ...s.invites.filter((i) => i.id !== invite.id)] })));

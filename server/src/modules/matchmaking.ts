@@ -1,3 +1,4 @@
+import { blockedPairs, exhaustedRankedPairs, pairKey } from './safety';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { RATING_DEFAULT, type Sport } from '@sports-duel/shared';
@@ -14,7 +15,7 @@ export const MM = { baseWindow: 150, widenPerSecond: 20, maxWindow: 700, tickMs:
 export const rankedWindow = (waitedSec: number) => Math.min(MM.maxWindow, MM.baseWindow + MM.widenPerSecond * waitedSec);
 
 /** Greedy pairing, oldest first. Pure so it can be unit-tested. */
-export function pairQueue(rows: QueueRow[], now = Date.now()): [QueueRow, QueueRow][] {
+export function pairQueue(rows: QueueRow[], now = Date.now(), avoid: (a: QueueRow, b: QueueRow) => boolean = () => false): [QueueRow, QueueRow][] {
   const pool = [...rows].sort((a, b) => a.enqueued_at.getTime() - b.enqueued_at.getTime());
   const used = new Set<string>();
   const pairs: [QueueRow, QueueRow][] = [];
@@ -22,7 +23,7 @@ export function pairQueue(rows: QueueRow[], now = Date.now()): [QueueRow, QueueR
     if (used.has(a.user_id)) continue;
     let best: QueueRow | null = null;
     for (const b of pool) {
-      if (b === a || used.has(b.user_id) || b.sport !== a.sport || b.mode !== a.mode) continue;
+      if (b === a || used.has(b.user_id) || b.sport !== a.sport || b.mode !== a.mode || avoid(a, b)) continue;
       if (a.mode === 'ranked') {
         const waited = Math.max(now - a.enqueued_at.getTime(), now - b.enqueued_at.getTime()) / 1000;
         const gap = Math.abs(a.rating - b.rating);
@@ -44,7 +45,15 @@ export async function matchmakingRoutes(app: FastifyInstance) {
     const dropped: { user: string; reason: string }[] = [];
     await withTransaction(app.pool, async (c) => {
       const { rows } = await c.query<QueueRow>('SELECT * FROM mm_queue ORDER BY enqueued_at LIMIT 200 FOR UPDATE SKIP LOCKED');
-      for (const [a, b] of pairQueue(rows)) {
+      // Never pair players who blocked each other; in ranked, skip pairs that already hit today's rated-games limit.
+      const ids = rows.map((r) => r.user_id);
+      const blocked = await blockedPairs(c, ids);
+      const exhausted = await exhaustedRankedPairs(c, rows.filter((r) => r.mode === 'ranked').map((r) => r.user_id));
+      const avoid = (a: QueueRow, b: QueueRow) => {
+        const k = pairKey(a.user_id, b.user_id);
+        return blocked.has(k) || (a.mode === 'ranked' && exhausted.has(k));
+      };
+      for (const [a, b] of pairQueue(rows, Date.now(), avoid)) {
         await c.query('SAVEPOINT pair');
         try {
           const m = await svc.createPvp(c, a.sport, a.mode, a.user_id, b.user_id);

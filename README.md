@@ -26,6 +26,13 @@ npm run dev:client     # Oyun → http://localhost:5173
 
 Ortam değişkenleri (server): `DATABASE_URL`, `JWT_SECRET` (production'da zorunlu, ≥32 karakter), `PORT`, `CORS_ORIGINS`, `STARTER_COINS`, `REDIS_URL` (isteğe bağlı; ayarlanırsa Socket.IO Redis adapter'ı açılır ve bildirimler/çevrimiçi durumu tüm sunucu örneklerinde paylaşılır).
 
+İşletim (Aşama 6):
+- `CLIENT_DIST`: derlenmiş istemcinin klasörü; verilirse sunucu oyunu da kendisi sunar (CSP, önbellek başlıkları, SPA yönlendirmesi).
+- `METRICS_TOKEN`: ≥24 karakter; verilirse `GET /api/metrics` Prometheus formatında açılır (`Authorization: Bearer …`), verilmezse 404.
+- `TRUST_PROXY_HOPS`: önündeki ters vekil/yük dengeleyici sayısı (varsayılan 0). Gerçek bir vekil yokken artırma: istemciler IP'lerini taklit edip hız sınırını aşabilir.
+- `RATE_LIMIT_PER_MINUTE`: genel hız sınırı (varsayılan 300/dk). Oturum açmış oyuncular hesap başına, anonim istekler IP başına sayılır.
+- Sağlık uçları: `GET /api/health` (canlılık), `GET /api/ready` (veritabanı erişimi). Her yanıtta `x-request-id` vardır; gelen geçerli bir kimlik korunur ve loglara yazılır.
+
 Ödeme (Aşama 5): `APP_ORIGIN` (ödeme dönüş adresleri için istemci adresi), `STRIPE_SECRET_KEY` ve `STRIPE_WEBHOOK_SECRET` (ikisi de verilirse gerçek Stripe Checkout kullanılır; webhook adresi `POST /api/payments/stripe/webhook`, dinlenecek olaylar: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`), `PAYMENTS_SANDBOX` (geliştirmede varsayılan açık; `false` ile kapatılır; production'da hiçbir koşulda açılmaz). Anahtar yoksa ve sandbox kapalıysa mağaza “ödeme yapılandırılmadı” der ve Gems satılmaz.
 
 Katalog güncellendiğinde (ör. yeni Special/Limited kartları) `npm run db:seed -w server` çalıştır.
@@ -33,6 +40,27 @@ Katalog güncellendiğinde (ör. yeni Special/Limited kartları) `npm run db:see
 Dereceli sezon 28 gün sürer ve sunucu tarafından otomatik devredilir; elle kapatmak için: `npm run season:rollover -w server -- --force`.
 
 Çevrimiçi modları denemek için iki ayrı tarayıcı (ya da bir gizli pencere) açıp iki hesapla giriş yap.
+
+Moderatör ve yönetici yetkisi API'den verilemez; yalnızca veritabanına erişimi olan biri verebilir (her değişiklik `moderation_log`'a yazılır):
+```bash
+npm run grant-role -w server -- <kullanıcı-adı> moderator     # player | moderator | admin
+```
+Moderasyon paneli: `/admin` (şikâyet kuyruğu, uyar / 7 gün / kalıcı askıya alma, otomatik hile sinyalleri).
+
+## Production / Docker
+Tek imaj: sunucu hem API'yi ve gerçek zamanlı bağlantıyı hem de derlenmiş oyunu sunar. Migration'lar açılışta uygulanır.
+```bash
+cp .env.example .env          # POSTGRES_PASSWORD, JWT_SECRET (openssl rand -base64 48) ve APP_ORIGIN'i doldur
+docker compose up --build     # PostgreSQL 16 + Redis 7 + oyun → http://localhost:8080
+docker compose exec app node dist/grant-role.js <kullanıcı-adı> moderator
+```
+Docker'sız: `npm run build` → `server/dist` + `client/dist`; ardından `node server/dist/seed.js` (migration + katalog) ve `CLIENT_DIST=$PWD/client/dist NODE_ENV=production node server/dist/index.js`.
+
+TLS'i araya giren bir kurumsal vekilin arkasında imaj derlerken vekilin CA'sı imaja gömülmeden verilebilir: `docker build --secret id=extra_ca,src=/yol/ca.crt .`
+
+Production derlemesi kurulabilir bir PWA'dır (manifest + service worker). Service worker yalnızca içerik özetli dosyaları ve çevrimdışı sayfasını önbelleğe alır; API, soketler ve oyun verisi hiçbir zaman önbelleğe alınmaz.
+
+CI: `.github/workflows/ci.yml`; her push/PR'da bağımlılık denetimi, tip kontrolü, testler (Postgres servisiyle), derleme ve Docker imajı.
 
 ## Testler
 ```bash
@@ -42,7 +70,15 @@ node e2e/phase1.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   
 node e2e/phase2.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # bota karşı tam maç (futbol + basketbol)
 node e2e/phase3.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # iki oyuncu: arkadaşlık, davet, PvP, ranked, özel oda
 node e2e/phase4.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # üç oyuncu: lig kur/katıl, sezon, fikstür maçı, kupa, sıralama
+node e2e/phase5.e2e.mjs http://localhost:5173 [ekran-görüntüsü-klasörü]   # paketler, sandbox Gems ödemesi, Legends, görevler, pazar
+node e2e/phase6.e2e.mjs http://localhost:5173 http://localhost:8080 [klasör]  # onay, yasal sayfalar, şikâyet/engel, ban, veri indirme/silme, PWA (2. adres: production, "-" ile atlanır)
 npm run sim -w server -- 10000             # denge simülasyonu (maç/eşleşme sayısı)
+```
+
+Yük testleri (production derlemesine, geçici bir veritabanıyla ve yüksek `RATE_LIMIT_PER_MINUTE` ile; hesaplar oluşturur):
+```bash
+node scripts/loadtest.mjs http://localhost:3101 40 10 50             # okuma uçları: oyuncu, süre (sn), bağlantı
+npx tsx scripts/loadtest-matches.ts http://localhost:3101 50 2        # eş zamanlı tam bot maçları: oyuncu, oyuncu başına maç
 ```
 
 ## Proje yapısı

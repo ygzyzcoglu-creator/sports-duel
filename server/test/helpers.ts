@@ -19,7 +19,7 @@ export async function setupTestApp(overrides: Record<string, unknown> = {}) {
 let n = 0;
 export async function registerUser(app: Awaited<ReturnType<typeof setupTestApp>>['app'], name?: string) {
   const username = name ?? `player_${Date.now() % 100000}_${n++}`;
-  const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { username, email: `${username}@example.test`, password: 'correct-horse-9' } });
+  const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { username, email: `${username}@example.test`, password: 'correct-horse-9', acceptTerms: true, ageConfirmed: true } });
   if (res.statusCode !== 201) throw new Error(`register failed: ${res.body}`);
   const body = res.json();
   const cookie = res.cookies.find((c) => c.name === 'sd_refresh')?.value;

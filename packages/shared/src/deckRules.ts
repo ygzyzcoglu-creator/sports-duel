@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import type { CardDefinition } from './cards';
 import type { Sport, TacticKind } from './sports';
 import { FOOTBALL_POSITION_LINE, getFormation } from './football';
@@ -12,16 +11,16 @@ export const DECK_RULES = {
   lineupSize: { football: 5, basketball: 3 } as Record<Sport, number>,
 } as const;
 
-export const deckInputSchema = z.object({
-  sport: z.enum(['football', 'basketball']),
-  name: z.string().trim().min(1).max(32),
-  formation: z.string().max(32).nullable(),
+/** A deck as submitted by a client. Validated on the server with `deckInputSchema` (`@sports-duel/shared/schemas`). */
+export interface DeckInput {
+  sport: Sport;
+  name: string;
+  formation: string | null;
   /** Player card instance ids, one per slot (index = slot). */
-  lineup: z.array(z.string().uuid()).max(5),
+  lineup: string[];
   /** Tactic card instance ids. */
-  tactics: z.array(z.string().uuid()).max(DECK_RULES.tacticDeckSize),
-});
-export type DeckInput = z.infer<typeof deckInputSchema>;
+  tactics: string[];
+}
 
 export interface DeckIssue {
   code: string;

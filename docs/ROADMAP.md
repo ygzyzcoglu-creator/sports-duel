@@ -68,7 +68,21 @@ Durum işaretleri: ✅ bitti · 🟡 kısmi · ⬜ yapılmadı
 - ⏳ Gerçek Stripe hesabıyla canlı ödeme testi (anahtar ve api.stripe.com erişimi gerekiyor)
 - ⏳ Turnuva giriş ücreti / ödül havuzu (Aşama 4'ten devreden)
 
-## AŞAMA 6 — Yayına hazırlık
-- Performans (kod bölme, görsel CDN, sorgu indeksleri), PWA/Capacitor
-- Güvenlik denetimi, yük testleri, gözlemlenebilirlik (log/metric/trace)
-- CI/CD, Docker imajları, staging ortamı, yasal metinler (KVKK/GDPR, olasılık açıklaması, yaş sınırı)
+## AŞAMA 6 — Yayına hazırlık ✅ (altyapı hazır; ticari yayın için açık işler aşağıda)
+- [x] Güvenlik: oturum açarken hesap kilitleme (5 hatalı deneme → 15 dk), askıya alma/silme anında devreye girer (erişim belirteci, refresh cookie, soket)
+- [x] Moderasyon: engelleme, şikâyet (günde 10), moderatör paneli (uyar / 7 gün / kalıcı), yetki yalnızca CLI ile, işlem günlüğü
+- [x] Hile önleme: aynı ranked çifti günde en fazla 3 dereceli maç (eşleştirici bu çifti ayrıca kaçınır), erken teslimde yalnızca teslim olanın derecesi değişir, aynı satıcıdan günde 5 pazar alımı, otomatik sinyaller
+- [x] KVKK/GDPR: kayıtta yaş (13+) ve koşul onayı (sürümüyle saklanır), verilerimi indir (JSON), hesap silme (anonimleştirme; satın alma/defter kayıtları yasal saklama için kalır)
+- [x] Yasal metinler: Kullanım Koşulları, Gizlilik/KVKK, Topluluk Kuralları, olasılık açıklaması (paket tanımlarından otomatik üretilir) — **TASLAK, hukuk incelemesi gerekli**
+- [x] Performans: rota bazlı kod bölme (ilk JS ≈ 426 → 250 kB, gzip ≈ 83 kB), zod istemci paketinden çıktı, yalnızca Latin font alt kümeleri, katalog yanıtı tek sefer serileştirilir + ETag, olasılık tabloları önbellekte
+- [x] Hız sınırı oturum açmış oyuncuda hesap başına (aynı NAT arkasındaki oyuncular birbirini engellemez); vekil güveni açık ayar
+- [x] Gözlemlenebilirlik: `/api/health`, `/api/ready`, Prometheus `/api/metrics` (token ile), `x-request-id`, iş sayaçları (kayıt, paket, ödeme, pazar, maç)
+- [x] PWA: manifest, ikonlar, service worker (yalnızca statik dosyalar + çevrimdışı sayfası)
+- [x] Docker imajı (çok aşamalı, root olmayan kullanıcı, healthcheck), docker-compose (Postgres + Redis + oyun), GitHub Actions CI
+- [x] Yük testi betikleri ve ölçümler (ARCHITECTURE §11)
+- [ ] Gerçek Stripe hesabıyla uçtan uca ödeme testi; App Store / Google Play uygulama içi satın alma
+- [ ] Capacitor ile mağaza uygulamaları (PWA hazır)
+- [ ] Staging ortamı, alan adı + TLS, görsel CDN, yedekleme/geri yükleme provası, log/metrik panoları ve alarm kuralları
+- [ ] Yasal metinlerin hukukçu tarafından son hali; mesafeli satış sözleşmesi, ön bilgilendirme formu, VERBİS kaydı gerekiyorsa
+- [ ] Dağıtık izleme (trace) — şimdilik istek kimliği ile log korelasyonu var
+- [ ] Önceki aşamalardan: "Zor" bot yeterince güçlü değil; Legends lisanslı değil (kurgusal)

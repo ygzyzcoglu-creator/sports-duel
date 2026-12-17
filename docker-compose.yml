@@ -1,0 +1,45 @@
+# Local production-like stack: PostgreSQL + Redis + the game server (serving the client).
+#   cp .env.example .env   # then set JWT_SECRET and the database password
+#   docker compose up --build
+#   open http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sportsduel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: sportsduel
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sportsduel"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: sports-duel:local
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    environment:
+      DATABASE_URL: postgres://sportsduel:${POSTGRES_PASSWORD}@db:5432/sportsduel
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (32+ chars) in .env}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+      CORS_ORIGINS: ${APP_ORIGIN:-http://localhost:8080}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    # Load/refresh the card catalog, then start (migrations run inside both).
+    command: ["sh", "-c", "node dist/seed.js && exec node dist/index.js"]
+    ports: ["8080:3001"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:

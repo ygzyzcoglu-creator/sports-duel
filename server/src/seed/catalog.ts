@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { resource } from '../lib/resources';
 import { DECK_RULES, RARITY_INFO, type CardDefinition, type PlayerCard } from '@sports-duel/shared';
 import { ALL_TACTICS } from './tacticCards';
 import { LEGEND_CARDS } from './legends';
 
 export function loadSamplePlayers(): PlayerCard[] {
-  return JSON.parse(readFileSync(new URL('../../data/players.sample.json', import.meta.url), 'utf8'));
+  return JSON.parse(readFileSync(resource(import.meta.url, '../../data/players.sample.json', '../data/players.sample.json'), 'utf8'));
 }
 
 /** Full card catalog that seeds `card_definitions`. */

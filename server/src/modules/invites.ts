@@ -1,3 +1,4 @@
+import { blockedEither } from './safety';
 import type { FastifyInstance } from 'fastify';
 import { randomInt } from 'node:crypto';
 import { z } from 'zod';
@@ -158,6 +159,7 @@ export async function socialMatchRoutes(app: FastifyInstance) {
       const room = rows[0];
       if (!room || room.status !== 'open' || room.expires_at.getTime() < Date.now()) throw notFound('Açık oda');
       if (room.host_id === uid) throw new AppError(422, 'own_room', 'Kendi odana katılamazsın; kodu arkadaşınla paylaş.');
+      if (await blockedEither(c, room.host_id, uid)) throw notFound('Açık oda');
       const match: MatchRow = await svc.createPvp(c, room.sport, 'private', room.host_id, uid);
       await c.query(`UPDATE private_rooms SET status='started', match_id=$2 WHERE code=$1`, [code, match.id]);
       await c.query('DELETE FROM mm_queue WHERE user_id = ANY($1)', [[room.host_id, uid]]);

@@ -35,7 +35,7 @@
 .room-code.small-code { font-size: 34px; }
 .tabs-row { display: flex; gap: 6px; flex-wrap: wrap; }
 
-.table-scroll { overflow-x: auto; }
+.table-scroll, .table-wrap { overflow-x: auto; max-width: 100%; }
 .standings td, .standings th { text-align: center; }
 .standings td:nth-child(2), .standings th:nth-child(2) { text-align: left; white-space: nowrap; }
 .standings tr.qualify td:first-child { box-shadow: inset 3px 0 0 var(--gold); }

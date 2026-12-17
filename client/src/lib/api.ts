@@ -29,6 +29,10 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
     if (res.status === 401) useAuth.getState().logout();
   }
   const data = await res.json().catch(() => ({}));
+  if (res.status === 403 && data.error === 'banned') {
+    // Suspended account: end the session and show the reason on the login screen.
+    useAuth.getState().logout(data.message ?? 'Hesabın askıya alındı.');
+  }
   if (!res.ok) throw new ApiError(res.status, data.error ?? 'error', data.message ?? 'Beklenmeyen hata.', data.issues);
   return data as T;
 }

@@ -9,7 +9,10 @@ interface AuthState {
   user: PublicUser | null;
   setSession: (token: string, user: PublicUser) => void;
   setUser: (user: PublicUser) => void;
-  logout: () => void;
+  /** Why the session ended (e.g. a suspension), shown once on the login screen. */
+  notice: string | null;
+  logout: (notice?: string) => void;
+  clearNotice: () => void;
 }
 
 export const useAuth = create<AuthState>((set) => ({
@@ -17,7 +20,9 @@ export const useAuth = create<AuthState>((set) => ({
   user: null,
   setSession: (token, user) => { localStorage.setItem(KEY, token); set({ token, user }); },
   setUser: (user) => set({ user }),
-  logout: () => { localStorage.removeItem(KEY); set({ token: null, user: null }); },
+  notice: null,
+  logout: (notice) => { localStorage.removeItem(KEY); set((s) => ({ token: null, user: null, notice: notice ?? s.notice })); },
+  clearNotice: () => set({ notice: null }),
 }));
 
 const BASE = import.meta.env.VITE_API_URL ?? '';

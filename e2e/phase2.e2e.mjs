@@ -17,6 +17,8 @@ async function register(page, user) {
   await page.getByLabel('Kullanıcı adı').fill(user);
   await page.getByLabel('E-posta').fill(`${user}@example.test`);
   await page.getByLabel('Parola').fill('super-secret-1');
+  await page.getByRole('checkbox', { name: /En az 13 yaşındayım/ }).check();
+  await page.getByRole('checkbox', { name: /Kullanım Koşulları/ }).check();
   await page.getByRole('button', { name: /Hesap Oluştur ve Başla/ }).click();
   await page.getByText('Başlangıç destelerin').waitFor();
 }

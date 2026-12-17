@@ -1,4 +1,6 @@
+
 import Fastify, { type FastifyInstance } from 'fastify';
+import { randomUUID } from 'node:crypto';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import jwt from '@fastify/jwt';
@@ -25,6 +27,9 @@ import { packRoutes } from './modules/packs';
 import { paymentRoutes } from './modules/payments';
 import { progressionRoutes, recordQuestProgress } from './modules/progression';
 import { marketRoutes, expireListings } from './modules/market';
+import { safetyRoutes } from './modules/safety';
+import { countEvent, registerMetrics } from './lib/metrics';
+import { serveClient } from './lib/static';
 import { Realtime } from './realtime';
 import { SESSION } from './modules/auth';
 
@@ -36,7 +41,16 @@ declare module 'fastify' {
 }
 
 export async function buildApp(opts: { config: Config; pool: Pool; logger?: boolean; background?: boolean }): Promise<FastifyInstance> {
-  const app = Fastify({ logger: opts.logger ?? false, bodyLimit: 64 * 1024, trustProxy: opts.config.isProduction });
+  const app = Fastify({
+    logger: opts.logger ?? false, bodyLimit: 64 * 1024, trustProxy: (_addr: string, hop: number) => hop < opts.config.trustProxyHops,
+    // Correlate logs with client reports: accept a sane upstream id (load balancer) or generate one; echoed back.
+    requestIdHeader: 'x-request-id',
+    genReqId: () => randomUUID(),
+  });
+  app.addHook('onRequest', async (req, reply) => {
+    if (!/^[\w-]{8,64}$/.test(req.id)) req.id = randomUUID();
+    reply.header('x-request-id', req.id);
+  });
   const catalog = new CardCatalog(opts.pool);
   await catalog.reload();
   app.decorate('pool', opts.pool);
@@ -46,13 +60,37 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   app.decorate('matches', new MatchService(app));
   app.decorate('competitions', new CompetitionService(app));
   app.matches.onFinish((c, r, abandoned) => app.competitions.onMatchFinished(c, r, abandoned));
-  app.matches.onFinish(async (c, r, abandoned) => { await recordQuestProgress(c, r, abandoned); return null; });
+  app.matches.onFinish(async (c, r, abandoned) => {
+    await recordQuestProgress(c, r, abandoned);
+    return () => countEvent(`match_finished:${r.mode}`);
+  });
 
-  await app.register(helmet, { contentSecurityPolicy: false });
+  // CSP: only our own origin. Inline style attributes are used by React components (rarity colours, bars).
+  await app.register(helmet, {
+    contentSecurityPolicy: opts.config.clientDist ? {
+      directives: {
+        defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", 'data:', 'blob:'],
+        fontSrc: ["'self'"], connectSrc: ["'self'", 'wss:', 'ws:'], frameAncestors: ["'none'"], objectSrc: ["'none'"], baseUri: ["'self'"],
+        formAction: ["'self'", 'https://checkout.stripe.com'], manifestSrc: ["'self'"], workerSrc: ["'self'"],
+      },
+    } : false,
+    crossOriginEmbedderPolicy: false,
+  });
   await app.register(cors, { origin: opts.config.corsOrigins, credentials: true });
   await app.register(cookie);
-  await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
   await app.register(jwt, { secret: opts.config.jwtSecret, sign: { expiresIn: SESSION.accessTtl } });
+  // Signed-in players are limited per account, anonymous requests per IP: many players can share
+  // one address (mobile carrier NAT, a school, a café) and must not throttle each other.
+  await app.register(rateLimit, {
+    max: opts.config.rateLimitPerMinute, timeWindow: '1 minute',
+    keyGenerator: (req) => {
+      const auth = req.headers.authorization;
+      if (auth?.startsWith('Bearer ')) {
+        try { return `u:${app.jwt.verify<{ sub: string }>(auth.slice(7)).sub}`; } catch { /* fall back to the IP */ }
+      }
+      return `ip:${req.ip}`;
+    },
+  });
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
     if (err instanceof ZodError)
@@ -64,7 +102,17 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
     return reply.status(500).send({ error: 'internal', message: 'Sunucu hatası.' });
   });
 
-  app.get('/api/health', async () => ({ ok: true }));
+  // Liveness (process up) and readiness (database reachable) for the orchestrator / load balancer.
+  app.get('/api/health', { config: { rateLimit: false } }, async () => ({ ok: true }));
+  app.get('/api/ready', { config: { rateLimit: false } }, async (_req, reply) => {
+    try {
+      await app.pool.query('SELECT 1');
+      return { ok: true };
+    } catch {
+      return reply.status(503).send({ ok: false });
+    }
+  });
+  registerMetrics(app, opts.config.metricsToken);
   await app.register(catalogRoutes);
   await app.register(authRoutes);
   await app.register(collectionRoutes);
@@ -80,6 +128,9 @@ export async function buildApp(opts: { config: Config; pool: Pool; logger?: bool
   await app.register(paymentRoutes);
   await app.register(progressionRoutes);
   await app.register(marketRoutes);
+  await app.register(safetyRoutes);
+
+  if (opts.config.clientDist) await serveClient(app, opts.config.clientDist);
 
   await app.realtime.attach(app, opts.config.redisUrl);
   if (opts.background !== false) {

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { LegalFooter } from '../components/LegalFooter';
 import type { AuthResponse } from '@sports-duel/shared';
 import { api, ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -7,7 +8,11 @@ import { useAuth } from '../lib/auth';
 export function AuthPage() {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [form, setForm] = useState({ username: '', email: '', password: '', login: '' });
+  const [consent, setConsent] = useState({ terms: false, age: false });
   const [error, setError] = useState<string | null>(null);
+  // A suspension notice from the session that just ended stays until the next attempt.
+  const notice = useAuth((s) => s.notice);
+  const clearNotice = useAuth((s) => s.clearNotice);
   const [busy, setBusy] = useState(false);
   const setSession = useAuth((s) => s.setSession);
   const nav = useNavigate();
@@ -16,10 +21,11 @@ export function AuthPage() {
     e.preventDefault();
     setBusy(true);
     setError(null);
+    clearNotice();
     try {
       const res = mode === 'login'
         ? await api<AuthResponse>('/api/auth/login', { method: 'POST', body: { login: form.login, password: form.password } })
-        : await api<AuthResponse>('/api/auth/register', { method: 'POST', body: { username: form.username, email: form.email, password: form.password } });
+        : await api<AuthResponse>('/api/auth/register', { method: 'POST', body: { username: form.username, email: form.email, password: form.password, acceptTerms: consent.terms, ageConfirmed: consent.age } });
       if (mode === 'register') sessionStorage.setItem('sd.welcome', '1');
       setSession(res.token, res.user);
       nav('/');
@@ -53,10 +59,19 @@ export function AuthPage() {
           </>
         )}
         <label>Parola<input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={mode === 'register' ? 8 : 1} {...field('password')} /></label>
-        {error && <div className="form-error" role="alert">{error}</div>}
+        {mode === 'register' && (
+          <div className="consent">
+            <label className="check"><input type="checkbox" required checked={consent.age} onChange={(e) => setConsent({ ...consent, age: e.target.checked })} />
+              <span>En az 13 yaşındayım. 18 yaşından küçüksem satın alım için velimin onayını alacağım.</span></label>
+            <label className="check"><input type="checkbox" required checked={consent.terms} onChange={(e) => setConsent({ ...consent, terms: e.target.checked })} />
+              <span><Link to="/legal/terms" target="_blank">Kullanım Koşulları</Link>'nı ve <Link to="/legal/privacy" target="_blank">Gizlilik Politikası / KVKK Aydınlatma Metni</Link>'ni okudum, kabul ediyorum.</span></label>
+          </div>
+        )}
+        {(error ?? notice) && <div className="form-error" role="alert">{error ?? notice}</div>}
         <button className="btn primary big" disabled={busy}>{busy ? 'Lütfen bekleyin…' : mode === 'login' ? 'Giriş Yap' : 'Hesap Oluştur ve Başla'}</button>
         {mode === 'register' && <p className="muted small">Yeni hesaplara her iki spor için başlangıç destesi ve 500 coin verilir.</p>}
       </form>
+      <LegalFooter />
     </div>
   );
 }

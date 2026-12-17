@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { loadConfig } from '../config';
-import { createPool, withTransaction, type Pool } from './pool';
+import { resource } from '../lib/resources';
+import { withTransaction, type Pool } from './pool';
 
-const MIGRATIONS_DIR = new URL('./migrations/', import.meta.url);
+// src/db/migrations in development, dist/migrations in the production bundle.
+const MIGRATIONS_DIR = resource(import.meta.url, './migrations/');
 
 /** Applies pending *.sql migrations in filename order, each in its own transaction. */
 export async function migrate(pool: Pool, log: (m: string) => void = () => {}) {
@@ -11,6 +11,7 @@ export async function migrate(pool: Pool, log: (m: string) => void = () => {}) {
   const { rows } = await pool.query<{ version: string }>('SELECT version FROM schema_migrations');
   const applied = new Set(rows.map((r) => r.version));
   const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith('.sql')).sort();
+  if (files.length === 0) throw new Error(`no migrations found in ${MIGRATIONS_DIR.pathname}`);
   for (const file of files) {
     if (applied.has(file)) continue;
     const sql = readFileSync(new URL(file, MIGRATIONS_DIR), 'utf8');
@@ -22,9 +23,3 @@ export async function migrate(pool: Pool, log: (m: string) => void = () => {}) {
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const pool = createPool(loadConfig().databaseUrl);
-  migrate(pool, console.log)
-    .then(() => console.log('migrations up to date'))
-    .finally(() => pool.end());
-}

@@ -1,3 +1,4 @@
+import { accountStatus, isBanned } from './modules/safety';
 import type { FastifyInstance } from 'fastify';
 import { Server, type Socket } from 'socket.io';
 
@@ -46,16 +47,20 @@ export class Realtime {
       app.log.info('realtime: redis adapter enabled');
     }
 
-    io.use((socket, next) => {
+    io.use(async (socket, next) => {
       const token = (socket.handshake.auth as { token?: unknown })?.token;
       if (typeof token !== 'string') return next(new Error('unauthorized'));
+      let uid: string;
       try {
-        const payload = app.jwt.verify<{ sub: string }>(token);
-        socket.data.userId = payload.sub;
-        next();
+        uid = app.jwt.verify<{ sub: string }>(token).sub;
       } catch {
-        next(new Error('unauthorized'));
+        return next(new Error('unauthorized'));
       }
+      // Banned or deleted accounts cannot open a realtime connection either.
+      const s = await accountStatus(app.pool, uid).catch(() => null);
+      if (!s || s.deleted || isBanned(s)) return next(new Error('forbidden'));
+      socket.data.userId = uid;
+      next();
     });
 
     io.on('connection', (socket: Socket) => {
@@ -90,6 +95,11 @@ export class Realtime {
   private async count(uid: string) {
     if (!this.io) return 0;
     return (await this.io.in(`user:${uid}`).fetchSockets()).length;
+  }
+
+  /** Closes every socket of a user (ban, account deletion), on all instances. */
+  disconnectUser(userId: string) {
+    this.io?.in(`user:${userId}`).disconnectSockets(true);
   }
 
   toUser(userId: string, event: PushEvent, payload: unknown = {}) {

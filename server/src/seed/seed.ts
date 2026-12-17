@@ -1,6 +1,4 @@
-import { fileURLToPath } from 'node:url';
-import { loadConfig } from '../config';
-import { createPool, withTransaction, type Pool } from '../db/pool';
+import { withTransaction, type Pool } from '../db/pool';
 import { migrate } from '../db/migrate';
 import { buildCatalog } from './catalog';
 
@@ -29,10 +27,3 @@ export async function seedCatalog(pool: Pool) {
   return cards.length;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const pool = createPool(loadConfig().databaseUrl);
-  migrate(pool, console.log)
-    .then(() => seedCatalog(pool))
-    .then((n) => console.log(`seeded ${n} card definitions`))
-    .finally(() => pool.end());
-}

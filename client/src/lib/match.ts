@@ -16,6 +16,8 @@ export interface MatchDto {
   summary: MatchSummary | null;
   rewards: Rewards | null;
   ratingChange: { before: number; after: number } | null;
+  /** Ranked match that was recorded but did not move ratings (anti-boosting). */
+  unratedReason?: string | null;
   /** Set for league/cup fixture matches. */
   competition: { id: string; name: string; kind: 'league' | 'cup'; stage: string } | null;
   /** null for bot matches. */

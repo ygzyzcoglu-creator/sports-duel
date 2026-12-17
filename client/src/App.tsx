@@ -1,8 +1,4 @@
-import { PacksPage } from './pages/PacksPage';
-import { ShopPage, SandboxCheckoutPage } from './pages/ShopPage';
-import { MarketPage } from './pages/MarketPage';
-import { QuestsPage } from './pages/QuestsPage';
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import type { PublicUser } from '@sports-duel/shared';
 import { refreshSession, useAuth } from './lib/auth';
@@ -12,18 +8,29 @@ import { Layout } from './components/Layout';
 import { Spinner } from './components/Spinner';
 import { AuthPage } from './pages/AuthPage';
 import { MainMenu } from './pages/MainMenu';
-import { ArenaPage } from './pages/ArenaPage';
-import { CollectionPage } from './pages/CollectionPage';
-import { DeckBuilderPage } from './pages/DeckBuilderPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { ComingSoonPage } from './pages/ComingSoonPage';
-import { MatchPage } from './pages/MatchPage';
-import { OnlinePage } from './pages/OnlinePage';
-import { FriendsPage } from './pages/FriendsPage';
-import { LeaguesPage } from './pages/LeaguesPage';
-import { LeagueDetailPage } from './pages/LeagueDetailPage';
-import { RankingsPage } from './pages/RankingsPage';
-import { PlayerPage } from './pages/PlayerPage';
+
+
+// Route-level code splitting: each screen is its own chunk, loaded on first visit.
+const page = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) => lazy(() => load().then((m) => ({ default: m[name] })));
+const ArenaPage = page(() => import('./pages/ArenaPage'), 'ArenaPage');
+const CollectionPage = page(() => import('./pages/CollectionPage'), 'CollectionPage');
+const DeckBuilderPage = page(() => import('./pages/DeckBuilderPage'), 'DeckBuilderPage');
+const ProfilePage = page(() => import('./pages/ProfilePage'), 'ProfilePage');
+const ComingSoonPage = page(() => import('./pages/ComingSoonPage'), 'ComingSoonPage');
+const MatchPage = page(() => import('./pages/MatchPage'), 'MatchPage');
+const OnlinePage = page(() => import('./pages/OnlinePage'), 'OnlinePage');
+const FriendsPage = page(() => import('./pages/FriendsPage'), 'FriendsPage');
+const LeaguesPage = page(() => import('./pages/LeaguesPage'), 'LeaguesPage');
+const LeagueDetailPage = page(() => import('./pages/LeagueDetailPage'), 'LeagueDetailPage');
+const RankingsPage = page(() => import('./pages/RankingsPage'), 'RankingsPage');
+const PlayerPage = page(() => import('./pages/PlayerPage'), 'PlayerPage');
+const PacksPage = page(() => import('./pages/PacksPage'), 'PacksPage');
+const MarketPage = page(() => import('./pages/MarketPage'), 'MarketPage');
+const QuestsPage = page(() => import('./pages/QuestsPage'), 'QuestsPage');
+const LegalPage = page(() => import('./pages/LegalPage'), 'LegalPage');
+const AdminPage = page(() => import('./pages/AdminPage'), 'AdminPage');
+const ShopPage = page(() => import('./pages/ShopPage'), 'ShopPage');
+const SandboxCheckoutPage = page(() => import('./pages/ShopPage'), 'SandboxCheckoutPage');
 
 // One silent attempt per page load to resume a session from the refresh cookie.
 let resumeAttempt: Promise<string | null> | null = null;
@@ -57,9 +64,11 @@ function Protected() {
 export function App() {
   const token = useAuth((s) => s.token);
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
+      <Suspense fallback={<Spinner />}>
       <Routes>
         <Route path="/login" element={token ? <Navigate to="/" replace /> : <AuthPage />} />
+        <Route path="/legal/:doc" element={<LegalPage />} />
         <Route element={<Protected />}>
           <Route path="/" element={<MainMenu />} />
           <Route path="/arena/:sport" element={<ArenaPage />} />
@@ -79,9 +88,11 @@ export function App() {
           <Route path="/shop/sandbox/:id" element={<SandboxCheckoutPage />} />
           <Route path="/market" element={<MarketPage />} />
           <Route path="/quests" element={<QuestsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
