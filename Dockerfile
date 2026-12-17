@@ -26,10 +26,11 @@ RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 COPY --from=build /app/server/dist server/dist
 COPY --from=build /app/server/data server/data
 COPY --from=build /app/client/dist client/dist
+COPY server/start.sh server/start.sh
 WORKDIR /app/server
 USER node
 EXPOSE 3001
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3001)+'/api/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
-# Migrations run on start. The card catalog is loaded with `node dist/seed.js` (idempotent).
-CMD ["node", "dist/index.js"]
+# Load/refresh the card catalog (idempotent), then start; both run the database migrations first.
+CMD ["sh", "start.sh"]

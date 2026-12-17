@@ -8,8 +8,8 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /api/ready
-    # Load/refresh the card catalog, then start (both run the database migrations first).
-    dockerCommand: sh -c "node dist/seed.js && exec node dist/index.js"
+    # Seed the card catalog, then start the server (server/start.sh).
+    dockerCommand: sh start.sh
     envVars:
       - key: DATABASE_URL
         fromDatabase:
