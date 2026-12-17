@@ -65,6 +65,16 @@ describe('operations', () => {
     const cfg = loadConfig({ NODE_ENV: 'production', JWT_SECRET: 'x'.repeat(40), DATABASE_URL: 'postgres://x', PAYMENTS_SANDBOX: 'true' } as NodeJS.ProcessEnv);
     expect(cfg.payments.sandbox).toBe(false);
   });
+
+  it('playtest deployments: sandbox payments only with PLAYTEST_MODE and never with Stripe; Render origin is picked up', () => {
+    const base = { NODE_ENV: 'production', JWT_SECRET: 'x'.repeat(40), DATABASE_URL: 'postgres://x' };
+    const cfg = loadConfig({ ...base, PLAYTEST_MODE: 'true', RENDER_EXTERNAL_URL: 'https://sd.onrender.com' } as NodeJS.ProcessEnv);
+    expect(cfg.payments.sandbox).toBe(true);
+    expect(cfg.appOrigin).toBe('https://sd.onrender.com');
+    expect(cfg.corsOrigins).toEqual(['https://sd.onrender.com']);
+    expect(() => loadConfig({ ...base, PLAYTEST_MODE: 'true', STRIPE_SECRET_KEY: 'sk', STRIPE_WEBHOOK_SECRET: 'wh' } as NodeJS.ProcessEnv)).toThrow(/PLAYTEST_MODE/);
+    expect(loadConfig({ ...base, APP_ORIGIN: 'https://game.example', RENDER_EXTERNAL_URL: 'https://sd.onrender.com' } as NodeJS.ProcessEnv).appOrigin).toBe('https://game.example');
+  });
 });
 
 describe('rate limiting', () => {

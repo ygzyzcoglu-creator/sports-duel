@@ -62,6 +62,18 @@ Production derlemesi kurulabilir bir PWA'dır (manifest + service worker). Servi
 
 CI: `.github/workflows/ci.yml`; her push/PR'da bağımlılık denetimi, tip kontrolü, testler (Postgres servisiyle), derleme ve Docker imajı.
 
+## Kapalı test sürümü (Render)
+
+Oyunu bir internet adresinde denemek için depoda `render.yaml` hazır:
+
+1. [render.com](https://render.com)'da hesap aç ve GitHub hesabını bağla.
+2. **New → Blueprint** → bu depoyu seç → **Apply**. Render veritabanını ve oyunu birlikte kurar (ilk kurulum ~5–10 dk).
+3. Kurulum bitince verilen `https://…onrender.com` adresini aç ve hesap oluştur.
+
+Bu sürümde `PLAYTEST_MODE=true`: mağaza **test ödeme sayfası** kullanır, gerçek para çekilmez. Gerçek yayında bu
+satır kaldırılır ve Stripe anahtarları eklenir (ikisi birlikte verilirse sunucu başlamaz).
+Ücretsiz planda sunucu ~15 dk ziyaretçi olmazsa uyur (ilk açılış ~1 dk sürer) ve ücretsiz veritabanı 30 gün sonra silinir.
+
 ## Testler
 ```bash
 npm test                                   # shared kural testleri + API entegrasyon testleri (gerçek Postgres)

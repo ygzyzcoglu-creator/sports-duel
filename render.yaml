@@ -1,0 +1,32 @@
+# Render Blueprint — closed playtest deployment of SPORTS DUEL.
+# Render dashboard → New → Blueprint → pick this repository → Apply.
+# Free plans: the web service sleeps after ~15 min without visitors (first open then takes ~1 min),
+# and Render's free PostgreSQL expires after 30 days (upgrade the plan to keep the data).
+services:
+  - type: web
+    name: sports-duel
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/ready
+    # Load/refresh the card catalog, then start (both run the database migrations first).
+    dockerCommand: sh -c "node dist/seed.js && exec node dist/index.js"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sports-duel-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      # Render's load balancer sits in front of the app (client IPs for rate limits).
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      # Closed test: the shop uses the clearly labelled test payment page; no real money moves.
+      # Remove this (and add Stripe keys) for a real launch.
+      - key: PLAYTEST_MODE
+        value: "true"
+
+databases:
+  - name: sports-duel-db
+    plan: free
+    databaseName: sportsduel
+    user: sportsduel
