@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # SPORTS DUEL — one image: the API/realtime server also serves the built web client.
 
 # ---- build: install everything, build client + server bundle ---------------------------------
@@ -8,10 +7,7 @@ COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY server/package.json server/
 COPY client/package.json client/
-# Behind a TLS-intercepting proxy, pass its CA without baking it into the image:
-#   docker build --secret id=extra_ca,src=/path/to/ca.crt .
-RUN --mount=type=secret,id=extra_ca,required=false \
-    NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) npm ci --no-audit --no-fund
+RUN npm ci --no-audit --no-fund
 COPY packages packages
 COPY server server
 COPY client client
@@ -26,9 +22,7 @@ COPY packages/shared/package.json packages/shared/
 COPY server/package.json server/
 COPY client/package.json client/
 # (Plain `npm ci --omit=dev`: the `-w server` variant crashes npm 10 inside workspaces.)
-RUN --mount=type=secret,id=extra_ca,required=false \
-    NODE_EXTRA_CA_CERTS=$([ -f /run/secrets/extra_ca ] && echo /run/secrets/extra_ca) npm ci --omit=dev --no-audit --no-fund \
-    && npm cache clean --force
+RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 COPY --from=build /app/server/dist server/dist
 COPY --from=build /app/server/data server/data
 COPY --from=build /app/client/dist client/dist

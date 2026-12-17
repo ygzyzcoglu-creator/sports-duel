@@ -56,7 +56,7 @@ docker compose exec app node dist/grant-role.js <kullanıcı-adı> moderator
 ```
 Docker'sız: `npm run build` → `server/dist` + `client/dist`; ardından `node server/dist/seed.js` (migration + katalog) ve `CLIENT_DIST=$PWD/client/dist NODE_ENV=production node server/dist/index.js`.
 
-TLS'i araya giren bir kurumsal vekilin arkasında imaj derlerken vekilin CA'sı imaja gömülmeden verilebilir: `docker build --secret id=extra_ca,src=/yol/ca.crt .`
+Dockerfile standart BuildKit dışı özellik kullanmaz; Render gibi platformlar onu doğrudan derler.
 
 Production derlemesi kurulabilir bir PWA'dır (manifest + service worker). Service worker yalnızca içerik özetli dosyaları ve çevrimdışı sayfasını önbelleğe alır; API, soketler ve oyun verisi hiçbir zaman önbelleğe alınmaz.
 
